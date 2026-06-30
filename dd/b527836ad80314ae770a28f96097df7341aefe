@@ -1,0 +1,88 @@
+crates/slipstream_engine/src/request_parse.rs
+  s_77c4875a77399f::t_8cd8bc63682341 92-94
+  s_77c4875a77399f::t_a5f56f2ef1d631 155-158
+  s_77c4875a77399f::t_33725f26258d63 1-91,95-154,159-165
+crates/slipstream_engine/src/tools.rs
+  s_77c4875a77399f::t_d6b04267b2d9ed 1-205,207-214,219-289,298-313,315-387,393-467,471-558,564-582
+  s_77c4875a77399f::t_4d6074f6104aae 206,215-218,290-297,314,388-392,468-470,559-563
+crates/slipstream_engine/src/providers/openai.rs
+  s_77c4875a77399f::t_4d6074f6104aae 159-162
+  s_77c4875a77399f::t_09187ef0e88577 66-69
+  s_77c4875a77399f::t_2d4cdcb65f2144 1-65,70-100,105-141,146-147,152-158,163-243
+  s_77c4875a77399f::t_caef3f1196c577 142-145,148-151
+  s_77c4875a77399f::t_6acd3df5634f83 101-104
+crates/slipstream_engine/src/providers/acp.rs
+  s_77c4875a77399f::t_c31e1e4c85752b 1-62,71-183
+  s_77c4875a77399f::t_4d6074f6104aae 63-70
+crates/slipstream_engine/src/config.rs
+  s_77c4875a77399f::t_4d6074f6104aae 120-123
+  s_77c4875a77399f::t_38aa49c5f94970 71
+  s_77c4875a77399f::t_9740c98e4f171c 58,60
+  s_77c4875a77399f::t_cc8e0c88128abc 89
+  s_77c4875a77399f::t_9939cbbd93d774 186-189
+  s_77c4875a77399f::t_ec5c661269cd2f 1-57,59,61-70,72-88,90-119,124-185,190-250
+crates/slipstream_engine/src/providers/mod.rs
+  s_77c4875a77399f::t_bc630b77d6dbec 1-72
+crates/slipstream_engine/src/engine.rs
+  s_77c4875a77399f::t_4d6074f6104aae 15,106-112,114-117
+  s_77c4875a77399f::t_282d6af1627637 1-5,8-14,16-105,113,118-128
+  s_77c4875a77399f::t_e1338125ef7155 6-7
+crates/warp_multi_agent_client/src/lib.rs
+  s_77c4875a77399f::t_43dc5eeba20933 55-66
+  s_77c4875a77399f::t_30c15d885f1565 27-31
+script/slipstream-setup
+  s_77c4875a77399f::t_a70e8ce351358a 1-176
+crates/slipstream_engine/src/proto.rs
+  s_77c4875a77399f::t_4d6074f6104aae 13
+  s_77c4875a77399f::t_49f303a6c8e486 1-12,14-67
+crates/slipstream_engine/src/model.rs
+  s_77c4875a77399f::t_3553135c6668c7 1-107
+crates/slipstream_engine/src/system_prompt.rs
+  s_77c4875a77399f::t_064256f2b37c55 87-90
+  s_77c4875a77399f::t_ca85d4b7a8cc72 1-60,65-74,79-86,91-109
+  s_77c4875a77399f::t_946d64b1bda440 61-64
+  s_77c4875a77399f::t_efc861f91d7637 75-78
+SLIPSTREAM.md
+  s_77c4875a77399f::t_81d59375dc6263 1-206
+crates/slipstream_engine/README.md
+  s_77c4875a77399f::t_b02ad6a744468b 1-56
+crates/slipstream_engine/src/wire.rs
+  s_77c4875a77399f::t_248d7f1490d3cc 1-107,113-131
+  s_77c4875a77399f::t_4d6074f6104aae 108-112
+crates/slipstream_engine/src/tests.rs
+  s_77c4875a77399f::t_4d6074f6104aae 33-35,48-53,86-89,106-109,151-155,218-222,238-253,255-257,259-260,262-263
+  s_77c4875a77399f::t_6f646e725605a8 1-32,36-47,54-85,90-105,110-150,156-217,223-237,254,258,261,264-349
+crates/slipstream_engine/src/lib.rs
+  s_77c4875a77399f::t_eb2f30a69244c2 38-40
+  s_77c4875a77399f::t_4d6074f6104aae 64
+  s_77c4875a77399f::t_f725496475bb82 1-37,41-63,65-67
+crates/slipstream_engine/src/providers/anthropic.rs
+  s_77c4875a77399f::t_4d6074f6104aae 113-114
+  s_77c4875a77399f::t_97efe0a6a795bd 1-112,115-191,197-207,212-245
+  s_77c4875a77399f::t_c8a19eb6cb84d7 208-211
+  s_77c4875a77399f::t_db6fcba3f3994b 192-196
+crates/slipstream_engine/src/providers/sse.rs
+  s_77c4875a77399f::t_b810362324022b 1-31
+crates/warp_multi_agent_client/Cargo.toml
+  s_77c4875a77399f::t_be5c0626bf4bef 25-29
+crates/slipstream_engine/Cargo.toml
+  s_77c4875a77399f::t_28662043913268 1-29
+Cargo.lock
+  s_77c4875a77399f::t_111d329d0e2e0a 12747-12762,15691
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.4",
+  "base_commit_sha": "ddb527836ad80314ae770a28f96097df7341aefe",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
