@@ -447,6 +447,8 @@ impl AIRequestUsageModel {
             || is_enterprise_auto_reload_enabled
             || is_self_serve_auto_reload_enabled
             || has_byo_credentials
+            // Uncaged: a local engine means unlimited local AI, no Warp credits.
+            || crate::uncaged::engine_active()
     }
 
     pub fn requests_used(&self) -> usize {

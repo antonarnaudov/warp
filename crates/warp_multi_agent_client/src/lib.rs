@@ -24,6 +24,11 @@ pub enum Error {
 
     #[error("Multi-agent eventsource stream failed: {0:?}")]
     EventSource(Box<reqwest_eventsource::Error>),
+
+    /// An error from the local Uncaged engine (bring-your-own-model backend).
+    #[cfg(not(target_family = "wasm"))]
+    #[error("Local Uncaged engine error")]
+    LocalEngine(#[source] anyhow::Error),
 }
 
 cfg_if::cfg_if! {
@@ -47,6 +52,18 @@ pub async fn generate_multi_agent_output(
     client: &BaseClient,
     request: &warp_multi_agent_api::Request,
 ) -> Result<OutputStream, Error> {
+    // Uncaged seam: if the user has configured a local bring-your-own-model
+    // engine, drive Agent Mode from it instead of POSTing to Warp's servers.
+    // Everything above and below this function is unchanged — the client's
+    // request building, response dispatch, and native tool execution all run as
+    // normal, only the inference source moves onto the user's machine.
+    #[cfg(not(target_family = "wasm"))]
+    if let Some(local_stream) = uncaged_engine::run_if_active(request) {
+        tracing::info!("Uncaged: routing Agent Mode turn to local engine");
+        let mapped = local_stream.map(|event| event.map_err(Error::LocalEngine));
+        return Ok(mapped.boxed());
+    }
+
     let auth_token = client
         .get_or_refresh_access_token()
         .await

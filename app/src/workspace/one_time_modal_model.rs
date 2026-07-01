@@ -419,6 +419,12 @@ impl OneTimeModalModel {
     }
 
     fn check_and_trigger_free_ai_removal_modal(&mut self, ctx: &mut ModelContext<Self>) -> bool {
+        // Uncaged: never show Warp's pricing/credits notice when a local engine
+        // powers AI — it's free, with no account or credits involved.
+        if crate::uncaged::engine_active() {
+            return false;
+        }
+
         // Gated on the OpenWarpNewSettingsModes rollout flag (the server experiment
         // that previously gated this was removed in C1).
         if !FeatureFlag::OpenWarpNewSettingsModes.is_enabled() {

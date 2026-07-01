@@ -14468,6 +14468,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "uncaged_engine"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "futures",
+ "prost-types",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "uuid",
+ "warp_multi_agent_api",
+]
+
+[[package]]
 name = "uneval"
 version = "0.2.3"
 source = "git+https://github.com/warpdotdev/uneval?rev=df4d9fad372aedc447e6f93ca0f930fabaf9dd1a#df4d9fad372aedc447e6f93ca0f930fabaf9dd1a"
@@ -15211,6 +15227,7 @@ dependencies = [
  "tracing-subscriber",
  "typed-path 0.10.0",
  "ui_components",
+ "uncaged_engine",
  "unicase",
  "unicode-general-category",
  "unicode-width 0.1.14",
@@ -15675,6 +15692,7 @@ dependencies = [
  "thiserror 2.0.17",
  "tracing",
  "tracing-futures",
+ "uncaged_engine",
  "warp_core",
  "warp_multi_agent_api",
  "warp_server_client",

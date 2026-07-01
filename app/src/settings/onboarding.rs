@@ -33,11 +33,11 @@ pub fn apply_onboarding_settings(
             if let Some(ui) = ui_customization {
                 apply_ui_customization_settings(ui, true, app);
             }
-            // Agent intent means the user wants AI, but Warp's AI features run
-            // on a Warp account, so AI is only enabled once they have one.
-            // Skipping login leaves AI off even for agent intent (including the
-            // bring-your-own-agents `disable_oz` path).
-            has_account
+            // Agent intent means the user wants AI. Uncaged: a configured local
+            // engine (bring-your-own model/CLI) enables AI with no Warp account,
+            // so agent intent turns AI on whenever an account exists OR the local
+            // engine is active.
+            has_account || crate::uncaged::engine_active()
         }
         SelectedSettings::Terminal {
             ui_customization,

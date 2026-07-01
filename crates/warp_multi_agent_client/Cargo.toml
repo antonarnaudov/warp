@@ -22,3 +22,8 @@ tracing-futures.workspace = true
 warp_core.workspace = true
 warp_multi_agent_api.workspace = true
 warp_server_client.workspace = true
+
+# Uncaged: local bring-your-own-model engine. Routed into the Agent Mode
+# seam in lib.rs. Not built for wasm (uses tokio process + native HTTP streaming).
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+uncaged_engine.workspace = true

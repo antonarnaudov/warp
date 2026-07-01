@@ -305,6 +305,7 @@ wgpu.workspace = true
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 app-installation-detection.workspace = true
+uncaged_engine.workspace = true
 async-io.workspace = true
 axum.workspace = true
 cloud_object_persistence.workspace = true
@@ -1026,7 +1027,7 @@ prompt_cache_expiry_warning = []
 category = "public.app-category.developer-tools"
 copyright = "© 2025, Denver Technologies, Inc"
 identifier = "dev.warp.WarpOss"
-name = "WarpOss"
+name = "Uncaged"
 resources = ["assets/onboarding"]
 icon = ["channels/oss/icon/no-padding/512x512.png", "channels/oss/icon/no-padding/icon.ico"]
 short_description = "The open-source, cloud-backed terminal for individuals and teams."
@@ -1035,7 +1036,7 @@ short_description = "The open-source, cloud-backed terminal for individuals and 
 category = "public.app-category.developer-tools"
 copyright = "© 2025, Denver Technologies, Inc"
 identifier = "dev.warp.Warp-Stable"
-name = "Warp"
+name = "Uncaged Stable"
 osx_frameworks = [
     "frameworks/default/Sentry-Dynamic-WithARM64e.xcframework/macos-arm64_arm64e_x86_64/Sentry.framework",
 ]
@@ -1046,7 +1047,7 @@ short_description = "The cloud-backed terminal for individuals and teams, stable
 category = "public.app-category.developer-tools"
 copyright = "© 2025, Denver Technologies, Inc"
 identifier = "dev.warp.Warp-Preview"
-name = "WarpPreview"
+name = "Uncaged Preview"
 osx_frameworks = [
     "frameworks/default/Sentry-Dynamic-WithARM64e.xcframework/macos-arm64_arm64e_x86_64/Sentry.framework",
 ]
@@ -1057,7 +1058,7 @@ short_description = "The cloud-backed terminal for individuals and teams, featur
 category = "public.app-category.developer-tools"
 copyright = "© 2025, Denver Technologies, Inc"
 identifier = "dev.warp.Warp-Dev"
-name = "WarpDev"
+name = "Uncaged Dev"
 osx_frameworks = [
     "frameworks/dev/Sentry-Dynamic-WithARM64e.xcframework/macos-arm64_arm64e_x86_64/Sentry.framework",
 ]
@@ -1068,7 +1069,7 @@ short_description = "The cloud-backed terminal for individuals and teams, develo
 category = "public.app-category.developer-tools"
 copyright = "© 2025, Denver Technologies, Inc"
 identifier = "dev.warp.Warp-Local"
-name = "WarpLocal"
+name = "Uncaged Local"
 resources = ["assets/onboarding"]
 short_description = "The cloud-backed terminal for individuals and teams, developer build."
 

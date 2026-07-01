@@ -175,6 +175,8 @@ async fn convert_multi_agent_client_error(
         warp_multi_agent_client::Error::EventSource(error) => {
             AIApiError::from_stream_error("GenerateMultiAgentOutput", *error).await
         }
+        #[cfg(not(target_family = "wasm"))]
+        warp_multi_agent_client::Error::LocalEngine(error) => AIApiError::Other(error),
     };
     Arc::new(error)
 }

@@ -2,6 +2,8 @@
 
 mod ai;
 mod alloc;
+/// Bridge to the local Uncaged engine (see `uncaged.rs`).
+mod uncaged;
 mod antivirus;
 #[cfg(target_os = "macos")]
 mod app_menus;

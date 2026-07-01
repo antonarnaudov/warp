@@ -541,7 +541,7 @@ impl LoginSlideView {
             ),
             LoginPurpose::ThirdParty => (
                 "Create an account",
-                "Create a Warp account to enable AI-powered planning, coding, and automations.",
+                "Uncaged is free and needs no account. Connect your own model (API, local model, or CLI) in Settings to power the agent.",
             ),
         };
         let title = FormattedTextElement::from_str(title_text, appearance.ui_font_family(), 36.)
@@ -571,7 +571,7 @@ impl LoginSlideView {
         let tos_line = Flex::row()
             .with_child(
                 ui_builder
-                    .span("By continuing, you agree to Warp's ")
+                    .span("By continuing, you agree to Uncaged's ")
                     .with_style(disclaimer_styles)
                     .build()
                     .finish(),
@@ -963,7 +963,7 @@ impl LoginSlideView {
             ),
             LoginPurpose::WarpAgent | LoginPurpose::ThirdParty => (
                 "Continue without signing in?",
-                "Without an account, you won't have access to Warp's AI features. Sign in anytime to unlock agents and other AI features.",
+                "Uncaged's AI runs entirely on your own model, no account required. Set it up in Settings, AI.",
                 &[],
                 "Sign in",
             ),

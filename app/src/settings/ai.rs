@@ -1660,8 +1660,10 @@ impl AISettings {
             .get()
             .is_anonymous_or_logged_out();
 
+        // Uncaged: a configured local engine makes AI available with no
+        // Warp account (free-for-all, no login required).
         *self.is_any_ai_enabled
-            && !is_anonymous_or_logged_out
+            && (crate::uncaged::engine_active() || !is_anonymous_or_logged_out)
             && !self.is_ai_disabled_due_to_remote_session_org_policy(app)
     }
 
