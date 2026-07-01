@@ -405,6 +405,7 @@ impl SettingsPageMeta for ReferralsPageView {
     }
 
     fn should_render(&self, _ctx: &AppContext) -> bool {
+        return false; // Uncaged: hidden in the free, no-account fork
         true
     }
 

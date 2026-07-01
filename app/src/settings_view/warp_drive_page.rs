@@ -117,6 +117,7 @@ impl SettingsPageMeta for WarpDriveSettingsPageView {
     }
 
     fn should_render(&self, _ctx: &AppContext) -> bool {
+        return false; // Uncaged: hidden in the free, no-account fork
         FeatureFlag::OpenWarpNewSettingsModes.is_enabled()
     }
 
@@ -152,6 +153,7 @@ impl SettingsWidget for WarpDriveHeaderWidget {
     }
 
     fn should_render(&self, app: &AppContext) -> bool {
+        return false; // Uncaged: hidden in the free, no-account fork
         FeatureFlag::SkipFirebaseAnonymousUser.is_enabled()
             && AuthStateProvider::as_ref(app)
                 .get()

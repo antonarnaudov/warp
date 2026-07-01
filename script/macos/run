@@ -34,7 +34,7 @@ if [ "$WARP_CHANNEL" = "local" ]; then
     WARP_SCHEME_NAME="warplocal"
 else
     WARP_APP_PATH="${TARGET_DIR}/debug/bundle/osx/WarpOss.app"
-    WARP_SCHEME_NAME="warposs"
+    WARP_SCHEME_NAME="uncagedoss"
 fi
 DONT_OPEN=false
 # Launches the binary with "open", meaning the Warp process is

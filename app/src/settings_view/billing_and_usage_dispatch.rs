@@ -103,6 +103,7 @@ impl SettingsPageMeta for BillingAndUsageDispatchView {
     }
 
     fn should_render(&self, ctx: &AppContext) -> bool {
+        return false; // Uncaged: hidden in the free, no-account fork
         !AuthStateProvider::as_ref(ctx)
             .get()
             .is_anonymous_or_logged_out()
