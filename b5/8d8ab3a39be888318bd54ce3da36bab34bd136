@@ -1,0 +1,124 @@
+app/src/settings/privacy.rs
+  s_77c4875a77399f::t_d3dd42eddeb8dd 94,104,114
+app/src/apogee.rs
+  s_77c4875a77399f::t_bf931c76548d85 1-19
+crates/apogee_engine/src/tests.rs
+  s_77c4875a77399f::t_bf931c76548d85 1-349
+crates/onboarding/src/slides/intention_slide.rs
+  s_77c4875a77399f::t_af3dc01d03edb2 404
+  s_77c4875a77399f::t_bf931c76548d85 86
+crates/onboarding/src/slides/theme_picker_slide.rs
+  s_77c4875a77399f::t_af3dc01d03edb2 277
+  s_77c4875a77399f::t_bf931c76548d85 606
+crates/apogee_engine/README.md
+  s_77c4875a77399f::t_bf931c76548d85 1-56
+app/assets/bundled/svg/warp-3.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+app/src/auth/auth_view_body.rs
+  s_77c4875a77399f::t_bf931c76548d85 639,997
+app/src/auth/login_slide.rs
+  s_77c4875a77399f::t_bf931c76548d85 544,574,966
+app/assets/bundled/svg/warp-logo-dark.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-4
+crates/onboarding/src/slides/customize_slide.rs
+  s_77c4875a77399f::t_bf931c76548d85 150
+app/assets/bundled/svg/warp-drive.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+crates/apogee_engine/src/system_prompt.rs
+  s_77c4875a77399f::t_bf931c76548d85 1-109
+script/apogee-setup
+  s_77c4875a77399f::t_bf931c76548d85 1-176
+app/src/bin/local.rs
+  s_77c4875a77399f::t_bf931c76548d85 34,42
+crates/onboarding/src/slides/intro_slide.rs
+  s_77c4875a77399f::t_bf931c76548d85 154
+app/src/settings_view/about_page.rs
+  s_77c4875a77399f::t_bf931c76548d85 118
+app/assets/bundled/svg/warp-logo-neutral.svg
+  s_77c4875a77399f::t_a398238693e3e7 3-4,7
+  s_77c4875a77399f::t_bf931c76548d85 2,5-6
+app/assets/bundled/svg/warp.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+app/src/ai/request_usage_model.rs
+  s_77c4875a77399f::t_bf931c76548d85 450-451
+crates/onboarding/src/slides/agent_slide.rs
+  s_77c4875a77399f::t_af3dc01d03edb2 739,745,751
+  s_77c4875a77399f::t_bf931c76548d85 226,236
+app/src/app_menus.rs
+  s_77c4875a77399f::t_bf931c76548d85 247
+crates/onboarding/src/callout/view.rs
+  s_77c4875a77399f::t_bf931c76548d85 62,122,139
+crates/onboarding/src/slides/project_slide.rs
+  s_77c4875a77399f::t_af3dc01d03edb2 302
+  s_77c4875a77399f::t_bf931c76548d85 138
+NOTICE
+  s_77c4875a77399f::t_bf931c76548d85 1,4,8,14,21,23
+  s_77c4875a77399f::t_b648e32fed227c 2-3,5-7,9-13,15-20,22,24-34
+app/src/ai/agent/api/impl.rs
+  s_77c4875a77399f::t_84cae36f5f3d7b 178-179
+crates/apogee_engine/src/engine.rs
+  s_77c4875a77399f::t_bf931c76548d85 1-128
+crates/apogee_engine/src/tools.rs
+  s_77c4875a77399f::t_bf931c76548d85 1-582
+APOGEE.md
+  s_77c4875a77399f::t_bf931c76548d85 1-140
+app/src/settings/ai.rs
+  s_77c4875a77399f::t_6a6cb3c1b2b34f 1664
+  s_77c4875a77399f::t_bf931c76548d85 1663,1666
+app/assets/bundled/svg/warp-logo-light.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-4
+crates/warp_multi_agent_client/Cargo.toml
+  s_77c4875a77399f::t_bf931c76548d85 26,29
+app/src/workspace/one_time_modal_model.rs
+  s_77c4875a77399f::t_bf931c76548d85 422,424
+  s_77c4875a77399f::t_14211a497d7f15 423,425-427
+app/assets/bundled/svg/warp-logo-with-dark-title.svg
+  s_77c4875a77399f::t_bf931c76548d85 6
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+crates/apogee_engine/src/providers/mod.rs
+  s_77c4875a77399f::t_bf931c76548d85 1-72
+app/assets/bundled/svg/warp-logo-with-light-title.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+  s_77c4875a77399f::t_bf931c76548d85 6
+app/src/bin/oss.rs
+  s_77c4875a77399f::t_bf931c76548d85 42,50
+crates/warp_multi_agent_client/src/lib.rs
+  s_77c4875a77399f::t_bf931c76548d85 28,30,55,61-62
+crates/apogee_engine/src/lib.rs
+  s_77c4875a77399f::t_bf931c76548d85 1-67
+Cargo.toml
+  s_77c4875a77399f::t_bf931c76548d85 34
+app/src/root_view.rs
+  s_77c4875a77399f::t_bf931c76548d85 106,701,744,796,1168,1353
+app/Cargo.toml
+  s_77c4875a77399f::t_bf931c76548d85 308,1030,1039,1050,1061,1072
+app/src/settings/onboarding.rs
+  s_77c4875a77399f::t_bf931c76548d85 36,40
+  s_77c4875a77399f::t_381d0b130d0b0d 37-39
+crates/apogee_engine/Cargo.toml
+  s_77c4875a77399f::t_bf931c76548d85 1-29
+crates/apogee_engine/src/config.rs
+  s_77c4875a77399f::t_bf931c76548d85 1,9,11-16,24,40,104,129-130,132,138,141,146,165,176,179,185-186,194,197,200,206-210,236,246
+app/assets/bundled/svg/warp-2.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+app/src/lib.rs
+  s_77c4875a77399f::t_bf931c76548d85 5-6
+Cargo.lock
+  s_77c4875a77399f::t_f96e6366b97b1c 561-576,14999,15688
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.6",
+  "base_commit_sha": "b58d8ab3a39be888318bd54ce3da36bab34bd136",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
