@@ -1,0 +1,145 @@
+crates/onboarding/src/slides/agent_slide.rs
+  s_77c4875a77399f::t_af3dc01d03edb2 739,745,751
+  s_77c4875a77399f::t_bf931c76548d85 226,236
+crates/warp_multi_agent_client/src/lib.rs
+  s_77c4875a77399f::t_43dc5eeba20933 56-60,63-66
+  s_77c4875a77399f::t_bf931c76548d85 28,30,55,61-62
+  s_77c4875a77399f::t_30c15d885f1565 27,29,31
+crates/onboarding/src/slides/project_slide.rs
+  s_77c4875a77399f::t_af3dc01d03edb2 302
+  s_77c4875a77399f::t_bf931c76548d85 138
+crates/onboarding/src/slides/theme_picker_slide.rs
+  s_77c4875a77399f::t_af3dc01d03edb2 277
+  s_77c4875a77399f::t_bf931c76548d85 606
+app/Cargo.toml
+  s_77c4875a77399f::t_bf931c76548d85 308,1030,1039,1050,1061,1072
+app/src/ai/agent/api/impl.rs
+  s_77c4875a77399f::t_84cae36f5f3d7b 178-179
+app/src/app_menus.rs
+  s_77c4875a77399f::t_bf931c76548d85 247
+crates/onboarding/src/slides/customize_slide.rs
+  s_77c4875a77399f::t_bf931c76548d85 150
+crates/onboarding/src/slides/intro_slide.rs
+  s_77c4875a77399f::t_bf931c76548d85 154
+app/src/ai/request_usage_model.rs
+  s_77c4875a77399f::t_bf931c76548d85 450-451
+app/assets/bundled/svg/warp-logo-with-light-title.svg
+  s_77c4875a77399f::t_bf931c76548d85 6
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+app/src/settings_view/about_page.rs
+  s_77c4875a77399f::t_bf931c76548d85 118
+app/src/bin/local.rs
+  s_77c4875a77399f::t_bf931c76548d85 34,42
+app/assets/bundled/svg/warp-logo-neutral.svg
+  s_77c4875a77399f::t_a398238693e3e7 3-4,7
+  s_77c4875a77399f::t_bf931c76548d85 2,5-6
+app/src/workspace/one_time_modal_model.rs
+  s_77c4875a77399f::t_14211a497d7f15 423,425-427
+  s_77c4875a77399f::t_bf931c76548d85 422,424
+app/assets/bundled/svg/warp-logo-with-dark-title.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+  s_77c4875a77399f::t_bf931c76548d85 6
+crates/warp_multi_agent_client/Cargo.toml
+  s_77c4875a77399f::t_be5c0626bf4bef 25,27-28
+  s_77c4875a77399f::t_bf931c76548d85 26,29
+app/src/root_view.rs
+  s_77c4875a77399f::t_bf931c76548d85 106,701,744,796,1168,1353
+app/assets/bundled/svg/warp-3.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+app/src/settings/privacy.rs
+  s_77c4875a77399f::t_d3dd42eddeb8dd 94,104,114
+crates/onboarding/src/callout/view.rs
+  s_77c4875a77399f::t_bf931c76548d85 62,122,139
+app/assets/bundled/svg/warp-drive.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+app/src/auth/login_slide.rs
+  s_77c4875a77399f::t_bf931c76548d85 544,574,966
+app/assets/bundled/svg/warp-2.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+NOTICE
+  s_77c4875a77399f::t_b648e32fed227c 2-3,5-7,9-13,15-20,22,24-34
+  s_77c4875a77399f::t_bf931c76548d85 1,4,8,14,21,23
+app/src/settings/ai.rs
+  s_77c4875a77399f::t_bf931c76548d85 1663,1666
+  s_77c4875a77399f::t_6a6cb3c1b2b34f 1664
+app/src/auth/auth_view_body.rs
+  s_77c4875a77399f::t_bf931c76548d85 639,997
+app/assets/bundled/svg/warp.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-5
+app/src/lib.rs
+  s_77c4875a77399f::t_bf931c76548d85 5-6
+app/assets/bundled/svg/warp-logo-light.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-4
+app/assets/bundled/svg/warp-logo-dark.svg
+  s_77c4875a77399f::t_a398238693e3e7 2-4
+crates/onboarding/src/slides/intention_slide.rs
+  s_77c4875a77399f::t_af3dc01d03edb2 404
+  s_77c4875a77399f::t_bf931c76548d85 86
+app/src/settings/onboarding.rs
+  s_77c4875a77399f::t_bf931c76548d85 36,40
+  s_77c4875a77399f::t_381d0b130d0b0d 37-39
+Cargo.toml
+  s_77c4875a77399f::t_bf931c76548d85 34
+app/src/bin/oss.rs
+  s_77c4875a77399f::t_bf931c76548d85 42,50
+UNCAGED.md
+  s_77c4875a77399f::t_5021f8a5e966d0 1-140
+app/src/uncaged.rs
+  s_77c4875a77399f::t_0bb83bcff5b3a5 1-19
+crates/uncaged_engine/Cargo.toml
+  s_77c4875a77399f::t_660eb9eeb21761 1-29
+crates/uncaged_engine/README.md
+  s_77c4875a77399f::t_d1ea1f36413d1f 1-56
+crates/uncaged_engine/src/config.rs
+  s_77c4875a77399f::t_01b9e5c08505ab 1-250
+crates/uncaged_engine/src/engine.rs
+  s_77c4875a77399f::t_79fb919a803209 1-128
+crates/uncaged_engine/src/lib.rs
+  s_77c4875a77399f::t_7f9b341d409c3f 1-69
+crates/uncaged_engine/src/model.rs
+  s_77c4875a77399f::t_41bc8b235d4800 1-107
+crates/uncaged_engine/src/proto.rs
+  s_77c4875a77399f::t_8f801fba6482a4 1-67
+crates/uncaged_engine/src/providers/acp.rs
+  s_77c4875a77399f::t_fb443ecc133572 1-183
+crates/uncaged_engine/src/providers/anthropic.rs
+  s_77c4875a77399f::t_9ae08bdf53fe97 1-245
+crates/uncaged_engine/src/providers/mod.rs
+  s_77c4875a77399f::t_58b4edb1ca9809 1-72
+crates/uncaged_engine/src/providers/openai.rs
+  s_77c4875a77399f::t_c698048cbf46cf 1-243
+crates/uncaged_engine/src/providers/sse.rs
+  s_77c4875a77399f::t_a43f6fb5160508 1-31
+crates/uncaged_engine/src/request_parse.rs
+  s_77c4875a77399f::t_a427622387845c 1-165
+crates/uncaged_engine/src/system_prompt.rs
+  s_77c4875a77399f::t_617bdceae3edd0 1-109
+crates/uncaged_engine/src/tests.rs
+  s_77c4875a77399f::t_671be1933d73a4 1-349
+crates/uncaged_engine/src/tools.rs
+  s_77c4875a77399f::t_4e72201c3e8066 1-582
+crates/uncaged_engine/src/wire.rs
+  s_77c4875a77399f::t_b7624b2942075d 1-131
+script/uncaged-setup
+  s_77c4875a77399f::t_c3307f69dfdd7e 1-176
+Cargo.lock
+  s_77c4875a77399f::t_7f2e30421b3eba 14470-14485,15230,15695
+crates/uncaged_engine/src/live_tests.rs
+  s_77c4875a77399f::t_0a32b52bec4d4e 1-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.6",
+  "base_commit_sha": "9de0fac0b05dac5816b0bf484e72b391ae8ad7bc",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
