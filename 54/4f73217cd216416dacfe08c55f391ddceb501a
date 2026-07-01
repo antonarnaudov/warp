@@ -1,0 +1,53 @@
+crates/warp_core/src/paths.rs
+  s_77c4875a77399f::t_242cd5d3f3404e 40,89
+crates/warpui/src/browser.rs
+  s_77c4875a77399f::t_242cd5d3f3404e 21
+crates/warp_core/src/channel/state.rs
+  s_77c4875a77399f::t_242cd5d3f3404e 40,399
+crates/warpui/src/browser_tests.rs
+  s_77c4875a77399f::t_242cd5d3f3404e 26
+app/src/root_view.rs
+  s_77c4875a77399f::t_bf893ffc6711d7 2117-2118,2121
+  s_77c4875a77399f::t_0181ce01e3cd2e 1676-1679,1690
+app/src/settings_view/billing_and_usage_dispatch.rs
+  s_77c4875a77399f::t_301b38d21cdad6 106
+app/src/bin/oss.rs
+  s_77c4875a77399f::t_242cd5d3f3404e 14,46,62
+app/src/settings_view/warp_drive_page.rs
+  s_77c4875a77399f::t_301b38d21cdad6 120,156
+crates/warp_core/src/paths_tests.rs
+  s_77c4875a77399f::t_89c2a7dbe9da72 11,28,43-44
+  s_77c4875a77399f::t_242cd5d3f3404e 71,88,139
+app/src/settings_view/environments_page.rs
+  s_77c4875a77399f::t_301b38d21cdad6 2026
+app/src/settings_view/referrals_page.rs
+  s_77c4875a77399f::t_301b38d21cdad6 408
+app/Cargo.toml
+  s_77c4875a77399f::t_242cd5d3f3404e 1029
+app/src/settings_view/teams_page.rs
+  s_77c4875a77399f::t_301b38d21cdad6 1847
+app/src/settings_view/platform_page.rs
+  s_77c4875a77399f::t_301b38d21cdad6 913
+app/channels/oss/dev.uncaged.WarpOss.desktop
+  s_77c4875a77399f::t_bf8d60db3dc8a8 7,11,15,22-23
+flake.nix
+  s_77c4875a77399f::t_04f96c0656dbfe 207-209,216
+script/macos/run
+  s_77c4875a77399f::t_8ef47656016c96 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.6",
+  "base_commit_sha": "544f73217cd216416dacfe08c55f391ddceb501a",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
