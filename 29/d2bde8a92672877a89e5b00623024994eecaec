@@ -1,0 +1,809 @@
+app/src/server/server_api.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 152,351
+app/assets/bundled/svg/oz.svg
+  s_77c4875a77399f::t_2355386266e9fc 2-3
+app/src/settings_view/code_page.rs
+  s_77c4875a77399f::t_635b3e6049a9ca 83,86
+app/src/terminal/view/shared_session/conversation_ended_tombstone_view.rs
+  s_77c4875a77399f::t_27151b41cd3405 239-240
+app/assets/bundled/svg/warp-loading-0.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/workspace/home.rs
+  s_77c4875a77399f::t_33209bd7a4df91 11,13
+app/src/ai/agent_tips.rs
+  s_77c4875a77399f::t_a7df9816ff61d6 210
+  s_77c4875a77399f::t_8b98615c8edde6 91,98,105,112,130,137,144,151,158,165,172,179,186,193,214,221,235,249,256,263,270,277,284,291,419
+  s_77c4875a77399f::t_db2d8368ff80dd 111
+  s_77c4875a77399f::t_e2c1a0d388516e 199
+  s_77c4875a77399f::t_41eadb4ca94044 129
+crates/warp_core/src/paths.rs
+  s_77c4875a77399f::t_dafad4110f4a52 40,89
+app/Cargo.toml
+  s_77c4875a77399f::t_42f717ac461a54 689-692
+  s_77c4875a77399f::t_e5cefba5910913 615-618
+  s_77c4875a77399f::t_c1b3be02bc2e89 680-682
+  s_77c4875a77399f::t_2cf9ecb4a871a6 670-671
+  s_77c4875a77399f::t_3e06648ab1af64 701-703
+crates/onboarding/src/model_tests.rs
+  s_77c4875a77399f::t_96f22d847313d7 228
+  s_77c4875a77399f::t_362afa6b626a86 218,221
+app/src/terminal/model/blocks/selection_tests.rs
+  s_77c4875a77399f::t_8b98615c8edde6 706-707,731,749,767,801-802,838,858,931-932,935,955
+app/src/uri/mod.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 346
+app/assets/bundled/svg/lm-studio.svg
+  s_77c4875a77399f::t_271249b78a2254 1,4
+  s_77c4875a77399f::t_667969c76658a8 2-3
+app/assets/bundled/svg/warp-loading-1.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/terminal/view/use_agent_footer/mod.rs
+  s_77c4875a77399f::t_70a69158c68316 1077
+  s_77c4875a77399f::t_a9d7b6981ef4c4 312
+  s_77c4875a77399f::t_0384563a448d18 1091
+crates/uncaged_engine/src/tools.rs
+  s_77c4875a77399f::t_08ce1ae1ad09e7 35-38
+  s_77c4875a77399f::t_5911984e11f4ef 154-157,164
+  s_77c4875a77399f::t_3e89ff5211c0da 465-487
+  s_77c4875a77399f::t_f64ae1c82c6b7b 158-163
+  s_77c4875a77399f::t_dc86201a6afb8e 86-88
+app/src/ai/blocklist/agent_view/agent_input_footer/mod.rs
+  s_77c4875a77399f::t_b16a4e2e42bbd4 450
+  s_77c4875a77399f::t_f8a1e2c6d5962b 464
+  s_77c4875a77399f::t_6da71cd4a3ee5c 476
+  s_77c4875a77399f::t_93dd006ccd5239 437
+  s_77c4875a77399f::t_7dba4fb867e752 462
+  s_77c4875a77399f::t_ac7967f30300b3 1388,1390-1391
+  s_77c4875a77399f::t_ce7b304e13ff3f 1405,1407-1408
+app/src/terminal/view/inline_banner/alias_expansion.rs
+  s_77c4875a77399f::t_2866e0d4f14193 91
+app/src/ai/agent/mod.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 683,818,820
+app/resources/tab_configs/default_worktree.toml
+  s_77c4875a77399f::t_83899b9eeb4665 2,6
+app/src/ai/execution_profiles/editor/ui_helpers.rs
+  s_77c4875a77399f::t_65e8cefacca9de 270
+app/src/terminal/view/tooltips.rs
+  s_77c4875a77399f::t_12a8219dda8ce7 62
+app/src/ai/blocklist/block/cli.rs
+  s_77c4875a77399f::t_8b98615c8edde6 1548
+app/src/terminal/input/models/view.rs
+  s_77c4875a77399f::t_b5710309172941 187-201
+app/assets/bundled/svg/warp-loading-9.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/auth/login_slide.rs
+  s_77c4875a77399f::t_8b98615c8edde6 46
+app/src/terminal/view/init.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 795,813,824
+app/src/ai/agent_conversations_model_tests.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 2170
+app/src/terminal/cli_agent_sessions/plugin_manager/gemini.rs
+  s_77c4875a77399f::t_75435fe43af970 113
+  s_77c4875a77399f::t_b898e140132726 109
+  s_77c4875a77399f::t_e076175a9c21c3 142
+  s_77c4875a77399f::t_78aaabec5e6446 139
+  s_77c4875a77399f::t_01411d00435c04 126
+  s_77c4875a77399f::t_a536a7cd9faefb 129
+app/assets/bundled/svg/warp-logo-with-dark-title.svg
+  s_77c4875a77399f::t_968d28723ddcb5 1-7,9
+app/src/settings_view/privacy_page.rs
+  s_77c4875a77399f::t_8b98615c8edde6 84
+app/src/terminal/cli_agent_sessions/plugin_manager/claude.rs
+  s_77c4875a77399f::t_393629232642d8 224
+  s_77c4875a77399f::t_892e83c36c0a95 218
+  s_77c4875a77399f::t_2cf23ff86793dc 148
+  s_77c4875a77399f::t_be3e3909551f82 214
+  s_77c4875a77399f::t_fcf3138dfaa087 239
+  s_77c4875a77399f::t_c2ee256421f57f 152
+app/src/search/command_search/warp_ai.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 32-33,61,136,140,142
+crates/uncaged_engine/src/connections.rs
+  s_77c4875a77399f::t_a851d369aad167 96-102
+  s_77c4875a77399f::t_fb763ee1801842 332-337,339-347
+  s_77c4875a77399f::t_8af3fcfb063321 303-318
+  s_77c4875a77399f::t_c09716caca7316 270-274
+  s_77c4875a77399f::t_1fb80ce7c60f3e 1-95,103-183,226-269,275-302,319-331,338,348-460,463,466-468,473-485
+  s_77c4875a77399f::t_7664e1d51cb0db 461-462,464-465,469-472
+  s_77c4875a77399f::t_b60a14bbfb63bc 184-225
+app/src/terminal/model/secrets.rs
+  s_77c4875a77399f::t_1f2b8c7df4e1e0 631
+crates/onboarding/src/slides/customize_slide.rs
+  s_77c4875a77399f::t_ed62bc0d6d861c 319
+app/assets/bundled/bootstrap/legacy_remote_subshell_bootstrap_block_output.txt
+  s_77c4875a77399f::t_83899b9eeb4665 1
+app/src/settings_view/mod_tests.rs
+  s_77c4875a77399f::t_d2105b3c71db3c 174
+  s_77c4875a77399f::t_3d9ea581761d8d 752
+app/src/themes/default_themes.rs
+  s_77c4875a77399f::t_ce06cb96bfadf0 617-662
+app/src/terminal/input/models/model_spec_scores.rs
+  s_77c4875a77399f::t_ea0c5ec89536b9 22
+app/src/ai/mod.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 4
+app/src/util/bindings.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 120,122
+app/resources/tab_configs/new_tab_config_template.toml
+  s_77c4875a77399f::t_015e2e8093a23d 1-2,4,7
+app/src/settings_view/custom_inference_modal.rs
+  s_77c4875a77399f::t_73f0fd33e59a75 63-74
+  s_77c4875a77399f::t_aeaac81263ee83 505-510
+  s_77c4875a77399f::t_d2afeeb9c1e1f5 93-95
+  s_77c4875a77399f::t_357915906f9ee9 709-718,722
+  s_77c4875a77399f::t_ee88ee3930b093 783-787,789-802
+  s_77c4875a77399f::t_0e14faf5623e21 1082-1091
+  s_77c4875a77399f::t_15f2d6c876266e 567-576,579-582,585-587,591-594,600-605
+  s_77c4875a77399f::t_8072d8612ae169 753-757,759
+  s_77c4875a77399f::t_ded2451d83b34a 357-374
+  s_77c4875a77399f::t_1804bbfd7c77dc 423-426
+  s_77c4875a77399f::t_686613adfc5556 127,736,811,816,945
+  s_77c4875a77399f::t_506b58b8898c07 240
+app/src/ai/agent/api.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 232
+app/src/terminal/view/zero_state_block.rs
+  s_77c4875a77399f::t_fd054b7cd19476 20
+app/src/util/tooltips.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 240,242
+  s_77c4875a77399f::t_b9aa3678f9d145 204
+app/src/settings_view/features/external_editor.rs
+  s_77c4875a77399f::t_8b98615c8edde6 361
+  s_77c4875a77399f::t_51aa8299227e1d 153
+  s_77c4875a77399f::t_92c040090efb92 309
+  s_77c4875a77399f::t_658e7ed7b7cd2e 357
+  s_77c4875a77399f::t_7575ea9d94ea80 175
+app/src/resource_center/keybindings_page.rs
+  s_77c4875a77399f::t_c6d9371b3ab990 59
+app/src/workspace/hoa_onboarding/hoa_onboarding_flow.rs
+  s_77c4875a77399f::t_8b98615c8edde6 472
+  s_77c4875a77399f::t_ed46b5e8f3f6b7 480
+app/assets/bundled/svg/warp-loading-8.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+crates/uncaged_engine/src/providers/acp.rs
+  s_77c4875a77399f::t_ca74c477e7f44f 208-214,217-223,231-246,253
+  s_77c4875a77399f::t_653e8618445f0b 176-182
+  s_77c4875a77399f::t_2d27abe6dade1b 168-172,183-196
+  s_77c4875a77399f::t_f3efb216b4f7d4 67-104
+  s_77c4875a77399f::t_6fda9d58f35b02 1,3-4,6-16,20-24,34,41-65,108-112,134-163,215,248-252,254,258-285
+  s_77c4875a77399f::t_bda45ed3c9b4ed 66
+  s_77c4875a77399f::t_cd1b1db6074eed 286
+app/assets/bundled/svg/warp-logo-dark.svg
+  s_77c4875a77399f::t_968d28723ddcb5 1-10
+app/src/ai/agent_sdk/driver.rs
+  s_77c4875a77399f::t_8b98615c8edde6 3473
+app/src/ai_assistant/requests.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 26,168
+app/src/ai_assistant/transcript.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 60
+UNCAGED.md
+  s_77c4875a77399f::t_9f1ba1cb665738 81-92,97-100
+app/src/settings_view/appearance_page.rs
+  s_77c4875a77399f::t_7ece981e2ce4f9 246
+  s_77c4875a77399f::t_8b98615c8edde6 2707,3297,5207
+  s_77c4875a77399f::t_3d9ea581761d8d 2952
+  s_77c4875a77399f::t_a07b15d7c8d688 3481
+  s_77c4875a77399f::t_eec1b0d435161c 1631
+  s_77c4875a77399f::t_ab43c0f2451e6d 4889
+  s_77c4875a77399f::t_d647564b77b7aa 2992
+  s_77c4875a77399f::t_b01f5939e80f68 1607
+app/src/settings_view/mcp_servers/list_page.rs
+  s_77c4875a77399f::t_8b98615c8edde6 1144,1182
+  s_77c4875a77399f::t_bdbd97bddae6d6 1277-1278
+  s_77c4875a77399f::t_0d4258d2f434d9 1289
+  s_77c4875a77399f::t_3d9ea581761d8d 72
+app/src/terminal/view/open_in_warp.rs
+  s_77c4875a77399f::t_f833328fdcc037 227
+  s_77c4875a77399f::t_fa8ba0010e3320 236
+  s_77c4875a77399f::t_8b98615c8edde6 32-33
+  s_77c4875a77399f::t_4ca4b50fd87a38 243
+BRANDING.md
+  s_77c4875a77399f::t_337a07d7d5237a 1-93
+app/src/settings_view/admin_actions.rs
+  s_77c4875a77399f::t_8b98615c8edde6 28
+script/uncaged-setup
+  s_77c4875a77399f::t_3d5f082f21c35a 128-142
+  s_77c4875a77399f::t_94b2510cfeb4dc 76-77
+app/src/terminal/profile_model_selector.rs
+  s_77c4875a77399f::t_a3eef018ea2ac7 2145
+  s_77c4875a77399f::t_f31cdd47a49437 803-805
+  s_77c4875a77399f::t_200fcbed714ce2 246-257,338,356-357
+  s_77c4875a77399f::t_c6261d575f417a 1079-1085
+  s_77c4875a77399f::t_89c662726fa4d4 1789-1791
+  s_77c4875a77399f::t_7f4b88d3a512a2 2299-2343,2348-2357
+  s_77c4875a77399f::t_f04daf480b57d1 204-210
+  s_77c4875a77399f::t_d6776448bd7292 258-337,339-355
+app/src/terminal/view/inline_banner/notifications_discovery.rs
+  s_77c4875a77399f::t_6a9894403b2f3f 112
+app/src/ai/harness_display.rs
+  s_77c4875a77399f::t_2d8f4b27ae934f 20
+app/src/terminal/view/ambient_agent/host_selector.rs
+  s_77c4875a77399f::t_6262506e8b0fc0 59
+crates/uncaged_engine/src/providers/mod.rs
+  s_77c4875a77399f::t_16c9df12f21778 42-45
+  s_77c4875a77399f::t_b5105739df84f9 70,72-73
+app/src/workspace/view/vertical_tabs.rs
+  s_77c4875a77399f::t_9e2042f016bf7a 3967
+crates/warpui/src/rendering/wgpu/resources.rs
+  s_77c4875a77399f::t_0b65c88a0ecab2 761
+crates/uncaged_engine/src/connections_tests.rs
+  s_77c4875a77399f::t_e6751378061bd8 1-202,255-258,261-263,265,267,269-277,282-286
+  s_77c4875a77399f::t_343cbbef043e7a 203-254
+  s_77c4875a77399f::t_46f4c3c3931542 287-341
+  s_77c4875a77399f::t_7b535f560f0ff5 259-260,264,266,268,278-281
+app/src/tips/tip_view.rs
+  s_77c4875a77399f::t_1dc39a610851bc 129
+  s_77c4875a77399f::t_4eb5de6d73ce42 154
+app/src/ai/blocklist/block/view_impl.rs
+  s_77c4875a77399f::t_039aad781e3d13 670-671
+app/src/ai/blocklist/block.rs
+  s_77c4875a77399f::t_8b98615c8edde6 6282
+app/assets/bundled/svg/mistral.svg
+  s_77c4875a77399f::t_667969c76658a8 2
+  s_77c4875a77399f::t_4045fdc8776263 1,3
+crates/warpui_core/src/platform/app.rs
+  s_77c4875a77399f::t_0b65c88a0ecab2 36
+crates/warp_core/src/paths_tests.rs
+  s_77c4875a77399f::t_dafad4110f4a52 11,28,43-44
+  s_77c4875a77399f::t_bc02d3106d85b2 135,143
+app/src/quit_warning/mod.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 434
+app/src/workspace/view/wasm_view.rs
+  s_77c4875a77399f::t_771a93383e0604 46
+app/src/drive/import/modal_body.rs
+  s_77c4875a77399f::t_8b98615c8edde6 38
+app/src/drive/index.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 943
+app/src/terminal/view/init_project/mod.rs
+  s_77c4875a77399f::t_d99bf0e9069be7 43
+app/src/workspace/mod.rs
+  s_77c4875a77399f::t_cc32b5a78634c0 1164-1165
+  s_77c4875a77399f::t_951d1e7aae7176 794
+  s_77c4875a77399f::t_1ba96c35843d5e 1190
+  s_77c4875a77399f::t_ab43c0f2451e6d 1220,1227
+  s_77c4875a77399f::t_ae68649ce7086f 1529
+  s_77c4875a77399f::t_228262014f2085 1210-1211
+  s_77c4875a77399f::t_3d9ea581761d8d 1051
+  s_77c4875a77399f::t_3935a4b5594ee4 1214,1237,1244
+  s_77c4875a77399f::t_a9d7b6981ef4c4 1298,1305
+  s_77c4875a77399f::t_002fdcafac2688 1601
+  s_77c4875a77399f::t_fd9300b9a705c7 822
+app/assets/bundled/svg/openrouter.svg
+  s_77c4875a77399f::t_667969c76658a8 2
+  s_77c4875a77399f::t_fbe2bdc5c71417 1,3
+app/src/resource_center/section_views/changelog_section.rs
+  s_77c4875a77399f::t_8b98615c8edde6 370
+app/assets/bundled/svg/warp-loading-3.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/lib.rs
+  s_77c4875a77399f::t_1960983af64ecb 16-18
+app/src/workspace/cli_install.rs
+  s_77c4875a77399f::t_d0ef06a7c9f8b0 233
+  s_77c4875a77399f::t_a8736ba0ba9cd2 238
+  s_77c4875a77399f::t_2ec6ada56e1cbd 111
+  s_77c4875a77399f::t_ab43c0f2451e6d 10,22,199,208,211,213
+  s_77c4875a77399f::t_a53b7d8209a610 228
+  s_77c4875a77399f::t_59cccae51eaa3a 75
+app/src/themes/theme.rs
+  s_77c4875a77399f::t_df035e0a9a443f 48-49
+  s_77c4875a77399f::t_19414fcbfc050b 498
+  s_77c4875a77399f::t_b0e10b7c97d3dc 137-138
+  s_77c4875a77399f::t_98bfc274164564 135
+app/src/workspace/view.rs
+  s_77c4875a77399f::t_b903af8f449c2d 9481
+  s_77c4875a77399f::t_10835bce690730 14635
+  s_77c4875a77399f::t_a6de8cdb078ad3 21887
+  s_77c4875a77399f::t_7169968992a1fe 23375
+  s_77c4875a77399f::t_9847725967845b 567
+  s_77c4875a77399f::t_2648541949b7fd 13971
+  s_77c4875a77399f::t_5831da740d2ddc 9535
+  s_77c4875a77399f::t_ab43c0f2451e6d 872,8836,8841,8846,8850,8857,8862,18759,21797,23259,23268,24783
+  s_77c4875a77399f::t_82395cc231a8e3 15202,15617
+  s_77c4875a77399f::t_4da819dfad66e6 20927-20928
+  s_77c4875a77399f::t_345c9390f63048 21299
+  s_77c4875a77399f::t_ba4727f372502f 21861
+  s_77c4875a77399f::t_4de1ae862f3538 26725-26729
+  s_77c4875a77399f::t_8b98615c8edde6 6808,8844,12135,20431,23367,24822
+  s_77c4875a77399f::t_83d56c92c59420 21872,21897
+  s_77c4875a77399f::t_a9d7b6981ef4c4 3116,3129,4716-4718,4731,14641,18668,19472
+  s_77c4875a77399f::t_78c16a97a98de9 7737,9504
+  s_77c4875a77399f::t_506151957d55a9 8869,8876,8881,8888,8895,8900
+  s_77c4875a77399f::t_dbdc3a664773e1 596
+  s_77c4875a77399f::t_e85de1c4c2bb55 9540-9542
+app/src/pane_group/pane/local_harness_launch.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 88,91,94
+app/assets/bundled/svg/warp-logo-light.svg
+  s_77c4875a77399f::t_968d28723ddcb5 1-10
+app/src/terminal/warpify/settings.rs
+  s_77c4875a77399f::t_e50923aada27bb 52
+app/src/brand.rs
+  s_77c4875a77399f::t_c8c794469127c9 39
+  s_77c4875a77399f::t_da1cbacc9be3e9 18
+  s_77c4875a77399f::t_b5acce2bd28149 1-17,19-38,40-68
+app/src/pane_group/mod.rs
+  s_77c4875a77399f::t_a42c4310db07a0 3015
+  s_77c4875a77399f::t_8b98615c8edde6 276
+app/src/ai/blocklist/block/view_impl/common.rs
+  s_77c4875a77399f::t_23f1299d0d3fce 3501-3503
+  s_77c4875a77399f::t_8bfbb83d1a6218 567-571
+  s_77c4875a77399f::t_f06476c3f5a075 609
+  s_77c4875a77399f::t_3d9ea581761d8d 109,3066,3093
+  s_77c4875a77399f::t_1245ffa99b8caf 111
+app/assets/bundled/svg/warp-loading-11.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/assets/bundled/svg/warp-loading-2.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/assets/bundled/svg/warp.svg
+  s_77c4875a77399f::t_968d28723ddcb5 2-4
+app/src/settings_view/referrals_page.rs
+  s_77c4875a77399f::t_8b98615c8edde6 95
+app/src/resource_center/sections.rs
+  s_77c4875a77399f::t_ae68649ce7086f 40,46,65,70-71,76-77
+  s_77c4875a77399f::t_8b98615c8edde6 66,72,78
+app/src/ai/blocklist/telemetry_banner.rs
+  s_77c4875a77399f::t_0bfe27444e2225 19-20
+  s_77c4875a77399f::t_8b98615c8edde6 21
+crates/warp_cli/src/lib.rs
+  s_77c4875a77399f::t_0b65c88a0ecab2 385
+app/src/terminal/view/inline_banner/open_in_warp.rs
+  s_77c4875a77399f::t_da723efc7bef89 62,64,68
+  s_77c4875a77399f::t_896fe5df870918 81-82
+  s_77c4875a77399f::t_b07abc8edbaece 51
+crates/onboarding/src/lib.rs
+  s_77c4875a77399f::t_5dfe193adb9052 31,35,38-41
+app/src/settings/theme.rs
+  s_77c4875a77399f::t_42fd2aeb3ec608 17-18
+app/assets/bundled/svg/warp-loading-10.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/workspace/view/orchestration_launch_modal/view.rs
+  s_77c4875a77399f::t_8b98615c8edde6 23
+app/src/ai_assistant/panel.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 71,147,154,161,168,657,664
+app/assets/bundled/svg/warp-loading-5.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/terminal/cli_agent_sessions/plugin_manager/mod.rs
+  s_77c4875a77399f::t_9f768a6e6f0005 208
+  s_77c4875a77399f::t_5effbd258e7b76 203
+app/assets/bundled/svg/warp-2.svg
+  s_77c4875a77399f::t_968d28723ddcb5 2-4
+app/src/drive/workflows/modal.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 426,1727
+app/src/ai/agent/mod_tests.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 103
+app/src/settings/code.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 12
+app/assets/bundled/svg/ollama.svg
+  s_77c4875a77399f::t_26fe613de79a70 1,3
+  s_77c4875a77399f::t_667969c76658a8 2
+app/src/ai_assistant/mod.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 1,35-36
+app/src/terminal/view/block_onboarding/onboarding_prompt_block.rs
+  s_77c4875a77399f::t_f4367426428ef2 327
+  s_77c4875a77399f::t_b04ce4d055a2a6 242
+  s_77c4875a77399f::t_0b851f2ce38cbc 64,66
+  s_77c4875a77399f::t_8b98615c8edde6 69
+app/src/ai/agent_management/cloud_setup_guide_view.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 252
+  s_77c4875a77399f::t_c5010b36205819 218
+  s_77c4875a77399f::t_26c6e6fd3b9128 458
+  s_77c4875a77399f::t_3ee8e21ef59ff4 531
+  s_77c4875a77399f::t_d9be06b45fc241 159
+  s_77c4875a77399f::t_8b98615c8edde6 34,36
+app/src/settings_view/ai_page.rs
+  s_77c4875a77399f::t_2cecc8dd863702 4971,4997-4998
+  s_77c4875a77399f::t_0d890b22371451 8363,8367
+  s_77c4875a77399f::t_636888d29ca6d2 2571-2576
+  s_77c4875a77399f::t_3d79fe285b85b7 3859-3863
+  s_77c4875a77399f::t_9c78428b86635c 8262,8269
+  s_77c4875a77399f::t_1c5fe532441b60 2286-2390,2400-2401,2407-2415,2418-2436,2454,2457-2483
+  s_77c4875a77399f::t_98f5fb33a7b396 38
+  s_77c4875a77399f::t_f34c49fc5b3ec0 8293,8309-8310,8325-8327
+  s_77c4875a77399f::t_29b49c30920739 2647-2650
+  s_77c4875a77399f::t_ab43c0f2451e6d 313-314,7456,7967
+  s_77c4875a77399f::t_c61a0a14ed578e 1843-1846
+  s_77c4875a77399f::t_0bba122794c775 2391-2399,2402-2406,2416-2417
+  s_77c4875a77399f::t_e51b4bd4a909dd 2537-2538
+  s_77c4875a77399f::t_375e7c20f1a769 2437-2453,2455-2456
+  s_77c4875a77399f::t_7a3b7c57f5c8b1 8072
+  s_77c4875a77399f::t_10eaef83fe3b9a 9208
+  s_77c4875a77399f::t_8b98615c8edde6 195-196,6355,6433,6947,6993,7078
+  s_77c4875a77399f::t_6de75bdebd69a0 8473-8474,8478-8480
+  s_77c4875a77399f::t_c14b2d2fddb05c 4652-4660
+  s_77c4875a77399f::t_dac0b61aa8406d 9642,9644
+  s_77c4875a77399f::t_a2fff4c7f2bac3 175-178
+  s_77c4875a77399f::t_5e7989f9b565f6 720-729
+  s_77c4875a77399f::t_bbafa34fa67a4a 8381-8385,8389-8391
+  s_77c4875a77399f::t_3d9ea581761d8d 6183,6218,6351,6424,6505,6942,7074,9097
+  s_77c4875a77399f::t_77646ca676c96b 8405,8411-8412,8445,8460-8461
+  s_77c4875a77399f::t_494fbf4df57ead 4999-5010,5012-5015
+  s_77c4875a77399f::t_071e783c5e05bd 7657
+  s_77c4875a77399f::t_2eed89ca4de530 8252-8260,8274-8287,8290,8295-8308,8311-8324,8341,8343,8346-8347,8350-8352,8354,8358,8360,8371,8395,8403,8406-8410,8413-8418,8434-8435,8446-8447,8449-8450,8454,8457,8459,8462-8471,8475,8481-8484
+  s_77c4875a77399f::t_ddd06e82af4bcf 170-174
+  s_77c4875a77399f::t_992fb131386983 8291-8292,8294
+  s_77c4875a77399f::t_4568d3cf391c4e 9390-9392
+  s_77c4875a77399f::t_0ad2e47950b930 9198
+  s_77c4875a77399f::t_915210d44f0af2 2980,3033
+  s_77c4875a77399f::t_97f8caecfa2aab 8912,8914
+  s_77c4875a77399f::t_2f6ebcd2d4b01d 8872
+  s_77c4875a77399f::t_59838e2c21a3b6 8245-8251,8261,8263-8268,8270-8273,8288-8289,8328-8340,8342,8344-8345,8348-8349,8353,8355-8357,8359,8361-8362,8364-8366,8368-8370,8372-8380,8386-8388,8392-8394,8396-8402,8404,8419-8433,8436-8444,8448,8451-8453,8455-8456,8458,8472,8476-8477,8485-8517,8521-8524,8526-8528,8531,8533,8537,8539-8541,8551-8552,8554-8558
+  s_77c4875a77399f::t_635b3e6049a9ca 6320,6522,7241
+  s_77c4875a77399f::t_51657bdffb1bf6 1981-1984
+  s_77c4875a77399f::t_8083593f9494c1 8518-8520,8525,8529-8530,8532,8534-8536,8538,8542-8550,8553
+  s_77c4875a77399f::t_594e05e1ec6998 2616-2619
+crates/onboarding/src/slides/ai_setup_slide.rs
+  s_77c4875a77399f::t_8288cd58c00407 229
+  s_77c4875a77399f::t_bf5f86a5df4b4e 66-68
+  s_77c4875a77399f::t_e93058ac2462b9 26,29-31
+  s_77c4875a77399f::t_629d651326a1b9 42-44
+  s_77c4875a77399f::t_6b0d2033ead3f9 101
+  s_77c4875a77399f::t_ed68dfbf18a6da 270
+  s_77c4875a77399f::t_fd5030d27e4542 118
+  s_77c4875a77399f::t_af95645d049b97 356
+  s_77c4875a77399f::t_4ab3501949bf22 243
+app/assets/bundled/svg/together.svg
+  s_77c4875a77399f::t_8845eef9f15ae0 1,5
+  s_77c4875a77399f::t_667969c76658a8 2-4
+crates/uncaged_engine/src/lib.rs
+  s_77c4875a77399f::t_fef8ab0b7026f6 67
+  s_77c4875a77399f::t_2ff0da831c4ae9 28,30,44-45,47-52,64-66,68-72
+app/src/settings_view/mcp_servers/destructive_mcp_confirmation_dialog.rs
+  s_77c4875a77399f::t_635b3e6049a9ca 67,73
+app/src/ai/agent_sdk/mod.rs
+  s_77c4875a77399f::t_f7a0ece7937d10 1628
+app/src/ai/auth_secret_types.rs
+  s_77c4875a77399f::t_8b98615c8edde6 39,41,43
+app/src/workspace/view/codex_modal.rs
+  s_77c4875a77399f::t_44f5651158e97b 113
+app/src/terminal/prompt_render_helper.rs
+  s_77c4875a77399f::t_9434c5566f3247 254,257,259
+app/assets/bundled/svg/deepseek.svg
+  s_77c4875a77399f::t_667969c76658a8 2
+  s_77c4875a77399f::t_656f594d37cdf3 1,3
+app/src/terminal/view/inline_banner/agent_mode_setup.rs
+  s_77c4875a77399f::t_d93a8871b6f7c6 15
+app/src/settings_view/mod.rs
+  s_77c4875a77399f::t_771d2ea7614a36 2004-2010
+  s_77c4875a77399f::t_823d0d61ce4b7c 399-400
+  s_77c4875a77399f::t_0bb6f8af72e027 1348-1349,1354,1356,1358
+  s_77c4875a77399f::t_d176c7b76d59d8 1309-1315
+  s_77c4875a77399f::t_ab43c0f2451e6d 140
+  s_77c4875a77399f::t_06c5340a69f2b6 298
+app/src/notebooks/link_tests.rs
+  s_77c4875a77399f::t_8b98615c8edde6 147,256-257
+app/src/tab_configs/session_config_modal.rs
+  s_77c4875a77399f::t_f9d4fa63dae79d 89
+crates/uncaged_engine/src/request_parse.rs
+  s_77c4875a77399f::t_7f0cd16be1931a 100-109
+  s_77c4875a77399f::t_59a3dff0571642 183-215
+  s_77c4875a77399f::t_122bee60791bf7 133-135
+  s_77c4875a77399f::t_c4865656255187 145,149
+  s_77c4875a77399f::t_45c3f9f9143085 129-132,136-144,146-148,150-178
+app/src/code/footer.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 1732
+app/src/root_view.rs
+  s_77c4875a77399f::t_7e9c4e74e695bd 2223-2228
+app/src/user_config/mod.rs
+  s_77c4875a77399f::t_8b98615c8edde6 35
+app/assets/bundled/svg/brand/uncaged-mark.svg
+  s_77c4875a77399f::t_e86a4d83e3eddb 1-10
+app/src/auth/auth_view_body.rs
+  s_77c4875a77399f::t_8b98615c8edde6 43
+app/src/workspace/view/launch_modal/oz_launch.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 26
+app/src/workspace/view/right_panel.rs
+  s_77c4875a77399f::t_a3996ecf8e59bf 99
+crates/onboarding/src/slides/intro_slide.rs
+  s_77c4875a77399f::t_b3e9c0d489f15d 66
+  s_77c4875a77399f::t_e2e412e9f5972a 111
+  s_77c4875a77399f::t_a37c6e6d0b2302 11-12
+  s_77c4875a77399f::t_686cf0c6f86997 91
+app/src/settings_view/settings_file_footer.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 38,41,253
+app/src/terminal/enable_auto_reload_modal.rs
+  s_77c4875a77399f::t_8b98615c8edde6 226
+app/assets/bundled/svg/oz-cloud.svg
+  s_77c4875a77399f::t_378e0fd047a6cc 2-3
+app/assets/bundled/svg/warp-logo-neutral.svg
+  s_77c4875a77399f::t_968d28723ddcb5 1-4
+app/src/settings_view/environments_page.rs
+  s_77c4875a77399f::t_4b9544bc063aee 83
+  s_77c4875a77399f::t_bdbd97bddae6d6 1317-1318
+app/src/util/links.rs
+  s_77c4875a77399f::t_8adb371a6212ce 3,5-7,10
+app/src/notebooks/editor/view_tests.rs
+  s_77c4875a77399f::t_8b98615c8edde6 614,626,657,893
+app/src/terminal/view/ambient_agent/auth_secret_ftux_view.rs
+  s_77c4875a77399f::t_2226428092df81 770
+app/src/themes/mod.rs
+  s_77c4875a77399f::t_20b8b8229901bf 14
+app/src/app_menus.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 55-56,212,303,928,930
+  s_77c4875a77399f::t_d317a231fce382 73
+  s_77c4875a77399f::t_fd054b7cd19476 586
+app/src/settings/ai.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 1092,1149,1169,1318,1576,1606
+crates/onboarding/src/slides/theme_picker_slide.rs
+  s_77c4875a77399f::t_0b65c88a0ecab2 56,614
+app/assets/bundled/svg/warp-loading-4.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/settings_view/warpify_page.rs
+  s_77c4875a77399f::t_8b98615c8edde6 490
+  s_77c4875a77399f::t_2cecc8dd863702 453
+app/src/ai/blocklist/block/status_bar.rs
+  s_77c4875a77399f::t_1245ffa99b8caf 1094,1129-1130
+app/src/launch_configs/save_modal.rs
+  s_77c4875a77399f::t_8b98615c8edde6 534
+app/src/terminal/view/ssh_remote_server_failed_banner.rs
+  s_77c4875a77399f::t_00be6867a56777 18
+app/src/ai/ambient_agents/mod.rs
+  s_77c4875a77399f::t_1a956b6eb5f418 26
+app/src/ai/loading/shimmering_warp_loading_text.rs
+  s_77c4875a77399f::t_93fc4a91aa5739 35
+  s_77c4875a77399f::t_cfd685044f48fd 1
+  s_77c4875a77399f::t_3c1d5543bb61f0 10-14
+app/assets/bundled/svg/warp-loading-6.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/ai/blocklist/local_agent_task_sync_model.rs
+  s_77c4875a77399f::t_632ef593f2c593 438
+app/src/notebooks/editor/model_tests.rs
+  s_77c4875a77399f::t_8b98615c8edde6 402,408,420,434,444,791,806,3003,3017,3034
+app/src/ai/harness_availability.rs
+  s_77c4875a77399f::t_2c787ac1f61f0c 50
+app/src/wasm_nux_dialog.rs
+  s_77c4875a77399f::t_8b98615c8edde6 284
+app/src/settings/import/view.rs
+  s_77c4875a77399f::t_b9aa3678f9d145 291
+crates/onboarding/src/slides/intention_slide.rs
+  s_77c4875a77399f::t_235351adda111f 79
+app/src/settings_view/platform_page.rs
+  s_77c4875a77399f::t_8b98615c8edde6 43
+app/src/workspace/view/free_tier_limit_hit_modal.rs
+  s_77c4875a77399f::t_8b98615c8edde6 236,279
+crates/warp_cli/src/share.rs
+  s_77c4875a77399f::t_0b65c88a0ecab2 14
+app/src/resource_center/utils.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 126,136
+  s_77c4875a77399f::t_8b98615c8edde6 2
+app/src/workspace/action.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 658,661
+app/src/ai/blocklist/agent_view/zero_state_block.rs
+  s_77c4875a77399f::t_fd054b7cd19476 33
+  s_77c4875a77399f::t_62302cd92ecc7d 406
+  s_77c4875a77399f::t_8b98615c8edde6 51,1129
+  s_77c4875a77399f::t_e523d207a9c87d 422
+  s_77c4875a77399f::t_7c90d92d849c48 52
+app/src/ai/mcp/mod.rs
+  s_77c4875a77399f::t_2240553a6e450a 505
+app/src/terminal/general_settings.rs
+  s_77c4875a77399f::t_927cd541943cb9 17,26,35,47,53
+app/src/terminal/view/shell_terminated_banner.rs
+  s_77c4875a77399f::t_8b98615c8edde6 229,267
+  s_77c4875a77399f::t_5073ff14003d2b 219,257
+crates/uncaged_engine/src/config.rs
+  s_77c4875a77399f::t_21b6665cdec3be 176-194
+app/src/terminal/local_shell/mod.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 282
+app/src/workspace/view/build_plan_migration_modal.rs
+  s_77c4875a77399f::t_8b98615c8edde6 635,650
+app/src/workspace/hoa_onboarding/welcome_banner.rs
+  s_77c4875a77399f::t_b9aa3678f9d145 108
+  s_77c4875a77399f::t_8351e390e4dacf 46
+app/src/tui/mod.rs
+  s_77c4875a77399f::t_33209bd7a4df91 30
+app/src/terminal/view/ambient_agent/first_time_setup.rs
+  s_77c4875a77399f::t_8b98615c8edde6 164
+app/src/auth/auth_view_shared_helpers.rs
+  s_77c4875a77399f::t_8b98615c8edde6 22
+app/src/uncaged.rs
+  s_77c4875a77399f::t_9c3ea2b8a33406 207-213,222
+  s_77c4875a77399f::t_9240c3b7086775 251-252
+  s_77c4875a77399f::t_542c35181d968f 283-287
+  s_77c4875a77399f::t_e68b93666536b3 4-50,56-68,137,139-206,214-221,223-250,253,257-260,264-267,271-282,288,291,293-333
+  s_77c4875a77399f::t_0de05fed7e91d9 51-55
+  s_77c4875a77399f::t_1453844a367048 254-256,261-263,268-270
+  s_77c4875a77399f::t_5b2c0a64f8d749 69-111,113-136
+app/src/terminal/view/inline_banner/shell_process_terminated.rs
+  s_77c4875a77399f::t_5cf213ac29a118 25
+app/src/ai/blocklist/code_block.rs
+  s_77c4875a77399f::t_1500d458540b4f 258
+crates/onboarding/src/agent_onboarding_view.rs
+  s_77c4875a77399f::t_57a6630387f123 427
+crates/uncaged_engine/src/catalog.rs
+  s_77c4875a77399f::t_a88c8f7873b9b1 261
+  s_77c4875a77399f::t_a07770dce2cd21 193
+  s_77c4875a77399f::t_173bb9be871b5a 130
+  s_77c4875a77399f::t_e8f5c42b0b0959 289
+  s_77c4875a77399f::t_f992aaf74bf84a 1-88,94-129,131-145,147-159,161-176,178-192,194-209,215-227,229-241,248-260,262-274,276-288,290-302,304-316,318-330,335-347,349-368
+  s_77c4875a77399f::t_5af206b44a97d2 160
+  s_77c4875a77399f::t_b646a5f755d684 303
+  s_77c4875a77399f::t_6b4b3c8522d2e4 331-334
+  s_77c4875a77399f::t_b9fc01d15fef00 242-247
+  s_77c4875a77399f::t_fe8543c3d7e39d 89-93
+  s_77c4875a77399f::t_c05df8fa83fbd8 348
+  s_77c4875a77399f::t_6c5371e7d34f81 146
+  s_77c4875a77399f::t_98867c27f2d43c 177
+  s_77c4875a77399f::t_be977bc971badc 210-214
+  s_77c4875a77399f::t_657194d567ea9a 228
+  s_77c4875a77399f::t_2b323f704ced10 275
+  s_77c4875a77399f::t_b11c93f62fb0b9 317
+crates/warp_core/src/ui/icons.rs
+  s_77c4875a77399f::t_916e6c72c026dc 641-644
+  s_77c4875a77399f::t_4f5595672c13e4 279-286
+  s_77c4875a77399f::t_019683b3ab4f84 624-630
+app/src/server/telemetry/events_tests.rs
+  s_77c4875a77399f::t_8b98615c8edde6 14
+app/src/terminal/view_tests.rs
+  s_77c4875a77399f::t_8b98615c8edde6 5070,5072-5073,5077
+app/src/terminal/warpify/render.rs
+  s_77c4875a77399f::t_8b98615c8edde6 34-35
+crates/uncaged_engine/src/live_tests.rs
+  s_77c4875a77399f::t_fc880e252ef5b5 92
+  s_77c4875a77399f::t_0291af5522e2cc 142-143,146-155
+  s_77c4875a77399f::t_4ed0b781ff7d24 270-306
+  s_77c4875a77399f::t_35da0505fce665 203-269
+  s_77c4875a77399f::t_f532e16c054e8c 102
+  s_77c4875a77399f::t_373a2626fbf5f1 37-46
+app/src/terminal/view/ssh_remote_server_choice_view.rs
+  s_77c4875a77399f::t_e73dd2f3249a69 11
+  s_77c4875a77399f::t_9581de3caae821 77,79
+app/src/pane_group/pane/get_started_view.rs
+  s_77c4875a77399f::t_bdbd97bddae6d6 226
+  s_77c4875a77399f::t_c9779cbcb354ee 216
+  s_77c4875a77399f::t_72cf3839f917b6 236
+app/src/auth/login_failure_notification.rs
+  s_77c4875a77399f::t_8b98615c8edde6 12
+app/src/autoupdate/mod.rs
+  s_77c4875a77399f::t_9028629efad9f3 739
+app/assets/bundled/svg/warp-3.svg
+  s_77c4875a77399f::t_968d28723ddcb5 2-4
+app/src/workflows/workflow_view.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 2453
+app/src/terminal/warpify/success_block.rs
+  s_77c4875a77399f::t_3704642b027d74 116
+app/src/terminal/cli_agent_sessions/plugin_manager/opencode.rs
+  s_77c4875a77399f::t_6095cf7f08b2a1 36,38
+  s_77c4875a77399f::t_4d01a14d12451a 59
+app/src/terminal/view/use_agent_footer/warpify_footer.rs
+  s_77c4875a77399f::t_79567fc1fec028 48
+  s_77c4875a77399f::t_409b01949fb190 36
+crates/uncaged_engine/src/tests.rs
+  s_77c4875a77399f::t_f5ecd1dbe7450f 145-147
+  s_77c4875a77399f::t_ee62e4ea7e4bdd 171-232
+  s_77c4875a77399f::t_049fd402a1706d 125-144,148-170
+app/assets/bundled/svg/brand/uncaged-icon.svg
+  s_77c4875a77399f::t_7b2c0924967f3a 26
+  s_77c4875a77399f::t_b5caaed9c838b3 27-28
+  s_77c4875a77399f::t_65991825ac9116 2-4,7,9-10,12-13,16,19,23-25,29-30
+  s_77c4875a77399f::t_1fff15ad453412 1,5-6,8,11,14-15,17-18,20-22,31-33
+app/src/terminal/cli_agent_sessions/plugin_manager/codex.rs
+  s_77c4875a77399f::t_c2974b3177a999 200
+  s_77c4875a77399f::t_46c8740db5bf01 336
+  s_77c4875a77399f::t_96af188a1b2ab9 326
+  s_77c4875a77399f::t_22771db5a2d21a 196
+  s_77c4875a77399f::t_2d050cf9f91b1c 280
+  s_77c4875a77399f::t_d89fdc0651e020 297-298
+  s_77c4875a77399f::t_4bf68b3092a9e0 286
+  s_77c4875a77399f::t_ce0f811d2cce1f 276
+app/src/search/command_search/searcher.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 63,66
+app/src/resource_center/section_views/feature_section.rs
+  s_77c4875a77399f::t_f521420cc69a3c 41
+app/src/terminal/input.rs
+  s_77c4875a77399f::t_7c81b3cbec3b26 1159-1161
+  s_77c4875a77399f::t_286dc772d97cc4 1859
+  s_77c4875a77399f::t_3d9ea581761d8d 410-429,6278
+  s_77c4875a77399f::t_7757cb941b4503 2006-2016
+  s_77c4875a77399f::t_369dc05e7e5929 4978-4983,4985-4986
+  s_77c4875a77399f::t_ce47b2f30b37af 473
+  s_77c4875a77399f::t_903a41847df889 5898-5923
+  s_77c4875a77399f::t_838c1bcba2812e 15878-15880
+  s_77c4875a77399f::t_a9d7b6981ef4c4 864
+  s_77c4875a77399f::t_c876364c8b00fa 4984
+app/src/remote_server/ssh_transport.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 36
+app/src/code_review/telemetry_event.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 140,149
+app/assets/bundled/svg/warp-logo-with-light-title.svg
+  s_77c4875a77399f::t_968d28723ddcb5 1-7,9
+app/src/ai/agent_sdk/agent_config.rs
+  s_77c4875a77399f::t_425671c7a8e260 222
+app/src/ai/mcp/templatable_manager.rs
+  s_77c4875a77399f::t_ab43c0f2451e6d 84
+app/src/settings_view/warp_drive_page.rs
+  s_77c4875a77399f::t_8b98615c8edde6 256
+app/src/settings_view/update_environment_form.rs
+  s_77c4875a77399f::t_d30a488c852adb 3098
+app/src/settings/app_icon.rs
+  s_77c4875a77399f::t_ae68649ce7086f 66,89
+  s_77c4875a77399f::t_3d9ea581761d8d 143
+app/src/workflows/mod.rs
+  s_77c4875a77399f::t_a9d7b6981ef4c4 155
+app/src/terminal/view/inline_banner/vim_mode.rs
+  s_77c4875a77399f::t_111c183f679f04 50
+app/src/workspace/header_toolbar_item.rs
+  s_77c4875a77399f::t_a3332126e93832 101-104
+app/src/ai/execution_profiles/editor/mod.rs
+  s_77c4875a77399f::t_0554c7214e6319 1201-1204
+app/src/terminal/view.rs
+  s_77c4875a77399f::t_343e55f4d95e47 9911
+  s_77c4875a77399f::t_bbc0882606bb39 779,782,785,788
+  s_77c4875a77399f::t_8b98615c8edde6 631,635,639,655,657,20045
+  s_77c4875a77399f::t_a9d7b6981ef4c4 2416,16624,17260,17291
+  s_77c4875a77399f::t_b7df136e31dc4f 16406
+  s_77c4875a77399f::t_c3c9bb402787a7 22019
+  s_77c4875a77399f::t_ede4ca24edfcc3 10469-10471
+  s_77c4875a77399f::t_be310da9c30e53 9744,9748
+  s_77c4875a77399f::t_9c7191040baedc 3902
+  s_77c4875a77399f::t_f6c5e781958174 7582,7585,7588,7591,7594,7597,7599
+  s_77c4875a77399f::t_7abd50023d351e 10769-10771
+app/src/ai/custom_model_router_editor.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 3
+  s_77c4875a77399f::t_aadcd168bd0b2e 753
+app/assets/bundled/svg/warp-loading-7.svg
+  s_77c4875a77399f::t_f553172c1702ea 2-3
+app/src/workflows/categories.rs
+  s_77c4875a77399f::t_8b98615c8edde6 766
+app/src/ai/blocklist/agent_view/orchestration_pill_bar.rs
+  s_77c4875a77399f::t_4ed1ab045cd5bf 134-136,139
+app/src/settings_view/scripting_page.rs
+  s_77c4875a77399f::t_885494bafc05a8 299
+  s_77c4875a77399f::t_a7ac847d67ddef 262
+  s_77c4875a77399f::t_2a856d60e8634d 135
+  s_77c4875a77399f::t_310d8981586d9e 268
+  s_77c4875a77399f::t_d660273d3b3239 124
+crates/onboarding/src/slides/ai_access_slide.rs
+  s_77c4875a77399f::t_74a8bf01156123 418,420,432,434,454,462,465,470,473
+  s_77c4875a77399f::t_4659182b2c7bfc 218,232
+  s_77c4875a77399f::t_c89c713d3fec98 312-313
+  s_77c4875a77399f::t_b92b506c2739cd 258-259
+  s_77c4875a77399f::t_7994be49495c3c 552-554,557
+  s_77c4875a77399f::t_67a25121839165 45-47
+  s_77c4875a77399f::t_62b7d450514042 388-389
+  s_77c4875a77399f::t_671b883e260308 108,118
+app/src/settings_view/platform/create_api_key_modal.rs
+  s_77c4875a77399f::t_8b98615c8edde6 34
+app/src/terminal/view/ambient_agent/harness_selector.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 228
+app/src/terminal/view/ambient_agent/tips.rs
+  s_77c4875a77399f::t_8b98615c8edde6 45,49,53,61,65,69,73,81,85,89,93,97,101,105,109,113,117,121,129,133,137,141,145,149,153,157,161,165,169,173,177,181,185,189,193,197,201
+  s_77c4875a77399f::t_ab43c0f2451e6d 92,112
+crates/uncaged_engine/src/engine.rs
+  s_77c4875a77399f::t_752a0c9c85eb52 39
+app/src/drive/settings.rs
+  s_77c4875a77399f::t_3d9ea581761d8d 34
+app/src/bin/oss.rs
+  s_77c4875a77399f::t_8adb371a6212ce 64
+app/src/settings_view/main_page.rs
+  s_77c4875a77399f::t_56aeaedf7322af 626-628,630-632
+  s_77c4875a77399f::t_8b98615c8edde6 691
+app/src/server/telemetry/events.rs
+  s_77c4875a77399f::t_33209bd7a4df91 1657,1661,1764,6066-6070,6109,6718-6720,6725,6744,6831,6840,6843
+app/src/resource_center/view.rs
+  s_77c4875a77399f::t_053d1540e9e87f 335
+app/src/ai/agent_sdk/ambient.rs
+  s_77c4875a77399f::t_8b98615c8edde6 567
+app/src/settings_view/features_page.rs
+  s_77c4875a77399f::t_538bac4a12ff49 5115
+  s_77c4875a77399f::t_e1fba3a20b172b 4825,4827
+  s_77c4875a77399f::t_0e8248ff229f39 5104
+  s_77c4875a77399f::t_557ffdee144f66 306
+  s_77c4875a77399f::t_9160fed76345cf 717
+  s_77c4875a77399f::t_8a5a824144195c 5210
+  s_77c4875a77399f::t_8b98615c8edde6 831,4575,4607,4660,5626,6786,7051,7338
+  s_77c4875a77399f::t_0fc387d52ce57c 7548
+app/assets/bundled/svg/groq.svg
+  s_77c4875a77399f::t_09ac0c889983ef 1,3
+  s_77c4875a77399f::t_667969c76658a8 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "29d2bde8a92672877a89e5b00623024994eecaec",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
