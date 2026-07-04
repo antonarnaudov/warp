@@ -1,0 +1,47 @@
+app/src/auth/auth_manager.rs
+  s_77c4875a77399f::t_90a7dfb1a8c2dd 143-153
+FAQ.md
+  s_77c4875a77399f::t_4aa598e0cb4aca 80
+  s_77c4875a77399f::t_9d1838acc3e607 3,5,7,9,11-14,16,18,20,22,24-26,28,30,32,34,36,38,40,42-44,46,48,50,52,54,56,58,60,62,64-68,70,72,74,78,82,84,86,94-95,99
+app/Cargo.toml
+  s_77c4875a77399f::t_eb082d215bd406 2,4
+  s_77c4875a77399f::t_a9cd364c405a2a 1036,1041
+  s_77c4875a77399f::t_c7b3700515dc9a 534-535
+SECURITY.md
+  s_77c4875a77399f::t_43af8a22226cea 3,7,9,11,13-17
+README.md
+  s_77c4875a77399f::t_e133e00e1f6185 1,3,5,7,9-13,15,17,19,21-26,28-30,32,34-38,40,42,44-46,48,51,54-57,59,61-63,65-67,69-71,73,75-79,81-83,85-117
+app/src/autoupdate/mod.rs
+  s_77c4875a77399f::t_a4e1e95a477f89 142-147
+UNCAGED.md
+  s_77c4875a77399f::t_02804bf7f3da70 143-155,157-160
+  s_77c4875a77399f::t_ecf8f93f07fd6b 3
+app/src/autoupdate/channel_versions.rs
+  s_77c4875a77399f::t_da075a4fbb9366 29-35
+script/macos/bundle
+  s_77c4875a77399f::t_64ee25937178eb 740,743
+CONTRIBUTING.md
+  s_77c4875a77399f::t_68b849537db9f3 1,3,5,9-11,14,18-20,24,33,47,49,54,63,70,72,76,84,88-99,112,129,133,137-138
+crates/warp_multi_agent_client/src/lib.rs
+  s_77c4875a77399f::t_a85b60cfcde5da 67-78
+RELEASING.md
+  s_77c4875a77399f::t_6b761a1edabd6a 1-121
+app/assets/resources/mac/uncaged_install_image.svg
+  s_77c4875a77399f::t_4f1b57607b52b6 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "1a1fc2ea06271fa3fc2b369987d2fabfa5197254",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
