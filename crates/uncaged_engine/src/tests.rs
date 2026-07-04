@@ -122,6 +122,114 @@ fn encode_run_shell_command() {
     }
 }
 
+// ---- attached context (regression: pinned blocks must reach the model) ----
+
+#[test]
+fn attached_block_context_is_surfaced_to_the_model() {
+    // A user pins a terminal block ("Attach as agent context") and asks a question.
+    // The block rides on `input.context.executed_shell_commands`; the engine must
+    // fold it into the user turn (it used to be silently dropped).
+    let request = api::Request {
+        input: Some(api::request::Input {
+            context: Some(api::InputContext {
+                executed_shell_commands: vec![api::ExecutedShellCommand {
+                    command: "git stus".to_string(),
+                    output: "git: 'stus' is not a git command.".to_string(),
+                    ..Default::default()
+                }],
+                selected_text: vec![api::input_context::SelectedText {
+                    text: "let x = broken;".to_string(),
+                }],
+                ..Default::default()
+            }),
+            // The context path runs independently of the query type; leaving this
+            // `None` isolates the regression (attached context being dropped).
+            r#type: None,
+        }),
+        ..Default::default()
+    };
+
+    let parsed = request_parse::parse(&request);
+    let user_text = parsed
+        .messages
+        .iter()
+        .filter_map(|m| match m {
+            NeutralMsg::User(t) => Some(t.as_str()),
+            _ => None,
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+
+    assert!(user_text.contains("git stus"), "attached command missing:\n{user_text}");
+    assert!(
+        user_text.contains("not a git command"),
+        "attached output missing:\n{user_text}"
+    );
+    assert!(user_text.contains("let x = broken;"), "selected text missing:\n{user_text}");
+}
+
+// ---- passive suggestions (chip after a shell command completes) ----
+
+#[test]
+fn passive_suggestion_request_prompts_for_a_tool_call() {
+    // The client fires `GeneratePassiveSuggestions` after `git stat` fails. The
+    // engine must (a) surface the command in a user turn that instructs the model
+    // to call `suggest_prompt`, and (b) actually advertise that tool.
+    use api::request::input::GeneratePassiveSuggestions;
+    use api::request::input::generate_passive_suggestions as gps;
+
+    let request = api::Request {
+        input: Some(api::request::Input {
+            r#type: Some(api::request::input::Type::GeneratePassiveSuggestions(
+                GeneratePassiveSuggestions {
+                    trigger: Some(gps::Trigger::ShellCommandCompleted(
+                        gps::ShellCommandCompleted {
+                            executed_shell_command: Some(api::ExecutedShellCommand {
+                                command: "git stat".into(),
+                                output: "git: 'stat' is not a git command.".into(),
+                                exit_code: 1,
+                                ..Default::default()
+                            }),
+                            ..Default::default()
+                        },
+                    )),
+                    ..Default::default()
+                },
+            )),
+            ..Default::default()
+        }),
+        settings: Some(api::request::Settings {
+            supported_tools: vec![api::ToolType::SuggestPrompt as i32],
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+
+    let parsed = request_parse::parse(&request);
+    let user_text = parsed
+        .messages
+        .iter()
+        .filter_map(|m| match m {
+            NeutralMsg::User(t) => Some(t.as_str()),
+            _ => None,
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    assert!(user_text.contains("git stat"), "command missing:\n{user_text}");
+    assert!(
+        user_text.contains("suggest_prompt"),
+        "directive to call the tool missing:\n{user_text}"
+    );
+
+    // The tool must be offered, or the model has nothing to call.
+    let registry = ToolRegistry::build(&request);
+    let names: Vec<&str> = registry.specs.iter().map(|s| s.name.as_str()).collect();
+    assert!(
+        names.contains(&"suggest_prompt"),
+        "suggest_prompt not advertised: {names:?}"
+    );
+}
+
 #[test]
 fn encode_apply_file_diffs() {
     let registry = ToolRegistry::build(&api::Request::default());

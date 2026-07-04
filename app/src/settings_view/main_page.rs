@@ -623,31 +623,13 @@ impl SettingsWidget for AccountWidget {
 
     fn render(
         &self,
-        view: &Self::View,
-        appearance: &Appearance,
-        app: &AppContext,
+        _view: &Self::View,
+        _appearance: &Appearance,
+        _app: &AppContext,
     ) -> Box<dyn Element> {
-        let account_info = if view.auth_state.is_anonymous_or_logged_out() {
-            self.render_anonymous_account_info(view.auth_state.as_ref(), appearance)
-        } else {
-            let profile_image_source = view.auth_state.user_photo_url().map(|url| {
-                asset_cache::url_source_with_persistence(url, &warp_core::paths::cache_dir())
-            });
-            self.render_account_info(
-                profile_image_source.as_ref(),
-                view.auth_state.as_ref(),
-                app,
-                appearance,
-            )
-        };
-
-        Flex::column()
-            .with_child(
-                Container::new(account_info)
-                    .with_margin_top(VERTICAL_MARGIN)
-                    .finish(),
-            )
-            .finish()
+        // Uncaged has no accounts, plans, sign-up, or billing. This page renders
+        // nothing — the whole account surface is gone.
+        Empty::new().finish()
     }
 }
 
@@ -706,7 +688,7 @@ impl SettingsWidget for SettingsSyncWidget {
         let label_info = AdditionalInfo {
             mouse_state: self.tooltip_state.clone(),
             on_click_action: Some(MainPageAction::OpenUrl(
-                "https://docs.warp.dev/terminal/more-features/settings-sync".into(),
+                "https://github.com/uncaged-terminal/uncaged#readme".into(),
             )),
             secondary_text: None,
             tooltip_override_text: None,

@@ -1,6 +1,6 @@
 //! Editor view for creating and editing local custom model routers.
 //!
-//! Opened as a side-pane from the Warp Agent settings page when the user clicks
+//! Opened as a side-pane from the agent settings page when the user clicks
 //! "Add router" or "Edit" on an existing router card. Writes changes to
 //! `~/.warp/custom_model_routers/` via [`WarpConfig::save_custom_model_router`].
 
@@ -750,7 +750,7 @@ impl CustomRouterEditorView {
             FormattedTextLine::Line(vec![
                 FormattedTextFragment::bold("Complexity-based"),
                 FormattedTextFragment::plain_text(
-                    " routing chooses a model based on Warp's classification of the task's difficulty.",
+                    " routing chooses a model based on Uncaged's classification of the task's difficulty.",
                 ),
             ]),
             FormattedTextLine::Line(vec![

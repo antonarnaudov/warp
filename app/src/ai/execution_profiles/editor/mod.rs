@@ -1198,15 +1198,10 @@ impl ExecutionProfileEditorView {
             );
             dropdown.set_rich_items(items, ctx);
 
-            if has_upgrade_gated_models {
-                let mouse_state = upgrade_mouse_state.clone();
-                dropdown.set_footer(
-                    move |app| render_upgrade_footer(mouse_state.clone(), app),
-                    ctx,
-                );
-            } else {
-                dropdown.clear_footer(ctx);
-            }
+            // Uncaged: no plans or upgrades — never show the "unavailable on free
+            // plans. Upgrade" footer. Every model the user connects is available.
+            let _ = (&has_upgrade_gated_models, &upgrade_mouse_state);
+            dropdown.clear_footer(ctx);
 
             let llm_prefs = LLMPreferences::handle(ctx);
             let llm_prefs = llm_prefs.as_ref(ctx);

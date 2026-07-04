@@ -32,6 +32,10 @@ const BUILTIN_SEARCH_CODEBASE: &str = "search_codebase";
 const BUILTIN_APPLY_DIFFS: &str = "apply_file_diffs";
 const BUILTIN_GREP: &str = "grep";
 const BUILTIN_FILE_GLOB: &str = "file_glob";
+// Not a PTY/filesystem tool: calling this emits a `SuggestPrompt` the client
+// renders as a one-click chip (passive follow-up suggestions). See
+// `request_parse::lower_passive_suggestion`.
+const BUILTIN_SUGGEST_PROMPT: &str = "suggest_prompt";
 
 struct McpToolRef {
     server_id: String,
@@ -78,6 +82,9 @@ impl ToolRegistry {
         }
         if supports(api::ToolType::FileGlobV2) {
             specs.push(spec_file_glob());
+        }
+        if supports(api::ToolType::SuggestPrompt) {
+            specs.push(spec_suggest_prompt());
         }
 
         // MCP tools: forward name/description/schema verbatim, remember which
@@ -144,6 +151,17 @@ impl ToolRegistry {
                 min_depth: int_field(input, "min_depth"),
             })),
             BUILTIN_APPLY_DIFFS => Some(tc::Tool::ApplyFileDiffs(encode_apply_diffs(input))),
+            // `label` is optional in the schema; an empty string maps to the
+            // proto's "no label" (the client falls back to showing `prompt`).
+            BUILTIN_SUGGEST_PROMPT => Some(tc::Tool::SuggestPrompt(tc::SuggestPrompt {
+                is_trigger_irrelevant: false,
+                display_mode: Some(tc::suggest_prompt::DisplayMode::PromptChip(
+                    tc::suggest_prompt::PromptChip {
+                        prompt: str_field(input, "prompt"),
+                        label: str_field(input, "label"),
+                    },
+                )),
+            })),
             other => {
                 let mcp = self.mcp.get(other)?;
                 Some(tc::Tool::CallMcpTool(tc::CallMcpTool {
@@ -440,6 +458,29 @@ fn spec_run_shell() -> ToolSpec {
                 "command": { "type": "string", "description": "The shell command to run." }
             },
             "required": ["command"]
+        }),
+    }
+}
+
+fn spec_suggest_prompt() -> ToolSpec {
+    ToolSpec {
+        name: BUILTIN_SUGGEST_PROMPT.into(),
+        description: "Suggest a single helpful follow-up command or action for the user, \
+            shown as a one-click chip."
+            .into(),
+        schema: json!({
+            "type": "object",
+            "properties": {
+                "prompt": {
+                    "type": "string",
+                    "description": "The exact follow-up shell command or agent prompt to suggest"
+                },
+                "label": {
+                    "type": "string",
+                    "description": "A short human-readable label for the suggestion chip, e.g. 'Check git status'"
+                }
+            },
+            "required": ["prompt"]
         }),
     }
 }

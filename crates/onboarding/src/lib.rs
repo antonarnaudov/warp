@@ -28,19 +28,17 @@ pub use callout::{OnboardingCalloutView, OnboardingKeybindings};
 /// Shared by the intention slide's agent card checklist and the login slide's
 /// skip-login confirmation dialog so the two always stay in sync.
 pub const AI_FEATURES: &[&str] = &[
-    "Use frontier and open-weight models with Warp Agent",
-    "Hand off agent work to cloud agents",
+    "Bring your own model — API keys, local runtimes, or CLIs",
     "Automatically diagnose and fix terminal errors",
     "Agentic control of long-running commands and TUIs",
     "Review code diffs and send comments directly to agents",
-    "Remote control for Claude Code, Codex, and other agents",
+    "Works with Claude Code, Codex, Gemini, and more",
 ];
 
-/// User-facing names of the Warp Drive features enabled when the terminal
-/// intention is selected with Warp Drive turned on. Shared by the login slide's
-/// skip-login confirmation dialog so the list stays in sync with any future
-/// surfaces that need it.
-pub const WARP_DRIVE_FEATURES: &[&str] = &["Warp Drive", "Session Sharing"];
+/// User-facing names of the built-in terminal features highlighted alongside the
+/// terminal intention. Shared by the login slide's skip-login confirmation dialog
+/// so the list stays in sync with any future surfaces that need it.
+pub const WARP_DRIVE_FEATURES: &[&str] = &["Blocks & workflows", "Command history"];
 
 cfg_if::cfg_if! {
     if #[cfg(feature = "bin")] {

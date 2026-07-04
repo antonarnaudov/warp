@@ -36,11 +36,11 @@ pub fn learn_more_url_for_harness(harness: Harness) -> &'static str {
 }
 
 const DEFAULT_LEARN_MORE_URL: &str =
-    "https://docs.warp.dev/agent-platform/cloud-agents/harnesses/authentication/";
+    "https://github.com/uncaged-terminal/uncaged#readme";
 const CODEX_LEARN_MORE_URL: &str =
-    "https://docs.warp.dev/agent-platform/cloud-agents/harnesses/authentication/#connecting-codex-credentials";
+    "https://github.com/uncaged-terminal/uncaged#readme";
 const CLAUDE_LEARN_MORE_URL: &str =
-    "https://docs.warp.dev/agent-platform/cloud-agents/harnesses/authentication/#connecting-claude-code-credentials";
+    "https://github.com/uncaged-terminal/uncaged#readme";
 
 pub fn build_managed_secret_value(
     info: &AuthSecretTypeInfo,

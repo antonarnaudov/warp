@@ -53,7 +53,7 @@ pub enum ThemePickerSlideAction {
     PrivacySettingsClicked,
 }
 
-const TOS_URL: &str = "https://www.warp.dev/terms-of-service";
+const TOS_URL: &str = "https://github.com/uncaged-terminal/uncaged";
 
 #[derive(Debug, Clone)]
 struct ThemeOption {
@@ -611,7 +611,7 @@ impl ThemePickerSlide {
             .with_child(
                 ui_builder
                     .link(
-                        "Terms of Service".into(),
+                        "license".into(),
                         Some(TOS_URL.into()),
                         None,
                         self.tos_mouse_state.clone(),

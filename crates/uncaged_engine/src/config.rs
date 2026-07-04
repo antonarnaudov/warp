@@ -173,6 +173,25 @@ pub fn save(config: &UncagedConfig) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// Read the persisted on-disk config (`engine.json`) as-is — ignoring
+/// environment overrides and the `enabled` flag. The connections roster uses
+/// this to seed itself from a setup made by hand or by the setup script.
+pub fn read_persisted() -> Option<UncagedConfig> {
+    read_file_config()
+}
+
+/// Put the engine to sleep by removing the on-disk config, then refresh the
+/// in-memory cache. Used when the roster has no usable active connection so an
+/// unconfigured provider never half-activates.
+pub fn disable() -> anyhow::Result<()> {
+    let path = config_path();
+    if path.exists() {
+        std::fs::remove_file(&path)?;
+    }
+    reload();
+    Ok(())
+}
+
 fn load_from_disk_and_env() -> Option<UncagedConfig> {
     let mut config = read_file_config();
 

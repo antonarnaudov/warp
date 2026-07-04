@@ -33,7 +33,7 @@ pub(crate) mod installation;
 pub struct SshTransport {
     socket_path: PathBuf,
     auth_context: Arc<RemoteServerAuthContext>,
-    /// Whether Warp owns the ControlMaster behind `socket_path`. `false`
+    /// Whether Uncaged owns the ControlMaster behind `socket_path`. `false`
     /// when the SSH wrapper attached to a master the user already had
     /// running, in which case Warp must not run `ssh -O exit` against it
     /// on teardown.

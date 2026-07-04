@@ -7,7 +7,7 @@ use command::blocking::Command;
 use warp_core::channel::ChannelState;
 use warp_util::path::ShellFamily;
 
-/// Compute the target path where the Oz CLI symlink should be installed, based on channel
+/// Compute the target path where the Uncaged CLI symlink should be installed, based on channel
 fn oz_install_target_path() -> PathBuf {
     PathBuf::from("/usr/local/bin").join(ChannelState::channel().cli_command_name())
 }
@@ -19,7 +19,7 @@ fn warpctrl_install_target_path() -> PathBuf {
 
 /// Compute the source path of the warpctrl wrapper inside the current app bundle.
 ///
-/// Oz commands are part of the shared executable's normal argument parser, so
+/// Uncaged commands are part of the shared executable's normal argument parser, so
 /// Oz can symlink directly to the current executable. Warp Control has a
 /// separate parser selected by the hidden `--warpctrl` flag, so its installed
 /// symlink must target the bundled wrapper that injects that flag. Without it,
@@ -72,7 +72,7 @@ fn create_symlink_with_admin(source: &Path, target: &Path) -> Result<()> {
 
     // Use osascript to run the ln command with admin privileges, with a custom prompt
     let script = format!(
-        "do shell script \"ln -sf {escaped_source} {escaped_target}\" with prompt \"Warp needs administrator privileges to install the command in /usr/local/bin.\" with administrator privileges"
+        "do shell script \"ln -sf {escaped_source} {escaped_target}\" with prompt \"Uncaged needs administrator privileges to install the command in /usr/local/bin.\" with administrator privileges"
     );
 
     log::debug!("Creating symlink with admin privileges");
@@ -108,7 +108,7 @@ fn remove_file_with_admin(target: &Path) -> Result<()> {
     let escaped_target = ShellFamily::Posix.shell_escape(target_str);
 
     let script = format!(
-        "do shell script \"rm {escaped_target}\" with prompt \"Warp needs administrator privileges to uninstall the command from /usr/local/bin.\" with administrator privileges"
+        "do shell script \"rm {escaped_target}\" with prompt \"Uncaged needs administrator privileges to uninstall the command from /usr/local/bin.\" with administrator privileges"
     );
 
     log::debug!("Removing file with admin privileges");
@@ -196,7 +196,7 @@ fn uninstall_symlink(target: &Path, command_name: &str) -> Result<()> {
     Ok(())
 }
 
-/// Install the Oz CLI by symlinking the shared Warp executable into /usr/local/bin.
+/// Install the Uncaged CLI by symlinking the shared Warp executable into /usr/local/bin.
 ///
 /// The normal argument parser dispatches Oz subcommands directly. It also uses
 /// the `oz`-prefixed invocation name to print CLI help rather than launch the
@@ -205,12 +205,12 @@ pub fn install_oz() -> Result<()> {
     let oz_path = oz_install_target_path();
     let current_binary =
         std::env::current_exe().context("Failed to get current executable path")?;
-    install_symlink(&current_binary, &oz_path, "Oz CLI")
+    install_symlink(&current_binary, &oz_path, "Uncaged CLI")
 }
 
-/// Uninstall the Oz CLI by removing the symlink from /usr/local/bin
+/// Uninstall the Uncaged CLI by removing the symlink from /usr/local/bin
 pub fn uninstall_oz() -> Result<()> {
-    uninstall_symlink(&oz_install_target_path(), "Oz command")
+    uninstall_symlink(&oz_install_target_path(), "Uncaged command")
 }
 
 /// Install Warp Control by symlinking its bundled wrapper into /usr/local/bin.
@@ -225,17 +225,17 @@ pub fn install_warpctrl() -> Result<()> {
 
     if !warpctrl_source.exists() {
         return Err(anyhow!(
-            "Cannot install Warp Control CLI: bundled wrapper not found at {}",
+            "Cannot install Uncaged Control CLI: bundled wrapper not found at {}",
             warpctrl_source.display()
         ));
     }
 
-    install_symlink(&warpctrl_source, &warpctrl_path, "Warp Control CLI")
+    install_symlink(&warpctrl_source, &warpctrl_path, "Uncaged Control CLI")
 }
 
 /// Uninstall the Warp Control CLI by removing the symlink from /usr/local/bin
 pub fn uninstall_warpctrl() -> Result<()> {
-    uninstall_symlink(&warpctrl_install_target_path(), "Warp Control command")
+    uninstall_symlink(&warpctrl_install_target_path(), "Uncaged Control command")
 }
 
 #[cfg(test)]

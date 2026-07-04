@@ -98,7 +98,10 @@ impl HeaderToolbarItemKind {
     }
 
     pub fn default_left() -> Vec<Self> {
-        vec![Self::TabsPanel, Self::ToolsPanel, Self::AgentManagement]
+        // Uncaged: the Agent Management panel's zero-state is a Warp cloud-agent
+        // (Oz) setup guide that doesn't apply to a local, cloud-free fork, so it
+        // is not shown in the default toolbar.
+        vec![Self::TabsPanel, Self::ToolsPanel]
     }
 
     pub fn default_right() -> Vec<Self> {

@@ -26,7 +26,6 @@ use warpui::elements::{
 use warpui::fonts::{Properties, Weight};
 use warpui::keymap::{ContextPredicate, Keystroke};
 use warpui::platform::Cursor;
-use warpui::ui_components::button::ButtonVariant;
 use warpui::ui_components::components::{Coords, UiComponent, UiComponentStyles};
 use warpui::ui_components::slider::SliderStateHandle;
 use warpui::ui_components::switch::{SwitchStateHandle, TooltipConfig};
@@ -36,7 +35,7 @@ use warpui::{
 };
 
 use super::custom_inference_modal::{
-    CustomEndpointModal, CustomEndpointModalEvent, CustomEndpointModalViewState,
+    CustomEndpointModal, CustomEndpointModalEvent, CustomEndpointModalViewState, EndpointKind,
 };
 use super::execution_profile_view::{ExecutionProfileView, ExecutionProfileViewEvent};
 use super::remove_custom_endpoint_confirmation_dialog::{
@@ -168,6 +167,15 @@ use crate::{
 const CONTENT_FONT_SIZE: f32 = 12.;
 const PRIMARY_HEADER_FONT_SIZE: f32 = 24.;
 
+/// Upper bound on how many saved Uncaged connections get pre-allocated
+/// per-row action buttons (Use / Edit). Rows beyond this render without those
+/// buttons — a roster that large is effectively never hit in practice.
+const UNCAGED_MAX_CONN_ROWS: usize = 16;
+
+/// Leading brand-icon size for connection rows and gallery tiles (kept
+/// identical so the same provider mark never renders at two sizes on one page).
+const UNCAGED_ICON_SIZE: f32 = 18.;
+
 const AI_SETTINGS_DROPDOWN_WIDTH: f32 = 250.;
 const AI_SETTINGS_DROPDOWN_MAX_HEIGHT: f32 = 250.;
 const CONTEXT_WINDOW_SLIDER_WIDTH: f32 = 220.;
@@ -184,8 +192,8 @@ const GIT_OPERATIONS_AUTOGEN_DESCRIPTION: &str =
     "Let AI generate commit messages and pull request titles and descriptions.";
 const WISPR_FLOW_URL: &str = "https://wisprflow.ai/";
 const CUSTOM_INFERENCE_LEARN_MORE_URL: &str =
-    "https://docs.warp.dev/agent-platform/inference/custom-inference-endpoint/";
-const CUSTOM_INFERENCE_TERMS_URL: &str = "https://www.warp.dev/legal/terms-of-service";
+    "https://github.com/uncaged-terminal/uncaged#readme";
+const CUSTOM_INFERENCE_TERMS_URL: &str = "https://github.com/uncaged-terminal/uncaged";
 const CUSTOM_INFERENCE_INFO_TOOLTIP_MAX_WIDTH: f32 = 320.;
 
 pub fn init_actions_from_parent_view<T: Action + Clone>(
@@ -302,8 +310,8 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![ToggleSettingActionPair::custom(
             SettingActionPairDescriptions::new(
-                "Show Oz changelog in new agent conversation view",
-                "Hide Oz changelog in new agent conversation view",
+                "Show Uncaged changelog in new agent conversation view",
+                "Hide Uncaged changelog in new agent conversation view",
             ),
             builder(SettingsAction::AI(
                 AISettingsPageAction::ToggleShowOzUpdatesInZeroState,
@@ -565,16 +573,6 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
                 FeatureFlag::AIRules.is_enabled() && FeatureFlag::SuggestedRules.is_enabled()
             }),
             ToggleSettingActionPair::new(
-                "Warp Drive as agent context",
-                builder(SettingsAction::AI(
-                    AISettingsPageAction::ToggleWarpDriveContext,
-                )),
-                &(context.clone() & id!(flags::IS_ANY_AI_ENABLED)),
-                flags::WARP_DRIVE_CONTEXT_FLAG,
-            )
-            .with_group(bindings::BindingGroup::WarpAi)
-            .with_enabled(|| FeatureFlag::AIRules.is_enabled()),
-            ToggleSettingActionPair::new(
                 "Auto-spawn servers from third-party agents",
                 builder(SettingsAction::AI(AISettingsPageAction::ToggleFileBasedMcp)),
                 &(context.clone() & id!(flags::IS_ANY_AI_ENABLED)),
@@ -591,20 +589,6 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     );
     ToggleSettingActionPair::add_toggle_setting_action_pairs_as_bindings(
         vec![
-            ToggleSettingActionPair::new(
-                "Warp credit fallback",
-                builder(SettingsAction::AI(
-                    AISettingsPageAction::ToggleCanUseWarpCreditsForFallback,
-                )),
-                &(context.clone() & id!(flags::IS_ANY_AI_ENABLED)),
-                flags::WARP_CREDIT_FALLBACK_FLAG,
-            )
-            .with_group(bindings::BindingGroup::WarpAi)
-            .is_supported_on_current_platform(
-                UserWorkspaces::as_ref(app).is_byo_api_key_enabled(app)
-                    || (FeatureFlag::CustomInferenceEndpoints.is_enabled()
-                        && UserWorkspaces::as_ref(app).is_custom_inference_enabled(app)),
-            ),
             ToggleSettingActionPair::new(
                 "auto show or hide Rich Input based on agent status",
                 builder(SettingsAction::AI(
@@ -732,6 +716,16 @@ pub struct AISettingsPageView {
     pending_remove_custom_endpoint_index: Option<usize>,
     custom_inference_add_button: ViewHandle<ActionButton>,
     custom_endpoint_edit_buttons: Vec<ViewHandle<ActionButton>>,
+
+    // Uncaged "Connect a model": one "Connect" button per catalog preset (in
+    // flattened catalog order), plus fixed pools of per-row "Use"/"Edit"
+    // buttons indexed against the live roster. `pending_uncaged_connection_id`
+    // routes the shared endpoint modal's save/remove to the roster instead of
+    // Warp's custom endpoints while a connection is being configured.
+    uncaged_connect_buttons: Vec<ViewHandle<ActionButton>>,
+    uncaged_use_buttons: Vec<ViewHandle<ActionButton>>,
+    uncaged_edit_buttons: Vec<ViewHandle<ActionButton>>,
+    pending_uncaged_connection_id: Option<String>,
 
     // Prompt offering to switch the default Agent Mode model after a BYO key or
     // custom endpoint is saved while the default isn't backed by a credential.
@@ -1846,6 +1840,10 @@ impl AISettingsPageView {
             ctx,
         );
 
+        let uncaged_connect_buttons = Self::create_uncaged_connect_buttons(ctx);
+        let uncaged_use_buttons = Self::create_uncaged_row_buttons(true, ctx);
+        let uncaged_edit_buttons = Self::create_uncaged_row_buttons(false, ctx);
+
         let agent_toolbar_inline_editor = ctx.add_typed_action_view(|ctx| {
             AgentToolbarInlineEditor::new(AgentToolbarEditorMode::AgentView, ctx)
         });
@@ -1980,6 +1978,10 @@ impl AISettingsPageView {
             pending_remove_custom_endpoint_index: None,
             custom_inference_add_button,
             custom_endpoint_edit_buttons,
+            uncaged_connect_buttons,
+            uncaged_use_buttons,
+            uncaged_edit_buttons,
+            pending_uncaged_connection_id: None,
             set_default_model_modal,
             last_seen_provider_keys,
             #[cfg(not(target_family = "wasm"))]
@@ -2281,6 +2283,204 @@ impl AISettingsPageView {
             })
             .collect()
     }
+
+    // ── Uncaged "Connect a model" ──────────────────────────────────────────
+
+    /// One "Connect" button per catalog preset, in flattened catalog order.
+    /// Each carries its own preset id, so render can index straight into this
+    /// vec in the same order it walks the catalog.
+    fn create_uncaged_connect_buttons(
+        ctx: &mut ViewContext<Self>,
+    ) -> Vec<ViewHandle<ActionButton>> {
+        crate::uncaged::catalog_sections()
+            .into_iter()
+            .flat_map(|section| section.presets)
+            .map(|preset| {
+                let preset_id = preset.id.clone();
+                ctx.add_typed_action_view(move |_| {
+                    let preset_id = preset_id.clone();
+                    ActionButton::new("Connect", SecondaryTheme)
+                        .with_icon(Icon::Plus)
+                        .with_size(ButtonSize::Small)
+                        .on_click(move |ctx| {
+                            ctx.dispatch_typed_action(
+                                AISettingsPageAction::UncagedConnectPreset(preset_id.clone()),
+                            );
+                        })
+                })
+            })
+            .collect()
+    }
+
+    /// A fixed pool of per-row buttons ("Use" when `is_use`, else "Edit"),
+    /// indexed against the live roster at click time.
+    fn create_uncaged_row_buttons(
+        is_use: bool,
+        ctx: &mut ViewContext<Self>,
+    ) -> Vec<ViewHandle<ActionButton>> {
+        (0..UNCAGED_MAX_CONN_ROWS)
+            .map(|index| {
+                ctx.add_typed_action_view(move |_| {
+                    let button = if is_use {
+                        ActionButton::new("Use", SecondaryTheme)
+                    } else {
+                        ActionButton::new("Edit", SecondaryTheme).with_icon(Icon::Pencil)
+                    };
+                    button.with_size(ButtonSize::Small).on_click(move |ctx| {
+                        ctx.dispatch_typed_action(if is_use {
+                            AISettingsPageAction::UncagedUseConnection(index)
+                        } else {
+                            AISettingsPageAction::UncagedConfigureConnection(index)
+                        });
+                    })
+                })
+            })
+            .collect()
+    }
+
+    /// Connect a catalog preset. No-key local models and CLI agents go live
+    /// immediately; anything that needs a key opens the editor to collect it.
+    fn uncaged_connect_preset(&mut self, preset_id: &str, ctx: &mut ViewContext<Self>) {
+        match crate::uncaged::connect(preset_id) {
+            Ok(id) => match crate::uncaged::connections().into_iter().find(|c| c.id == id) {
+                Some(conn) if conn.usable && !conn.needs_key => {
+                    let _ = crate::uncaged::activate(&conn.id);
+                    self.uncaged_toast(format!("Connected {} — ready to use.", conn.label), ctx);
+                    ctx.notify();
+                }
+                Some(conn) => self.open_uncaged_connection_editor(&conn, ctx),
+                None => ctx.notify(),
+            },
+            Err(err) => self.uncaged_toast(err, ctx),
+        }
+    }
+
+    /// Make the roster connection at `index` the active one.
+    fn uncaged_use_connection(&mut self, index: usize, ctx: &mut ViewContext<Self>) {
+        let conns = crate::uncaged::connections();
+        let Some(conn) = conns.get(index) else {
+            return;
+        };
+        match crate::uncaged::activate(&conn.id) {
+            Ok(()) => {
+                self.uncaged_toast(format!("Now using {}.", conn.label), ctx);
+                ctx.notify();
+            }
+            Err(err) => self.uncaged_toast(err, ctx),
+        }
+    }
+
+    /// Open the editor for the roster connection at `index`.
+    fn uncaged_configure_connection(&mut self, index: usize, ctx: &mut ViewContext<Self>) {
+        let conns = crate::uncaged::connections();
+        let Some(conn) = conns.get(index).cloned() else {
+            return;
+        };
+        self.open_uncaged_connection_editor(&conn, ctx);
+    }
+
+    /// Open the shared endpoint modal prefilled from a roster connection, and
+    /// arm `pending_uncaged_connection_id` so its save/remove route to the
+    /// roster rather than Warp's custom endpoints.
+    fn open_uncaged_connection_editor(
+        &mut self,
+        conn: &crate::uncaged::ConnectionView,
+        ctx: &mut ViewContext<Self>,
+    ) {
+        self.pending_uncaged_connection_id = Some(conn.id.clone());
+        // A CLI agent has no URL/key — its lever is the command line, so put the
+        // command into the field the modal shows (relabeled "Command" below) and
+        // tell the modal it's a CLI so it hides the key and skips URL validation.
+        let is_cli = conn.wire == "cli";
+        let kind = if is_cli {
+            EndpointKind::Cli
+        } else {
+            EndpointKind::Api
+        };
+        let synthetic = ::ai::api_keys::CustomEndpoint {
+            name: conn.label.clone(),
+            url: if is_cli {
+                conn.cli_command.join(" ")
+            } else {
+                conn.base_url.clone()
+            },
+            api_key: String::new(),
+            models: vec![::ai::api_keys::CustomEndpointModel {
+                name: conn.model.clone(),
+                alias: None,
+                config_key: String::new(),
+            }],
+        };
+        self.custom_endpoint_modal_state
+            .set_title(Some(format!("Connect {}", conn.label)), ctx);
+        // Set the kind before prefilling so the URL placeholder/validation match.
+        self.custom_endpoint_modal_state.set_kind(kind, ctx);
+        self.custom_endpoint_modal_state
+            .prefill(Some(&synthetic), Some(0), ctx);
+        self.custom_endpoint_modal_state.open(ctx);
+        ctx.emit(AISettingsPageEvent::ShowModal);
+        ctx.notify();
+    }
+
+    /// Persist edits from the modal back onto a roster connection and activate
+    /// it. A blank key means "keep whatever is stored".
+    fn commit_uncaged_connection(
+        &mut self,
+        id: &str,
+        name: &str,
+        url: &str,
+        api_key: &str,
+        models: &[(String, Option<String>, Option<String>)],
+        ctx: &mut ViewContext<Self>,
+    ) {
+        let model = models.first().map(|(n, _, _)| n.clone()).unwrap_or_default();
+        // For a CLI connection the modal's URL field actually holds the command
+        // line, so split it into argv and store it as the command (leaving the
+        // base_url empty); for an API connection the URL is the base_url as before.
+        let is_cli = crate::uncaged::connections()
+            .iter()
+            .find(|c| c.id == id)
+            .map(|c| c.wire == "cli")
+            .unwrap_or(false);
+        let (base_url, cli_command) = if is_cli {
+            (
+                String::new(),
+                url.split_whitespace().map(str::to_string).collect(),
+            )
+        } else {
+            (url.to_string(), Vec::new())
+        };
+        // `Some("")` is the roster's "keep the stored key" sentinel (unused for CLI).
+        let key = Some(api_key.to_string());
+        let result = crate::uncaged::update(id, name.to_string(), base_url, model, key, cli_command)
+            .and_then(|()| crate::uncaged::activate(id));
+        self.hide_custom_endpoint_modal(ctx);
+        match result {
+            Ok(()) => self.uncaged_toast("Model connected.".to_string(), ctx),
+            Err(err) => self.uncaged_toast(err, ctx),
+        }
+        ctx.notify();
+    }
+
+    /// Remove the pending roster connection (from the editor's Remove button).
+    fn remove_uncaged_connection(&mut self, id: &str, ctx: &mut ViewContext<Self>) {
+        let result = crate::uncaged::remove(id);
+        self.hide_custom_endpoint_modal(ctx);
+        match result {
+            Ok(()) => self.uncaged_toast("Model removed.".to_string(), ctx),
+            Err(err) => self.uncaged_toast(err, ctx),
+        }
+        ctx.notify();
+    }
+
+    fn uncaged_toast(&mut self, message: String, ctx: &mut ViewContext<Self>) {
+        let window_id = ctx.window_id();
+        crate::ToastStack::handle(ctx).update(ctx, |toast_stack, ctx| {
+            let toast = crate::view_components::DismissibleToast::success(message);
+            toast_stack.add_ephemeral_toast(toast, window_id, ctx);
+        });
+    }
+
     fn can_use_custom_inference_controls(app: &AppContext) -> bool {
         FeatureFlag::CustomInferenceEndpoints.is_enabled()
             && AISettings::as_ref(app).is_any_ai_enabled(app)
@@ -2334,6 +2534,8 @@ impl AISettingsPageView {
     }
 
     fn hide_custom_endpoint_modal(&mut self, ctx: &mut ViewContext<Self>) {
+        // Closing the modal ends any in-progress Uncaged connection edit.
+        self.pending_uncaged_connection_id = None;
         self.custom_endpoint_modal_state.close(ctx);
         ctx.emit(AISettingsPageEvent::HideModal);
         ctx.notify();
@@ -2366,6 +2568,12 @@ impl AISettingsPageView {
                 api_key,
                 models,
             } => {
+                // When configuring an Uncaged connection, route to the roster
+                // instead of Warp's custom endpoints.
+                if let Some(id) = self.pending_uncaged_connection_id.clone() {
+                    self.commit_uncaged_connection(&id, name, url, api_key, models, ctx);
+                    return;
+                }
                 if !Self::can_use_custom_inference_controls(ctx) {
                     self.hide_custom_endpoint_modal(ctx);
                     return;
@@ -2405,6 +2613,10 @@ impl AISettingsPageView {
                 api_key,
                 models,
             } => {
+                if let Some(id) = self.pending_uncaged_connection_id.clone() {
+                    self.commit_uncaged_connection(&id, name, url, api_key, models, ctx);
+                    return;
+                }
                 if !Self::can_use_custom_inference_controls(ctx) {
                     self.hide_custom_endpoint_modal(ctx);
                     return;
@@ -2432,6 +2644,10 @@ impl AISettingsPageView {
                 ctx.notify();
             }
             CustomEndpointModalEvent::RemoveEndpoint { index } => {
+                if let Some(id) = self.pending_uncaged_connection_id.clone() {
+                    self.remove_uncaged_connection(&id, ctx);
+                    return;
+                }
                 if !Self::can_use_custom_inference_controls(ctx) {
                     self.hide_custom_endpoint_modal(ctx);
                     return;
@@ -2761,6 +2977,7 @@ impl AISettingsPageView {
             None => {
                 // Full page: all widgets (legacy behavior)
                 widgets.push(Box::new(GlobalAIWidget::default()));
+                widgets.push(Box::new(ConnectModelWidget));
                 if !FeatureFlag::UsageBasedPricing.is_enabled() {
                     widgets.push(Box::new(UsageWidget::default()));
                 }
@@ -2813,6 +3030,7 @@ impl AISettingsPageView {
             Some(AISubpage::WarpAgent) => {
                 // Oz page: global toggle + Active AI + Input + Other
                 widgets.push(Box::new(GlobalAIWidget::default()));
+                widgets.push(Box::new(ConnectModelWidget));
                 if ai_settings
                     .intelligent_autosuggestions_enabled_internal
                     .is_supported_on_current_platform()
@@ -3638,6 +3856,11 @@ pub enum AISettingsPageAction {
     ConnectGrokSubscription,
     DisconnectGrokSubscription,
 
+    // Uncaged "Connect a model"
+    UncagedConnectPreset(String),
+    UncagedUseConnection(usize),
+    UncagedConfigureConnection(usize),
+
     #[cfg(feature = "local_fs")]
     SetConversationLayout(crate::util::file::external_editor::settings::OpenConversationPreference),
     ToggleCloudHandoff,
@@ -4426,6 +4649,15 @@ impl TypedActionView for AISettingsPageView {
             AISettingsPageAction::OpenEditCustomEndpointModal(index) => {
                 self.show_edit_custom_endpoint_modal(*index, ctx);
             }
+            AISettingsPageAction::UncagedConnectPreset(preset_id) => {
+                self.uncaged_connect_preset(preset_id, ctx);
+            }
+            AISettingsPageAction::UncagedUseConnection(index) => {
+                self.uncaged_use_connection(*index, ctx);
+            }
+            AISettingsPageAction::UncagedConfigureConnection(index) => {
+                self.uncaged_configure_connection(*index, ctx);
+            }
             AISettingsPageAction::ToggleCloudHandoff => {
                 AISettings::handle(ctx).update(ctx, |settings, ctx| {
                     report_if_error!(settings
@@ -4736,7 +4968,7 @@ impl SettingsWidget for GlobalAIWidget {
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_child(
                 Text::new_inline(
-                    "Warp Agent",
+                    "AI Models",
                     appearance.ui_font_family(),
                     PRIMARY_HEADER_FONT_SIZE,
                 )
@@ -4762,75 +4994,25 @@ impl SettingsWidget for GlobalAIWidget {
             );
         }
 
-        // Show sign-up button for anonymous users, toggle for logged-in users
-        if is_anonymous {
-            row.add_child(
-                Flex::row()
-                    .with_cross_axis_alignment(CrossAxisAlignment::Center)
-                    .with_child(
-                        Container::new(
-                            Text::new_inline(
-                                "To use AI features, please create an account.",
-                                appearance.ui_font_family(),
-                                14.,
-                            )
-                            .with_color(
-                                appearance
-                                    .theme()
-                                    .sub_text_color(appearance.theme().surface_2())
-                                    .into_solid(),
-                            )
-                            .finish(),
-                        )
-                        .with_margin_right(16.)
-                        .finish(),
-                    )
-                    .with_child(
-                        Container::new(
-                            ui_builder
-                                .button(ButtonVariant::Accent, self.sign_up_button.clone())
-                                .with_style(UiComponentStyles {
-                                    font_size: Some(14.),
-                                    font_weight: Some(Weight::Semibold),
-                                    border_radius: Some(CornerRadius::with_all(Radius::Pixels(4.))),
-                                    padding: Some(Coords {
-                                        top: 8.,
-                                        bottom: 8.,
-                                        left: 24.,
-                                        right: 24.,
-                                    }),
-                                    ..Default::default()
-                                })
-                                .with_text_label("Sign up".to_owned())
-                                .build()
-                                .on_click(move |ctx, _, _| {
-                                    ctx.dispatch_typed_action(
-                                        AISettingsPageAction::SignupAnonymousUser,
-                                    );
-                                })
-                                .finish(),
-                        )
-                        .with_padding_right(TOGGLE_BUTTON_RIGHT_PADDING)
-                        .finish(),
-                    )
+        // Show sign-up button for anonymous users, toggle for logged-in users.
+        // Uncaged: never nag to create an account when the local engine powers AI.
+        // Uncaged has no accounts — AI is always available via the local engine,
+        // so this is just the global AI on/off toggle, never a sign-up nag.
+        let _ = is_anonymous;
+        row.add_child(
+            Container::new(
+                ui_builder
+                    .switch(self.switch_state.clone())
+                    .check(AISettings::as_ref(app).is_any_ai_enabled(app))
+                    .build()
+                    .on_click(move |ctx, _, _| {
+                        ctx.dispatch_typed_action(AISettingsPageAction::ToggleGlobalAI);
+                    })
                     .finish(),
-            );
-        } else {
-            row.add_child(
-                Container::new(
-                    ui_builder
-                        .switch(self.switch_state.clone())
-                        .check(AISettings::as_ref(app).is_any_ai_enabled(app))
-                        .build()
-                        .on_click(move |ctx, _, _| {
-                            ctx.dispatch_typed_action(AISettingsPageAction::ToggleGlobalAI);
-                        })
-                        .finish(),
-                )
-                .with_padding_right(TOGGLE_BUTTON_RIGHT_PADDING)
-                .finish(),
-            );
-        }
+            )
+            .with_padding_right(TOGGLE_BUTTON_RIGHT_PADDING)
+            .finish(),
+        );
 
         Container::new(row.finish())
             .with_padding_bottom(15.)
@@ -5998,7 +6180,7 @@ impl AgentsWidget {
         );
         render_ai_list(
             "Command denylist",
-            "Regular expressions to match commands that the Warp Agent should always ask permission to execute.",
+            "Regular expressions to match commands that the agent should always ask permission to execute.",
             list,
             view,
             ai_settings,
@@ -6033,7 +6215,7 @@ impl AgentsWidget {
 
         render_ai_list(
             "Command allowlist",
-            "Regular expressions to match commands that can be automatically executed by the Warp Agent.",
+            "Regular expressions to match commands that can be automatically executed by the agent.",
             list,
             view,
             ai_settings,
@@ -6135,7 +6317,7 @@ impl AgentsWidget {
             appearance,
             "Base model",
             Some(
-                "This model serves as the primary engine behind the Warp Agent. It powers most interactions and invokes other models for tasks like planning or code generation when necessary. Warp may automatically switch to alternate models based on model availability or for auxiliary tasks such as conversation summarization.",
+                "This model serves as the primary engine behind the agent. It powers most interactions and invokes other models for tasks like planning or code generation when necessary. Uncaged may automatically switch to alternate models based on model availability or for auxiliary tasks such as conversation summarization.",
             ),
             Some(show_in_prompt_checkbox),
             LocalOnlyIconState::Hidden,
@@ -6166,11 +6348,11 @@ impl AgentsWidget {
 
         let codebase_context_description = vec![
             FormattedTextFragment::plain_text(
-                "Allow the Warp Agent to generate an outline of your codebase that can be used for context. No code is ever stored on our servers. ",
+                "Allow the agent to generate an outline of your codebase that can be used for context. No code is ever stored on our servers. ",
             ),
             FormattedTextFragment::hyperlink(
                 "Learn more",
-                "https://docs.warp.dev/agent-platform/capabilities/codebase-context",
+                "https://github.com/uncaged-terminal/uncaged#readme",
             ),
         ];
         let description = Container::new(
@@ -6239,7 +6421,7 @@ impl AgentsWidget {
         let subtext = {
             let subtext_fragments = vec![
                 FormattedTextFragment::plain_text(
-                    "You haven't added any MCP servers yet. Once you do, you'll be able to control how much autonomy the Warp Agent has when interacting with them. ",
+                    "You haven't added any MCP servers yet. Once you do, you'll be able to control how much autonomy the agent has when interacting with them. ",
                 ),
                 FormattedTextFragment::hyperlink_action(
                     "Add a server",
@@ -6248,7 +6430,7 @@ impl AgentsWidget {
                 FormattedTextFragment::plain_text(" or "),
                 FormattedTextFragment::hyperlink(
                     "learn more about MCPs.",
-                    "https://docs.warp.dev/agent-platform/capabilities/mcp",
+                    "https://github.com/uncaged-terminal/uncaged#readme",
                 ),
             ];
 
@@ -6320,7 +6502,7 @@ impl AgentsWidget {
         {
             let allowlist = self.render_mcp_list(
                 "MCP allowlist",
-                "Allow the Warp Agent to call these MCP servers.",
+                "Allow the agent to call these MCP servers.",
                 &view.mcp_allowlist_dropdown,
                 BlocklistAIPermissions::as_ref(app).get_mcp_allowlist(app, None),
                 view.mcp_allowlist_mouse_state_handles.clone(),
@@ -6337,7 +6519,7 @@ impl AgentsWidget {
         {
             let denylist = self.render_mcp_list(
                 "MCP denylist",
-                "The Warp Agent will always ask for permission before calling any MCP servers on this list.",
+                "The agent will always ask for permission before calling any MCP servers on this list.",
                 &view.mcp_denylist_dropdown,
                 BlocklistAIPermissions::as_ref(app).get_mcp_denylist(app, None),
                 view.mcp_denylist_mouse_state_handles.clone(),
@@ -6757,12 +6939,12 @@ impl SettingsWidget for MCPServersWidget {
 
         let mcp_description = vec![
             FormattedTextFragment::plain_text(
-                "Add MCP servers to extend the Warp Agent's capabilities. \
+                "Add MCP servers to extend the agent's capabilities. \
             MCP servers expose data sources or tools to agents through a standardized interface, essentially acting like plugins. ",
             ),
             FormattedTextFragment::hyperlink(
                 "Learn more",
-                "https://docs.warp.dev/agent-platform/capabilities/mcp",
+                "https://github.com/uncaged-terminal/uncaged#readme",
             ),
         ];
 
@@ -6808,7 +6990,7 @@ impl SettingsWidget for MCPServersWidget {
                                 ),
                                 FormattedTextFragment::hyperlink(
                                     "See supported providers.",
-                                    "https://docs.warp.dev/agent-platform/capabilities/mcp#file-based-mcp-servers",
+                                    "https://github.com/uncaged-terminal/uncaged#readme",
                                 ),
                             ]
                         });
@@ -6889,11 +7071,11 @@ impl AIFactWidget {
 
         let rules_description = vec![
             FormattedTextFragment::plain_text(
-                "Rules help the Warp Agent follow your conventions, whether for codebases or specific workflows. ",
+                "Rules help the agent follow your conventions, whether for codebases or specific workflows. ",
             ),
             FormattedTextFragment::hyperlink(
                 "Learn more",
-                "https://docs.warp.dev/agent-platform/capabilities/rules",
+                "https://github.com/uncaged-terminal/uncaged#readme",
             ),
         ];
         let description = Container::new(
@@ -7025,7 +7207,6 @@ impl SettingsWidget for AIFactWidget {
 
         column
             .with_child(button)
-            .with_child(self.render_warp_drive_context_toggle(view, ai_settings, app))
             .finish()
     }
 }
@@ -7057,7 +7238,7 @@ impl VoiceWidget {
 
         let voice_input_description_text_fragments = vec![
             FormattedTextFragment::plain_text(
-                "Voice input allows you to control Warp by speaking directly to your terminal (powered by ",
+                "Voice input allows you to control Uncaged by speaking directly to your terminal (powered by ",
             ),
             FormattedTextFragment::hyperlink("Wispr Flow", WISPR_FLOW_URL),
             FormattedTextFragment::plain_text(")."),
@@ -7272,7 +7453,7 @@ impl SettingsWidget for OtherAIWidget {
         if FeatureFlag::AgentView.is_enabled() {
             let mut agent_view_column = Flex::column()
                 .with_child(render_ai_setting_toggle::<ShouldShowOzUpdatesInZeroState>(
-                    "Show Oz changelog in new conversation view",
+                    "Show Uncaged changelog in new conversation view",
                     AISettingsPageAction::ToggleShowOzUpdatesInZeroState,
                     *ai_settings.should_show_oz_updates_in_zero_state,
                     is_toggleable,
@@ -7473,7 +7654,7 @@ impl SettingsWidget for CLIAgentWidget {
                         on_click_action: None,
                         secondary_text: None,
                         tooltip_override_text: Some(
-                            "Requires the Warp plugin for your coding agent".to_owned(),
+                            "Requires the Uncaged plugin for your coding agent".to_owned(),
                         ),
                     }),
                     LocalOnlyIconState::for_setting(
@@ -7783,7 +7964,7 @@ impl SettingsWidget for AgentAttributionWidget {
             )
             .with_child(toggle_row)
             .with_child(render_ai_setting_description(
-                "Oz can add attribution to commit messages and pull requests it creates",
+                "Uncaged can add attribution to commit messages and pull requests it creates",
                 !state.is_disabled,
                 app,
             ))
@@ -7888,7 +8069,7 @@ impl SettingsWidget for CloudAgentComputerUseWidget {
             )
             .with_child(toggle_row)
             .with_child(render_ai_setting_description(
-                "Enable computer use in cloud agent conversations started from the Warp app.",
+                "Enable computer use in cloud agent conversations started from Uncaged.",
                 !is_disabled,
                 app,
             ))
@@ -8056,6 +8237,320 @@ impl SettingsWidget for CloudHandoffWidget {
                 app,
             ));
         }
+
+        column.finish()
+    }
+}
+
+/// The Uncaged "Connect a model" section: the roster of saved connections
+/// (one active, powering Agent Mode) plus a grouped gallery of every platform
+/// you can connect — a local agent CLI, an on-device model, or an API key.
+/// This is the always-visible face of the local bring-your-own-model engine.
+struct ConnectModelWidget;
+
+impl ConnectModelWidget {
+    /// Row / tile title (13px semibold) — one tier above the muted subtitle.
+    fn title(text: &str, appearance: &Appearance, app: &AppContext) -> Box<dyn Element> {
+        Text::new(text.to_string(), appearance.ui_font_family(), 13.)
+            .with_color(styles::header_font_color(true, app).into())
+            .with_style(Properties::default().weight(Weight::Semibold))
+            .finish()
+    }
+
+    /// Section header (12px semibold).
+    fn label(text: &str, appearance: &Appearance, app: &AppContext) -> Box<dyn Element> {
+        Text::new(text.to_string(), appearance.ui_font_family(), CONTENT_FONT_SIZE)
+            .with_color(styles::header_font_color(true, app).into())
+            .with_style(Properties::default().weight(Weight::Semibold))
+            .finish()
+    }
+
+    fn muted(text: &str, size: f32, appearance: &Appearance, app: &AppContext) -> Box<dyn Element> {
+        Text::new(text.to_string(), appearance.ui_font_family(), size)
+            .with_color(styles::description_font_color(true, app).into())
+            .finish()
+    }
+
+    /// A pill-shaped badge: 10px semibold colored text on a subtle rounded
+    /// fill, so "Active"/"Ready"/"Local" read as a class of element.
+    fn pill(text: &str, text_color: ThemeFill, appearance: &Appearance) -> Box<dyn Element> {
+        Container::new(
+            Text::new(text.to_string(), appearance.ui_font_family(), 10.)
+                .with_color(text_color.into())
+                .with_style(Properties::default().weight(Weight::Semibold))
+                .finish(),
+        )
+        .with_horizontal_padding(7.)
+        .with_vertical_padding(3.)
+        .with_background(internal_colors::fg_overlay_2(appearance.theme()))
+        .with_corner_radius(CornerRadius::with_all(Radius::Pixels(5.)))
+        .finish()
+    }
+
+    /// The brand mark for a provider preset. Real vendor logos where they exist;
+    /// a generic glyph for "custom". Centralized in `app/src/uncaged.rs` so the
+    /// gallery and the AI-reply avatar always agree.
+    fn preset_icon(preset: &str) -> Icon {
+        crate::uncaged::preset_icon(preset)
+    }
+
+    /// A fixed-size leading brand icon. Icons have no intrinsic size, so they
+    /// must be boxed in a `ConstrainedBox`. Rendered at a consistent neutral
+    /// color in every state (a vendor logo should never be greyed out).
+    fn leading_icon(preset: &str, appearance: &Appearance) -> Box<dyn Element> {
+        ConstrainedBox::new(
+            Self::preset_icon(preset)
+                .to_warpui_icon(appearance.theme().active_ui_text_color())
+                .finish(),
+        )
+        .with_width(UNCAGED_ICON_SIZE)
+        .with_height(UNCAGED_ICON_SIZE)
+        .finish()
+    }
+
+    /// A styled card wrapper for a connection row / gallery tile. The active
+    /// connection gets an accent border to signal "this powers Agent Mode".
+    fn card(child: Box<dyn Element>, accent: bool, appearance: &Appearance) -> Box<dyn Element> {
+        let theme = appearance.theme();
+        let border = if accent {
+            theme.accent()
+        } else {
+            theme.outline()
+        };
+        Container::new(child)
+            .with_uniform_padding(12.)
+            .with_background(internal_colors::fg_overlay_1(theme))
+            .with_border(Border::all(1.).with_border_fill(border))
+            .with_corner_radius(CornerRadius::with_all(Radius::Pixels(8.)))
+            .finish()
+    }
+
+    fn connection_row(
+        &self,
+        view: &AISettingsPageView,
+        index: usize,
+        conn: &crate::uncaged::ConnectionView,
+        appearance: &Appearance,
+        app: &AppContext,
+    ) -> Box<dyn Element> {
+        let theme = appearance.theme();
+
+        let mut name_row = Flex::row()
+            .with_cross_axis_alignment(CrossAxisAlignment::Center)
+            .with_spacing(6.)
+            .with_child(Self::title(&conn.label, appearance, app));
+        if conn.is_active {
+            name_row = name_row.with_child(Self::pill("Active", theme.accent(), appearance));
+        }
+        if conn.local {
+            name_row =
+                name_row.with_child(Self::pill("Local", theme.nonactive_ui_text_color(), appearance));
+        }
+
+        // Skip the "no model" placeholder — the status pill carries "incomplete".
+        let subtitle_text = if conn.model.trim().is_empty() {
+            conn.endpoint.clone()
+        } else {
+            format!("{} · {}", conn.model, conn.endpoint)
+        };
+
+        let left = Flex::column()
+            .with_spacing(3.)
+            .with_child(name_row.finish())
+            .with_child(Self::muted(&subtitle_text, 11., appearance, app))
+            .finish();
+
+        let status_color = ThemeFill::Solid(if conn.status == "Ready" {
+            theme.ansi_fg_green()
+        } else {
+            theme.ui_warning_color()
+        });
+        let mut right = Flex::row()
+            .with_cross_axis_alignment(CrossAxisAlignment::Center)
+            .with_spacing(8.)
+            .with_child(Self::pill(&conn.status, status_color, appearance));
+        if !conn.is_active && conn.usable {
+            if let Some(button) = view.uncaged_use_buttons.get(index) {
+                right = right.with_child(button.as_ref(app).render(app));
+            }
+        }
+        if let Some(button) = view.uncaged_edit_buttons.get(index) {
+            right = right.with_child(button.as_ref(app).render(app));
+        }
+
+        // Icon + shrinkable text + fixed right controls, all DIRECT children of a
+        // MainAxisSize::Max row. The Shrinkable fills the row (pushing controls to
+        // the edge) and truncates long endpoints. Do NOT nest the Shrinkable inside
+        // an intermediate sub-row — that sub-row is measured with an infinite width
+        // constraint and the flex panics.
+        let row = Flex::row()
+            .with_main_axis_size(MainAxisSize::Max)
+            .with_cross_axis_alignment(CrossAxisAlignment::Center)
+            .with_spacing(11.)
+            .with_child(Self::leading_icon(&conn.preset, appearance))
+            .with_child(Shrinkable::new(1., left).finish())
+            .with_child(right.finish())
+            .finish();
+
+        Self::card(row, conn.is_active, appearance)
+    }
+
+    fn render_gallery(
+        &self,
+        view: &AISettingsPageView,
+        appearance: &Appearance,
+        app: &AppContext,
+        connections: &[crate::uncaged::ConnectionView],
+    ) -> Box<dyn Element> {
+        let theme = appearance.theme();
+        // Reflect connection state so the gallery doesn't re-offer "Connect" for
+        // something already set up.
+        let connected: std::collections::HashSet<&str> =
+            connections.iter().map(|c| c.preset.as_str()).collect();
+        let active_preset: Option<&str> = connections
+            .iter()
+            .find(|c| c.is_active)
+            .map(|c| c.preset.as_str());
+
+        let mut column = Flex::column().with_spacing(8.);
+        // Index into `uncaged_connect_buttons`, built by flattening the catalog
+        // in this same order. Advanced unconditionally so the positional button
+        // pool never desyncs.
+        let mut preset_idx = 0usize;
+        for section in crate::uncaged::catalog_sections() {
+            column.add_child(
+                Container::new(
+                    Flex::column()
+                        .with_spacing(2.)
+                        .with_child(Self::label(&section.title, appearance, app))
+                        .with_child(Self::muted(
+                            &section.subtitle,
+                            CONTENT_FONT_SIZE,
+                            appearance,
+                            app,
+                        ))
+                        .finish(),
+                )
+                .with_margin_top(8.)
+                .with_margin_bottom(2.)
+                .finish(),
+            );
+
+            for preset in &section.presets {
+                let button = view
+                    .uncaged_connect_buttons
+                    .get(preset_idx)
+                    .map(|b| b.as_ref(app).render(app));
+                preset_idx += 1;
+
+                let is_active = active_preset == Some(preset.id.as_str());
+                let is_connected = connected.contains(preset.id.as_str());
+
+                // Title only — the section header already states the pill copy
+                // ("Your login"/"On-device"/"API key"); the right slot carries state.
+                let name_row = Flex::row()
+                    .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                    .with_spacing(6.)
+                    .with_child(Self::title(&preset.label, appearance, app))
+                    .finish();
+                let left = Flex::column()
+                    .with_spacing(3.)
+                    .with_child(name_row)
+                    .with_child(Self::muted(&preset.blurb, 11., appearance, app))
+                    .finish();
+
+                // Stable right column: a state pill when connected, else Connect.
+                let right: Box<dyn Element> = if is_active {
+                    Self::pill("In use", theme.accent(), appearance)
+                } else if is_connected {
+                    Self::pill("Connected", ThemeFill::Solid(theme.ansi_fg_green()), appearance)
+                } else if let Some(button) = button {
+                    button
+                } else {
+                    Empty::new().finish()
+                };
+
+                // Flat row (see connection_row): Shrinkable must be a direct child
+                // of this MainAxisSize::Max row, not nested in a sub-row.
+                let row = Flex::row()
+                    .with_main_axis_size(MainAxisSize::Max)
+                    .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                    .with_spacing(11.)
+                    .with_child(Self::leading_icon(&preset.id, appearance))
+                    .with_child(Shrinkable::new(1., left).finish())
+                    .with_child(right)
+                    .finish();
+
+                column.add_child(Self::card(row, is_active, appearance));
+            }
+        }
+        column.finish()
+    }
+}
+
+impl SettingsWidget for ConnectModelWidget {
+    type View = AISettingsPageView;
+
+    fn search_terms(&self) -> &str {
+        "connect a model ai local agent cli claude code codex gemini ollama lm studio api key \
+         anthropic openai openrouter google groq deepseek mistral xai grok together byo bring your own"
+    }
+
+    fn render(
+        &self,
+        view: &Self::View,
+        appearance: &Appearance,
+        app: &AppContext,
+    ) -> Box<dyn Element> {
+        let mut column = Flex::column().with_child(render_separator(appearance));
+
+        column.add_child(
+            build_sub_header(
+                appearance,
+                "Connect a model",
+                Some(styles::header_font_color(true, app)),
+            )
+            .with_margin_bottom(4.)
+            .finish(),
+        );
+        column.add_child(
+            Container::new(Self::muted(
+                "Power Agent Mode with your own model — a local agent CLI you're already signed in \
+                 to, a private on-device model (Ollama / LM Studio), or any API key. Nothing goes \
+                 to Uncaged; your keys stay on this machine.",
+                CONTENT_FONT_SIZE,
+                appearance,
+                app,
+            ))
+            .with_margin_bottom(16.)
+            .finish(),
+        );
+
+        // Fetch the roster once and share it with the gallery (avoids a second
+        // disk read and keeps state consistent across both sections).
+        let connections = crate::uncaged::connections();
+        if !connections.is_empty() {
+            column.add_child(
+                Container::new(Self::label("Connected", appearance, app))
+                    .with_margin_bottom(8.)
+                    .finish(),
+            );
+            let mut list = Flex::column().with_spacing(8.);
+            for (index, conn) in connections.iter().enumerate() {
+                list.add_child(self.connection_row(view, index, conn, appearance, app));
+            }
+            column.add_child(Container::new(list.finish()).with_margin_bottom(4.).finish());
+
+            // Divider between the roster and the "add a model" gallery.
+            column.add_child(
+                Container::new(render_separator(appearance))
+                    .with_margin_top(8.)
+                    .with_margin_bottom(4.)
+                    .finish(),
+            );
+        }
+
+        column.add_child(self.render_gallery(view, appearance, app, &connections));
 
         column.finish()
     }
@@ -8374,7 +8869,7 @@ impl ApiKeysWidget {
         let appearance = Appearance::as_ref(app);
         let text_fragments = vec![
             FormattedTextFragment::plain_text(
-                "Use your own API keys from model providers for Warp Agent. You can also add custom endpoints to use third-party models. Custom endpoints must support the OpenAI-compatible Chat Completions API. API keys are stored only on your device, never on Warp's servers. They're used to make requests to your chosen model provider. Using auto models or models from providers you have not provided API keys for will consume Warp credits. ",
+                "Use your own API keys from model providers for the agent. You can also add custom endpoints to use third-party models. Custom endpoints must support the OpenAI-compatible Chat Completions API. API keys are stored only on your device, never on our servers. They're used to make requests to your chosen model provider. ",
             ),
             FormattedTextFragment::hyperlink("Learn more", CUSTOM_INFERENCE_LEARN_MORE_URL),
         ];
@@ -8414,9 +8909,9 @@ impl ApiKeysWidget {
             FormattedTextFragment::plain_text(
                 "By using BYOK or custom endpoints, you agree to use them only as permitted by ",
             ),
-            FormattedTextFragment::hyperlink("Warp's Terms of Service", CUSTOM_INFERENCE_TERMS_URL),
+            FormattedTextFragment::hyperlink("the Uncaged license", CUSTOM_INFERENCE_TERMS_URL),
             FormattedTextFragment::plain_text(
-                ". BYOK and custom endpoints are intended for individual use and small teams. Companies or organizations with more than 10 employees should use Warp Business or Enterprise.",
+                ". Your API keys and requests are sent directly to the provider you configure — never to Uncaged.",
             ),
         ])]);
         let tooltip_background = appearance.theme().tooltip_background();
@@ -8599,7 +9094,7 @@ impl ApiKeysWidget {
 
         let description = Container::new(
             Text::new(
-                "Connect your SuperGrok subscription to use Grok models in the Warp Agent through your xAI account.",
+                "Connect your SuperGrok subscription to use Grok models in the agent through your xAI account.",
                 appearance.ui_font_family(),
                 CONTENT_FONT_SIZE,
             )
@@ -8700,7 +9195,7 @@ impl ApiKeysWidget {
         let ai_settings = AISettings::as_ref(app);
 
         let toggle = render_ai_setting_toggle::<CanUseWarpCreditsForFallback>(
-            "Warp credit fallback",
+            "Uncaged credit fallback",
             AISettingsPageAction::ToggleCanUseWarpCreditsForFallback,
             *ai_settings.can_use_warp_credits_for_fallback,
             ai_settings.is_any_ai_enabled(app),
@@ -8710,7 +9205,7 @@ impl ApiKeysWidget {
         );
 
         let description = render_ai_setting_description(
-            "When enabled, agent requests may be routed to one of Warp's provided models in the event of an error. Warp will prioritize using your API keys over your Warp credits.",
+            "When enabled, agent requests may be routed to one of Uncaged's provided models in the event of an error. Uncaged will prioritize using your API keys over your Uncaged credits.",
             ai_settings.is_any_ai_enabled(app),
             app,
         );
@@ -8860,15 +9355,6 @@ impl SettingsWidget for ApiKeysWidget {
             }
         }
 
-        // Warp credit fallback toggle (shown when BYO or custom inference is enabled)
-        if is_byo_enabled || show_custom_inference {
-            column.add_child(
-                Container::new(self.render_warp_credit_fallback_toggle(view, app))
-                    .with_margin_top(16.)
-                    .finish(),
-            );
-        }
-
         // Upgrade CTA if BYOK not enabled
         if !is_byo_enabled {
             let auth_state = AuthStateProvider::as_ref(app).get();
@@ -8900,23 +9386,10 @@ impl SettingsWidget for ApiKeysWidget {
                         )]
                     }
                 }
-            } else if FeatureFlag::SoloUserByok.is_enabled()
-                && auth_state.is_anonymous_or_logged_out()
-            {
-                vec![
-                    FormattedTextFragment::hyperlink_action(
-                        "Create an account",
-                        AISettingsPageAction::SignupAnonymousUser,
-                    ),
-                    FormattedTextFragment::plain_text(" to use your own API keys."),
-                ]
             } else {
-                let user_id = auth_state.user_id().unwrap_or_default();
-                let upgrade_url = UserWorkspaces::upgrade_link(user_id);
-                vec![
-                    FormattedTextFragment::hyperlink("Upgrade to the Build plan", upgrade_url),
-                    FormattedTextFragment::plain_text(" to use your own API keys."),
-                ]
+                // Uncaged: bringing your own API key is free and needs no
+                // account or paid plan, so there's nothing to upgrade to.
+                Vec::new()
             };
 
             let upgrade_text_element = FormattedTextElement::new(
@@ -9166,9 +9639,9 @@ impl AwsBedrockWidget {
         let are_credentials_enabled = user_workspaces.is_aws_bedrock_credentials_enabled(app);
         let is_usage_enabled = is_section_enabled && are_credentials_enabled;
         let toggle_description = if is_admin_enforced {
-            "Warp loads and sends local AWS CLI credentials for Bedrock-supported models. This setting is managed by your organization.".to_string()
+            "Uncaged loads and sends local AWS CLI credentials for Bedrock-supported models. This setting is managed by your organization.".to_string()
         } else {
-            "Warp loads and sends local AWS CLI credentials for Bedrock-supported models."
+            "Uncaged loads and sends local AWS CLI credentials for Bedrock-supported models."
                 .to_string()
         };
 

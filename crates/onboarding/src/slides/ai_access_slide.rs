@@ -42,9 +42,9 @@ pub enum AiAccessSlideEvent {
     PasteAuthTokenFromClipboardRequested,
 }
 
-/// The "Choose how to access AI" slide (Warp Agent path). Forks between a paid
-/// subscription and a "Set up later" option that lets the user explore Warp's
-/// built-in AI before committing to a plan.
+/// The "Connect your model" slide (built-in agent path). Forks between
+/// connecting your own model now — free, via an API key or a local runtime —
+/// and a "Set up later" option that finishes onboarding without a model.
 pub struct AiAccessSlide {
     onboarding_state: ModelHandle<OnboardingStateModel>,
     subscription_mouse_state: MouseStateHandle,
@@ -105,7 +105,7 @@ impl AiAccessSlide {
 
         let title = appearance
             .ui_builder()
-            .paragraph("Get AI access")
+            .paragraph("Connect your model")
             .with_style(UiComponentStyles {
                 font_size: Some(36.),
                 font_weight: Some(Weight::Medium),
@@ -115,7 +115,7 @@ impl AiAccessSlide {
             .finish();
 
         let subtitle = FormattedTextElement::from_str(
-            "Save with a recurring plan, or explore Warp's AI before committing.",
+            "Use your own model — it's free — or set it up later.",
             appearance.ui_font_family(),
             16.,
         )
@@ -215,7 +215,7 @@ impl AiAccessSlide {
 
         let label = appearance
             .ui_builder()
-            .paragraph("Subscription")
+            .paragraph("Use your own model")
             .with_style(UiComponentStyles {
                 font_size: Some(16.),
                 font_weight: Some(Weight::Semibold),
@@ -229,7 +229,7 @@ impl AiAccessSlide {
             let green = theme.ansi_fg_green();
             let badge_text = appearance
                 .ui_builder()
-                .paragraph("Best value")
+                .paragraph("Free")
                 .with_style(UiComponentStyles {
                     font_size: Some(12.),
                     font_weight: Some(Weight::Normal),
@@ -255,8 +255,8 @@ impl AiAccessSlide {
             .finish();
 
         let description = FormattedTextElement::from_str(
-            "Starting at $18 / mo, available with monthly or annual plans. Includes base credits, \
-             frontier models, cloud agents, collaboration, and more.",
+            "Connect an API key from Anthropic, OpenAI, and others, or point Uncaged at a local \
+             runtime like LM Studio or Ollama. No account required.",
             appearance.ui_font_family(),
             14.,
         )
@@ -309,8 +309,8 @@ impl AiAccessSlide {
             .finish();
 
         let description = FormattedTextElement::from_str(
-            "Explore Warp's built-in AI features before committing to a plan, or bring your own \
-             inference.",
+            "Skip for now and explore the terminal. You can connect your model anytime from \
+             Settings.",
             appearance.ui_font_family(),
             14.,
         )
@@ -385,9 +385,8 @@ impl AiAccessSlide {
     }
 
     /// Full-width bar pinned below the slide's two-column layout. Shown after
-    /// the user picks Subscription and clicks "Next", so they can fall back to
-    /// copying the upgrade URL (or pasting the returned auth token) if the
-    /// browser didn't launch automatically.
+    /// the user chooses to connect their own model and clicks "Next", pointing
+    /// them at where to finish setting up an API key or a local runtime.
     fn render_auth_prompt_bar(&self, appearance: &Appearance) -> Box<dyn Element> {
         const BAR_HEIGHT: f32 = 40.;
         const ICON_SIZE: f32 = 14.;
@@ -416,9 +415,9 @@ impl AiAccessSlide {
         .with_height(ICON_SIZE)
         .finish();
 
-        let copy_url_link = ui_builder
+        let open_settings_link = ui_builder
             .link(
-                "copy the URL".into(),
+                "open Settings".into(),
                 None,
                 Some(Box::new(|ctx| {
                     ctx.dispatch_typed_action(AiAccessSlideAction::CopyUpgradeUrlClicked);
@@ -430,9 +429,9 @@ impl AiAccessSlide {
             .build()
             .finish();
 
-        let paste_token_link = ui_builder
+        let local_runtime_link = ui_builder
             .link(
-                "Click here".into(),
+                "connect a local runtime".into(),
                 None,
                 Some(Box::new(|ctx| {
                     ctx.dispatch_typed_action(
@@ -452,7 +451,7 @@ impl AiAccessSlide {
             .with_child(
                 Container::new(
                     ui_builder
-                        .span("If your browser hasn't launched, ")
+                        .span("Your model isn't connected yet. You can ")
                         .with_style(text_styles)
                         .build()
                         .finish(),
@@ -460,18 +459,18 @@ impl AiAccessSlide {
                 .with_margin_left(8.)
                 .finish(),
             )
-            .with_child(copy_url_link)
+            .with_child(open_settings_link)
             .with_child(
                 ui_builder
-                    .span(" and open the page manually. ")
+                    .span(" to add an API key, or ")
                     .with_style(text_styles)
                     .build()
                     .finish(),
             )
-            .with_child(paste_token_link)
+            .with_child(local_runtime_link)
             .with_child(
                 ui_builder
-                    .span(" to paste your token from the browser.")
+                    .span(" like LM Studio or Ollama.")
                     .with_style(text_styles)
                     .build()
                     .finish(),
@@ -550,30 +549,12 @@ impl AiAccessSlide {
         });
     }
 
-    /// Primary "Next" action. On the subscription path this advances when the
-    /// user already has a plan, otherwise it launches checkout in the browser
-    /// (the slide auto-advances once billing flips to a paying plan). The "Set
-    /// up later" path always advances.
+    /// Primary "Next" action. Uncaged has no accounts, subscriptions, or
+    /// checkout — both cards ("Use your own model" and "Set up later") are free,
+    /// so this always advances and never launches a billing/upgrade URL.
     fn advance_or_upgrade(&mut self, ctx: &mut ViewContext<Self>) {
         match self.choice(ctx) {
-            AiAccessChoice::Subscription => {
-                if matches!(
-                    self.onboarding_state.as_ref(ctx).auth_state(),
-                    OnboardingAuthState::PayingUser
-                ) {
-                    self.next(ctx);
-                } else {
-                    // Surface the manual-fallback bar in case the browser
-                    // doesn't launch; it's hidden again once billing flips to
-                    // PayingUser.
-                    self.show_auth_prompt_bar = true;
-                    self.onboarding_state.update(ctx, |model, ctx| {
-                        model.request_upgrade(ctx);
-                    });
-                    ctx.notify();
-                }
-            }
-            AiAccessChoice::SetUpLater => self.next(ctx),
+            AiAccessChoice::Subscription | AiAccessChoice::SetUpLater => self.next(ctx),
         }
     }
 }

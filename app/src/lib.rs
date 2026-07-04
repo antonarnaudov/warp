@@ -13,6 +13,9 @@ mod auth;
 mod autoupdate;
 mod banner;
 mod billing;
+/// Uncaged brand — the single source of truth for name, palette, and logo
+/// paths. See `brand.rs`.
+mod brand;
 mod changelog_model;
 mod chip_configurator;
 mod cloud_object;

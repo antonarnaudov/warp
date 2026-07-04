@@ -407,26 +407,26 @@ const AGENT_MODE_AI_DISABLED_AUTODETECTION_DISABLED_HINT_TEXT: &str = "Run comma
 
 // Rotating hint text options for new Agent Mode conversations
 const AGENT_MODE_HINT_OPTIONS: &[&str] = &[
-    "Warp anything e.g. Deploy my React app to Vercel and set up environment variables",
-    "Warp anything e.g. Help me debug why my Python tests are failing in CI",
-    "Warp anything e.g. Set up a new microservice with Docker and create the deployment pipeline",
-    "Warp anything e.g. Find and fix the memory leak in my Node.js application",
-    "Warp anything e.g. Create a backup script for my PostgreSQL database and schedule it",
-    "Warp anything e.g. Help me migrate my data from MySQL to PostgreSQL",
-    "Warp anything e.g. Set up monitoring and alerts for my AWS infrastructure",
-    "Warp anything e.g. Build a REST API for my mobile app using FastAPI",
-    "Warp anything e.g. Help me optimize my SQL queries that are running slowly",
-    "Warp anything e.g. Create a GitHub Actions workflow to automatically deploy on merge",
-    "Warp anything e.g. Set up Redis caching for my web application",
-    "Warp anything e.g. Help me troubleshoot why my Kubernetes pods keep crashing",
-    "Warp anything e.g. Build a data pipeline to process CSV files and load them into BigQuery",
-    "Warp anything e.g. Set up SSL certificates and configure HTTPS for my domain",
-    "Warp anything e.g. Help me refactor this legacy code to use modern design patterns",
-    "Warp anything e.g. Create unit tests for my authentication service",
-    "Warp anything e.g. Set up log aggregation with ELK stack for my distributed system",
-    "Warp anything e.g. Help me implement OAuth2 authentication in my Express.js app",
-    "Warp anything e.g. Optimize my Docker images to reduce build times and size",
-    "Warp anything e.g. Set up A/B testing infrastructure for my web application",
+    "Ask anything e.g. Deploy my React app to Vercel and set up environment variables",
+    "Ask anything e.g. Help me debug why my Python tests are failing in CI",
+    "Ask anything e.g. Set up a new microservice with Docker and create the deployment pipeline",
+    "Ask anything e.g. Find and fix the memory leak in my Node.js application",
+    "Ask anything e.g. Create a backup script for my PostgreSQL database and schedule it",
+    "Ask anything e.g. Help me migrate my data from MySQL to PostgreSQL",
+    "Ask anything e.g. Set up monitoring and alerts for my AWS infrastructure",
+    "Ask anything e.g. Build a REST API for my mobile app using FastAPI",
+    "Ask anything e.g. Help me optimize my SQL queries that are running slowly",
+    "Ask anything e.g. Create a GitHub Actions workflow to automatically deploy on merge",
+    "Ask anything e.g. Set up Redis caching for my web application",
+    "Ask anything e.g. Help me troubleshoot why my Kubernetes pods keep crashing",
+    "Ask anything e.g. Build a data pipeline to process CSV files and load them into BigQuery",
+    "Ask anything e.g. Set up SSL certificates and configure HTTPS for my domain",
+    "Ask anything e.g. Help me refactor this legacy code to use modern design patterns",
+    "Ask anything e.g. Create unit tests for my authentication service",
+    "Ask anything e.g. Set up log aggregation with ELK stack for my distributed system",
+    "Ask anything e.g. Help me implement OAuth2 authentication in my Express.js app",
+    "Ask anything e.g. Optimize my Docker images to reduce build times and size",
+    "Ask anything e.g. Set up A/B testing infrastructure for my web application",
 ];
 
 fn get_agent_mode_new_conversation_hint_text() -> &'static str {
@@ -470,6 +470,7 @@ pub const SET_INPUT_MODE_UNLOCKED_AGENT_ACTION_NAME: &str = "input:set_mode_unlo
 pub const SET_INPUT_MODE_UNLOCKED_TERMINAL_ACTION_NAME: &str = "input:set_mode_unlocked_terminal";
 
 const START_NEW_CONVERSATION_KEYBINDING_NAME: &str = "input:start_new_agent_conversation";
+const FIX_WITH_AI_KEYBINDING_NAME: &str = "input:fix_last_command_with_ai";
 
 /// The position ID used to identify the start of the replacement span for completions.
 const COMPLETIONS_START_OF_REPLACEMENT_SPAN_POSITION_ID: &str =
@@ -860,7 +861,7 @@ struct ViewerCommandExecutionRequest {
 /// Where a command execution request originates from.
 #[derive(Clone)]
 pub enum CommandExecutionSource {
-    /// A non-shared command execution request from Warp AI++.
+    /// A non-shared command execution request from Uncaged AI++.
     /// Shared commands use the SharedSession variant instead.
     AI {
         /// Metadata associated with the execution.
@@ -1154,6 +1155,9 @@ pub enum InputAction {
     StartNewAgentConversation {
         origin: AgentViewEntryOrigin,
     },
+
+    /// Attach the most recent terminal block and ask the agent to diagnose/fix it.
+    FixLastCommandWithAi,
 
     /// This is for toggling whether autodetection is enabled/disabled at the app-level,
     /// not for whether its enabled/disabled for the current input
@@ -1852,7 +1856,7 @@ pub fn init(app: &mut AppContext) {
 
     app.register_editable_bindings([EditableBinding::new(
         "input:insert_network_logging_workflow",
-        "Show Warp network log",
+        "Show Uncaged network log",
         WorkspaceAction::OpenNetworkLogPane,
     )
     .with_enabled(|| ContextFlag::NetworkLogConsole.is_enabled())]);
@@ -1999,6 +2003,17 @@ pub fn init(app: &mut AppContext) {
         )
         .with_mac_key_binding("cmd-shift-N")
         .with_linux_or_windows_key_binding("ctrl-alt-shift-N"),
+        // On-demand "Fix with AI": attach the most recent block and ask the agent
+        // to diagnose/fix it. Palette-discoverable; no default key to avoid clashes.
+        EditableBinding::new(
+            FIX_WITH_AI_KEYBINDING_NAME,
+            "Fix last command with AI",
+            InputAction::FixLastCommandWithAi,
+        )
+        .with_group(bindings::BindingGroup::WarpAi.as_str())
+        .with_context_predicate(
+            id!("Input") & id!(flags::IS_ANY_AI_ENABLED) & id!("TerminalView_NonEmptyBlockList"),
+        ),
         EditableBinding::new(
             "input:enable_auto_detection",
             "Trigger Auto Detection",
@@ -4960,6 +4975,15 @@ impl Input {
         initial_tab: InlineModelSelectorTab,
         ctx: &mut ViewContext<Self>,
     ) {
+        // Uncaged: the local engine — not Warp's hosted roster — decides which
+        // model runs Agent Mode. Open the AI Models gallery (our model manager,
+        // where models are connected and switched) instead of a picker full of
+        // Warp models that would be ignored.
+        if crate::uncaged::engine_active() {
+            self.close_overlays(false, ctx);
+            ctx.emit(Event::OpenSettings(SettingsSection::WarpAgent));
+            return;
+        }
         self.close_overlays(false, ctx);
         let has_input = !self.editor.as_ref(ctx).buffer_text(ctx).is_empty();
         let should_clear_prompt_for_search =
@@ -5871,6 +5895,32 @@ impl Input {
         }
     }
 
+    /// On-demand "Fix with AI": pin the most recent block as agent context and ask
+    /// the agent to diagnose/fix it. Reuses the pending-context + submit path, so
+    /// the attached block reaches the model exactly like manual attachment does.
+    fn fix_last_command_with_ai(&mut self, ctx: &mut ViewContext<Self>) {
+        let last_block_id = {
+            let model = self.model.lock();
+            model
+                .block_list()
+                .last_non_hidden_block()
+                .map(|block| block.id().clone())
+        };
+        let Some(block_id) = last_block_id else {
+            return;
+        };
+        self.ai_context_model.update(ctx, |context_model, ctx| {
+            context_model.set_pending_context_block_ids(vec![block_id], true, ctx);
+        });
+        self.submit_user_query_now(
+            "Look at the attached terminal block. If the command failed or produced an error, \
+             explain what went wrong and give me the exact corrected command to run. Otherwise, \
+             briefly explain what the output means."
+                .to_string(),
+            ctx,
+        );
+    }
+
     pub fn clear_attached_context(&mut self, ctx: &mut ViewContext<Self>) {
         self.ai_context_model.update(ctx, |model, ctx| {
             model.reset_context_to_default(ctx);
@@ -6225,7 +6275,7 @@ impl Input {
                 }
 
                 // Follow the `agent_indicator` pattern (see `app/src/tab.rs`):
-                //  * `None` (no conversation, empty, passive, or untitled) => new conversation => "Warp anything"
+                //  * `None` (no conversation, empty, passive, or untitled) => new conversation => "Ask anything"
                 //  * `InProgress`                                           => agent running    => "Steer"
                 //  * Any other status                                       => finished         => "Ask a follow up"
                 match self
@@ -15824,6 +15874,9 @@ impl TypedActionView for Input {
                     return;
                 };
                 self.select_slash_command(command, SlashCommandTrigger::keybinding(), ctx);
+            }
+            InputAction::FixLastCommandWithAi => {
+                self.fix_last_command_with_ai(ctx);
             }
             InputAction::StartNewAgentConversation { origin } => {
                 // Block starting a new conversation if the agent is in control of a long-running command

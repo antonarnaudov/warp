@@ -655,10 +655,10 @@ pub enum WorkspaceAction {
         /// Optional prompt to send after summarization completes successfully.
         initial_prompt: Option<String>,
     },
-    /// Install the Oz CLI command to /usr/local/bin
+    /// Install the Uncaged CLI command to /usr/local/bin
     #[cfg(target_os = "macos")]
     InstallOz,
-    /// Uninstall the Oz CLI command from /usr/local/bin
+    /// Uninstall the Uncaged CLI command from /usr/local/bin
     #[cfg(target_os = "macos")]
     UninstallOz,
     /// Install the Warp Control CLI command to /usr/local/bin

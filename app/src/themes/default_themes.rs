@@ -614,6 +614,52 @@ pub(super) fn adeberry() -> WarpTheme {
     )
 }
 
+// ── Uncaged ────────────────────────────────────────────────────────────────
+// The out-of-the-box default. A warm "night-workbench" ground lit by ember
+// accents, tuned to the [ ❯_ ] mark: gold→red ignition on a deep, warm
+// near-black. Palette knobs live in `app/src/brand.rs`.
+const UNCAGED_NORMAL_COLORS: AnsiColors = AnsiColors::new(
+    AnsiColor::from_u32(0x4A443BFF), // black   — warm graphite
+    AnsiColor::from_u32(0xFF6B5EFF), // red     — coral ember
+    AnsiColor::from_u32(0x8FD46EFF), // green   — warm leaf
+    AnsiColor::from_u32(0xFFC24AFF), // yellow  — gold
+    AnsiColor::from_u32(0x74B4E0FF), // blue    — soft sky
+    AnsiColor::from_u32(0xF090C0FF), // magenta — warm rose
+    AnsiColor::from_u32(0x5FC9BEFF), // cyan    — teal
+    AnsiColor::from_u32(0xE9E1D4FF), // white   — warm ink
+);
+const UNCAGED_BRIGHT_COLORS: AnsiColors = AnsiColors::new(
+    AnsiColor::from_u32(0x6E655AFF), // bright black
+    AnsiColor::from_u32(0xFF8A76FF), // bright red
+    AnsiColor::from_u32(0xB2E38CFF), // bright green
+    AnsiColor::from_u32(0xFFD46EFF), // bright yellow
+    AnsiColor::from_u32(0x9BCBEEFF), // bright blue
+    AnsiColor::from_u32(0xF7ABD6FF), // bright magenta
+    AnsiColor::from_u32(0x86DED0FF), // bright cyan
+    AnsiColor::from_u32(0xFBF6ECFF), // bright white
+);
+pub(super) fn uncaged_colors() -> TerminalColors {
+    TerminalColors::new(UNCAGED_NORMAL_COLORS, UNCAGED_BRIGHT_COLORS)
+}
+
+pub(super) fn uncaged() -> WarpTheme {
+    WarpTheme::new(
+        // Warm near-black ground, with a faint glow lifting from the top.
+        Fill::VerticalGradient(VerticalGradient::new(
+            ColorU::from_u32(0x15110CFF),
+            ColorU::from_u32(0x0C0A08FF),
+        )),
+        ColorU::from_u32(0xE9E1D4FF), // warm ink foreground
+        Fill::Solid(ColorU::from_u32(0xFF7A18FF)), // ember accent
+        // A bright gold caret — the ember that lights the [ ❯_ ] mark.
+        Some(Fill::Solid(ColorU::from_u32(0xFFB23AFF))),
+        Some(Details::Darker),
+        uncaged_colors(),
+        None,
+        Some("Uncaged".to_string()),
+    )
+}
+
 pub(super) fn received_referral_reward() -> WarpTheme {
     WarpTheme::new(
         Fill::Solid(ColorU::from_u32(0xFFFFFFFF)),

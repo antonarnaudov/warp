@@ -184,6 +184,21 @@ impl InlineModelSelectorView {
                 let menu_model = menu.model().clone();
                 let cli_ctrl = cli_subagent_controller.clone();
                 menu.with_banner_fn(move |app| {
+                    // With the local Uncaged engine active, this Warp roster is
+                    // inert — Agent Mode runs the connected model regardless of
+                    // what's picked here. Say so instead of implying otherwise.
+                    if crate::uncaged::engine_active() {
+                        let appearance = Appearance::as_ref(app);
+                        return Some(Alert::new().render(
+                            AlertConfig::new(
+                                "Uncaged runs your connected model — choose it in Settings › AI Models."
+                                    .to_string(),
+                                crate::view_components::alert::AlertFlavor::Default,
+                            )
+                            .with_main_axis_size(MainAxisSize::Max),
+                            appearance,
+                        ));
+                    }
                     let active_tab = menu_model
                         .as_ref(app)
                         .active_tab_id()

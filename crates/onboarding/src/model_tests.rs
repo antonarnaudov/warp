@@ -215,17 +215,17 @@ fn agent_intent_keeps_ai_enabled_for_any_setup_choice() {
     App::test((), |mut app| async move {
         let model = add_test_model(&mut app);
 
-        // Default agent intention + "Use Warp Agent" enables AI.
+        // Default agent intention + built-in agent enables AI.
         model.read(&app, |model, _| assert!(model.settings().is_ai_enabled()));
 
-        // "Use third party agents" still keeps AI enabled: agent intent always
+        // Third-party CLI agents still keep AI enabled: agent intent always
         // means the user wants AI, even when bringing their own agents.
         model.update(&mut app, |model, ctx| {
             model.set_ai_setup_choice(AiSetupChoice::ThirdParty, ctx)
         });
         model.read(&app, |model, _| assert!(model.settings().is_ai_enabled()));
 
-        // Switching back to Warp Agent also keeps AI enabled.
+        // Switching back to the built-in agent also keeps AI enabled.
         model.update(&mut app, |model, ctx| {
             model.set_ai_setup_choice(AiSetupChoice::WarpAgent, ctx)
         });

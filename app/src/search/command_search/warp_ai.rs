@@ -29,8 +29,8 @@ use crate::ui_components::icons::Icon as UIIcon;
 use crate::util::color::{ContrastingColor, MinimumAllowedContrast};
 use crate::workflows::{AIWorkflowOrigin, WorkflowSource, WorkflowType};
 
-const OPEN_WARP_AI_ITEM_BODY_TEXT: &str = "Ask Warp AI for command suggestions";
-const TRANSLATE_WITH_WARP_AI_ITEM_BODY_TEXT: &str = "Translate into shell command using Warp AI";
+const OPEN_WARP_AI_ITEM_BODY_TEXT: &str = "Ask Uncaged AI for command suggestions";
+const TRANSLATE_WITH_WARP_AI_ITEM_BODY_TEXT: &str = "Translate into shell command using Uncaged AI";
 
 #[derive(Clone, Debug)]
 pub enum WarpAISearchItem {
@@ -58,7 +58,7 @@ impl SearchItem for WarpAISearchItem {
         highlight_state: ItemHighlightState,
         appearance: &Appearance,
     ) -> Box<dyn Element> {
-        // Since the Warp AI logo color is hardcoded, let's find the best
+        // Since the Uncaged AI logo color is hardcoded, let's find the best
         // contrasting color depending on the user's theme and the item's selected state.
         let command_search_background = appearance.theme().surface_1();
         let item_background_color = match highlight_state.container_background_fill(appearance) {
@@ -133,13 +133,13 @@ impl SearchItem for WarpAISearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Warp AI: {}", self.item_body_text())
+        format!("Uncaged AI: {}", self.item_body_text())
     }
 }
 
-/// The Warp AI data source provides two different types of results:
+/// The Uncaged AI data source provides two different types of results:
 /// - synchronous: the synchronous result provided by this data source is a
-///   single item that opens/translates using Warp AI when selected.
+///   single item that opens/translates using Uncaged AI when selected.
 /// - asynchronous: the asynchronous results are AI generated workflows
 /// In most cases, the data source should be registered _twice_: once as a sync source
 /// and once as an async source. That way, the mixer will treat these as two separate

@@ -201,6 +201,13 @@ pub enum ProfileModelSelectorAction {
         model_id: String,
         reasoning_level: Option<String>,
     },
+    /// Uncaged: activate a saved local-engine connection by id.
+    SelectUncagedConnection(String),
+    /// Uncaged: switch the active connection's model, then re-activate it.
+    SelectUncagedModel {
+        connection_id: String,
+        model: String,
+    },
     ManageProfiles,
     ToggleProfileMenu,
     ToggleModelMenu,
@@ -236,6 +243,118 @@ impl ProfileModelSelectorAction {
 }
 
 impl ProfileModelSelector {
+    /// When the local Uncaged engine is active it — not Warp's server roster —
+    /// decides which model runs Agent Mode. In that case the footer chip should
+    /// state the actually-connected model rather than a Warp model like
+    /// "auto (genius)". Returns `None` when the engine is dormant (fall back to
+    /// the normal label).
+    fn uncaged_model_label() -> Option<String> {
+        if !crate::uncaged::engine_active() {
+            return None;
+        }
+        crate::uncaged::connections()
+            .into_iter()
+            .find(|c| c.is_active)
+            .map(Self::uncaged_connection_label)
+    }
+
+    /// A short label for one Uncaged connection: its model if set, else its
+    /// provider name (e.g. "LM Studio" when no model id is configured).
+    fn uncaged_connection_label(c: crate::uncaged::ConnectionView) -> String {
+        if c.model.trim().is_empty() {
+            c.label
+        } else {
+            c.model
+        }
+    }
+
+    /// Show a brief toast in the current window. Used to confirm Uncaged model /
+    /// connection switches (which happen without any page navigation).
+    fn show_toast(&self, message: String, ctx: &mut ViewContext<Self>) {
+        let window_id = ctx.window_id();
+        crate::workspace::ToastStack::handle(ctx).update(ctx, |toast_stack, ctx| {
+            toast_stack.add_ephemeral_toast(
+                crate::view_components::DismissibleToast::default(message),
+                window_id,
+                ctx,
+            );
+        });
+    }
+
+    /// Populate the model dropdown for the Uncaged local engine: one row per
+    /// saved connection (`"{label} · {model}"`, active one checked), and —
+    /// indented under the active connection — one row per selectable model of
+    /// that connection's platform. Selecting a connection activates it;
+    /// selecting a model edits+re-activates the active connection.
+    fn refresh_uncaged_model_menu(&mut self, ctx: &mut ViewContext<Self>) {
+        let appearance = Appearance::as_ref(ctx);
+        let theme = appearance.theme();
+        let sub_color = theme.sub_text_color(theme.background()).into_solid();
+
+        let connections = crate::uncaged::connections();
+        let mut items: Vec<MenuItem<ProfileModelSelectorAction>> = Vec::new();
+        // Index of the active connection's own row, so the menu opens focused
+        // on it.
+        let mut active_index = 0usize;
+
+        for conn in &connections {
+            let model_label = if conn.model.trim().is_empty() {
+                "no model".to_string()
+            } else {
+                conn.model.clone()
+            };
+            let mut fields = MenuItemFields::new(format!("{} · {}", conn.label, model_label))
+                .with_on_select_action(ProfileModelSelectorAction::SelectUncagedConnection(
+                    conn.id.clone(),
+                ));
+            if conn.is_active {
+                fields = fields.with_right_side_icon(Icon::Check);
+                active_index = items.len();
+            }
+            items.push(MenuItem::Item(fields));
+
+            // Under the active connection, list its selectable models so one
+            // click switches the specific model. Skip when there's nothing to
+            // choose between (a single model equal to the current one).
+            if conn.is_active {
+                let show_models = conn.models.len() > 1
+                    || (conn.models.len() == 1 && conn.models[0] != conn.model);
+                if show_models {
+                    for model in &conn.models {
+                        let is_current = model == &conn.model;
+                        let mut model_fields = MenuItemFields::new(format!("    {model}"))
+                            .with_override_text_color(sub_color)
+                            .with_on_select_action(
+                                ProfileModelSelectorAction::SelectUncagedModel {
+                                    connection_id: conn.id.clone(),
+                                    model: model.clone(),
+                                },
+                            );
+                        if is_current {
+                            model_fields = model_fields.with_right_side_icon(Icon::Check);
+                        }
+                        items.push(MenuItem::Item(model_fields));
+                    }
+                }
+            }
+        }
+
+        if items.is_empty() {
+            items.push(MenuItem::Item(
+                MenuItemFields::new("No models connected — open AI Models to add one")
+                    .with_override_text_color(sub_color)
+                    .with_on_select_action(ProfileModelSelectorAction::ManageProfiles),
+            ));
+        }
+
+        self.model_dropdown.update(ctx, |menu, ctx| {
+            menu.set_width(MENU_WIDTH);
+            menu.set_items(items, ctx);
+            menu.set_selected_by_index(active_index, ctx);
+            ctx.notify();
+        });
+    }
+
     pub fn new(
         menu_positioning_provider: Arc<dyn crate::terminal::input::MenuPositioningProvider>,
         terminal_view_id: EntityId,
@@ -681,7 +800,9 @@ impl ProfileModelSelector {
             });
         }
 
-        let model_name = if self.is_third_party_harness(ctx) {
+        let model_name = if let Some(label) = Self::uncaged_model_label() {
+            label
+        } else if self.is_third_party_harness(ctx) {
             self.harness_model_display_name(ctx)
         } else {
             let llm_preferences = LLMPreferences::as_ref(ctx);
@@ -955,6 +1076,13 @@ impl ProfileModelSelector {
     }
 
     fn refresh_model_menu(&mut self, ctx: &mut ViewContext<Self>) {
+        if crate::uncaged::engine_active() {
+            // The Uncaged menu is populated on open (and kept correct here so a
+            // background refresh while it's open doesn't clobber it with Warp
+            // models).
+            self.refresh_uncaged_model_menu(ctx);
+            return;
+        }
         if self.is_third_party_harness(ctx) {
             self.refresh_harness_model_menu(ctx);
             return;
@@ -1658,7 +1786,9 @@ impl ProfileModelSelector {
                 .is_agent_in_control_or_tagged_in();
         drop(terminal_model);
 
-        let model_display_name = if self.is_third_party_harness(app) {
+        let model_display_name = if let Some(label) = Self::uncaged_model_label() {
+            label
+        } else if self.is_third_party_harness(app) {
             self.harness_model_display_name(app)
         } else if is_lrc {
             llm_preferences
@@ -2012,7 +2142,7 @@ impl ProfileModelSelector {
         let theme = appearance.theme();
         let header = self.render_model_spec_header(
             "Model Specs".to_string(),
-            "Warp’s benchmarks for how well a model performs in our harness, the rate at which it consumes credits, and task speed.".to_string(),
+            "Uncaged’s benchmarks for how well a model performs in our harness and task speed.".to_string(),
             app,
         );
         let spec = self.render_all_model_spec_values(
@@ -2166,11 +2296,65 @@ impl TypedActionView for ProfileModelSelector {
             ProfileModelSelectorAction::ToggleProfileMenu => {
                 self.set_profile_menu_visibility(!self.is_profile_menu_open, ctx);
             }
+            ProfileModelSelectorAction::SelectUncagedConnection(id) => {
+                self.set_model_menu_visibility(false, ctx);
+                match crate::uncaged::activate(id) {
+                    Ok(()) => {
+                        let label = crate::uncaged::connections()
+                            .into_iter()
+                            .find(|c| c.is_active)
+                            .map(Self::uncaged_connection_label)
+                            .unwrap_or_else(|| "model".to_string());
+                        self.show_toast(format!("Switched to {label}"), ctx);
+                    }
+                    Err(e) => self.show_toast(format!("Couldn't switch: {e}"), ctx),
+                }
+                ctx.notify();
+            }
+            ProfileModelSelectorAction::SelectUncagedModel {
+                connection_id,
+                model,
+            } => {
+                self.set_model_menu_visibility(false, ctx);
+                // Find the connection so we can persist an edit that only
+                // changes the model, leaving name/url/key/cli_command intact.
+                let existing = crate::uncaged::connections()
+                    .into_iter()
+                    .find(|c| &c.id == connection_id);
+                let result = if let Some(c) = existing {
+                    crate::uncaged::update(
+                        &c.id,
+                        c.label.clone(),
+                        c.base_url.clone(),
+                        model.clone(),
+                        // Some("") = keep the stored key.
+                        Some(String::new()),
+                        c.cli_command.clone(),
+                    )
+                    .and_then(|()| crate::uncaged::activate(&c.id))
+                } else {
+                    Err("connection no longer exists".to_string())
+                };
+                match result {
+                    Ok(()) => self.show_toast(format!("Model set to {model}"), ctx),
+                    Err(e) => self.show_toast(format!("Couldn't set model: {e}"), ctx),
+                }
+                ctx.notify();
+            }
             ProfileModelSelectorAction::ToggleModelMenu => {
                 if self.is_model_locked(ctx) {
                     return;
                 }
-                if self.is_third_party_harness(ctx) {
+                if crate::uncaged::engine_active() {
+                    // Uncaged: the local engine — not Warp's roster — owns the
+                    // active model, so open an inline menu of the user's
+                    // connections and their models instead of the Warp picker.
+                    let opening = !self.is_model_menu_open;
+                    if opening {
+                        self.refresh_uncaged_model_menu(ctx);
+                    }
+                    self.set_model_menu_visibility(opening, ctx);
+                } else if self.is_third_party_harness(ctx) {
                     self.set_model_menu_visibility(!self.is_model_menu_open, ctx);
                 } else if FeatureFlag::InlineMenuHeaders.is_enabled() {
                     ctx.emit(ProfileModelSelectorEvent::ToggleInlineModelSelector);

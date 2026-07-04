@@ -36,7 +36,7 @@ pub fn run_turn(config: &UncagedConfig, request: &api::Request) -> EngineStream 
         tools: registry.specs.clone(),
     };
 
-    let provider = providers::build(config);
+    let provider = providers::build(config, &parsed.conversation_id);
     let (tx, rx) = mpsc::unbounded();
 
     let target_task_id = parsed.target_task_id.clone();

@@ -23,12 +23,12 @@ use super::OnboardingSlide;
 use crate::model::{AiSetupChoice, OnboardingStateModel};
 use crate::slides::{bottom_nav, layout, slide_content};
 
-/// Checklist shown on the "Use Warp agent" card.
+/// Checklist shown on the built-in agent card.
 const WARP_AGENT_FEATURES: &[&str] = &[
     "Best harness for terminal tasks and agentic coding",
-    "Frontier models from OpenAI, Anthropic, and Google",
-    "Model routing across frontier and open-weight models",
-    "Multi-agent orchestration",
+    "Bring your own API key — Anthropic, OpenAI, and more",
+    "Point it at a local runtime like LM Studio or Ollama",
+    "No account, no subscription — you own the connection",
 ];
 
 #[derive(Debug, Clone)]
@@ -39,9 +39,9 @@ pub enum AiSetupSlideAction {
     NextClicked,
 }
 
-/// The "Choose your AI setup" slide (DES-816 V3), shown on the AI-first path for
-/// users enrolled in the FREE_AI_REMOVAL experiment arm. Forks between the Warp
-/// agent (paid-plan path) and third-party agents (works on Free).
+/// The "Choose your AI setup" slide. Forks between Uncaged's built-in agent
+/// (powered by the user's own model — an API key or a local runtime) and
+/// third-party CLI agents (Claude Code, Codex, Gemini).
 pub struct AiSetupSlide {
     onboarding_state: ModelHandle<OnboardingStateModel>,
     warp_agent_mouse_state: MouseStateHandle,
@@ -63,10 +63,9 @@ impl AiSetupSlide {
         }
     }
 
-    // The final DES-816 visual exports have not landed yet, so the right panel
-    // reuses existing bundled assets that match each choice: the agent
-    // experience for "Use Warp agent" and the CLI-agent toolbar for
-    // "Use third party agents".
+    // The right panel reuses existing bundled assets that match each choice: the
+    // agent experience for the built-in agent and the CLI-agent toolbar for
+    // third-party CLI agents.
     pub(crate) const VISUAL_IMAGE_PATHS: &'static [&'static str] = &[
         "async/png/onboarding/welcome_agent.png",
         "async/png/onboarding/thirdparty_toolbar_enabled_vertical.png",
@@ -99,7 +98,7 @@ impl AiSetupSlide {
         let theme = appearance.theme();
 
         let logo_fill = internal_colors::fg_overlay_4(theme);
-        let logo = ConstrainedBox::new(Icon::WarpLogoLight.to_warpui_icon(logo_fill).finish())
+        let logo = ConstrainedBox::new(Icon::Oz.to_warpui_icon(logo_fill).finish())
             .with_width(64.)
             .with_height(64.)
             .finish();
@@ -116,7 +115,7 @@ impl AiSetupSlide {
             .finish();
 
         let subtitle = FormattedTextElement::from_str(
-            "Choose if you'd like to use Warp Agent or third party agents.",
+            "Choose how Uncaged connects to your model.",
             appearance.ui_font_family(),
             16.,
         )
@@ -227,7 +226,7 @@ impl AiSetupSlide {
         let header_row = {
             let label = appearance
                 .ui_builder()
-                .paragraph("Use Warp Agent")
+                .paragraph("Uncaged's built-in agent")
                 .with_style(UiComponentStyles {
                     font_size: Some(16.),
                     font_weight: Some(Weight::Semibold),
@@ -241,7 +240,7 @@ impl AiSetupSlide {
                 let green = theme.ansi_fg_green();
                 let badge_text = appearance
                     .ui_builder()
-                    .paragraph("Access more models")
+                    .paragraph("Bring your own model")
                     .with_style(UiComponentStyles {
                         font_size: Some(12.),
                         font_weight: Some(Weight::Normal),
@@ -268,7 +267,7 @@ impl AiSetupSlide {
         };
 
         let description = FormattedTextElement::from_str(
-            "State of the art agent harness deeply integrated into the terminal.",
+            "A state of the art agent harness, powered by your own model.",
             appearance.ui_font_family(),
             14.,
         )
@@ -354,7 +353,7 @@ impl AiSetupSlide {
 
         let label = appearance
             .ui_builder()
-            .paragraph("Use third party agents")
+            .paragraph("Third-party CLI agents")
             .with_style(UiComponentStyles {
                 font_size: Some(16.),
                 font_weight: Some(Weight::Semibold),

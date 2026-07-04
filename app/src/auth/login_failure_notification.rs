@@ -9,7 +9,7 @@ use warpui::{Action, AppContext, Element, SingletonEntity};
 use crate::appearance::Appearance;
 
 const LOGIN_TROUBLESHOOTING_DOCS_URL: &str =
-    "https://docs.warp.dev/support-and-community/troubleshooting-and-support/troubleshooting-login-issues";
+    "https://github.com/uncaged-terminal/uncaged#readme";
 
 /// Represents reasons why login failed.
 pub enum LoginFailureReason {

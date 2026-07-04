@@ -531,7 +531,7 @@ impl LaunchConfigSaveModal {
                     .link(
                         "Link to Documentation".to_string(),
                         Some(
-                            "https://docs.warp.dev/terminal/sessions/launch-configurations"
+                            "https://github.com/uncaged-terminal/uncaged#readme"
                                 .to_string(),
                         ),
                         None,

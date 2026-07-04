@@ -450,6 +450,7 @@ impl SettingsPageMeta for WarpifyPageView {
     }
 
     fn should_render(&self, _ctx: &AppContext) -> bool {
+        return false; // Uncaged: Warpify is Warp-specific
         true
     }
 
@@ -486,7 +487,7 @@ impl TitleWidget {
             ),
             FormattedTextFragment::hyperlink(
                 "Learn more",
-                "https://docs.warp.dev/terminal/warpify/subshells",
+                "https://github.com/uncaged-terminal/uncaged#readme",
             ),
         ];
 

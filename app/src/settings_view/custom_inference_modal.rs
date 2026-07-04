@@ -60,6 +60,18 @@ pub enum CustomEndpointModalAction {
     RemoveEndpoint,
 }
 
+/// What kind of backend this modal is editing. The same form serves both an
+/// HTTP API endpoint and a locally-installed CLI agent (Uncaged), but the two
+/// have different levers: an API needs a URL + key, a CLI needs its command
+/// line (invocation + flags). `Cli` swaps the URL field for a "Command" field,
+/// hides the API key, and skips URL validation (a command is not a URL).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum EndpointKind {
+    #[default]
+    Api,
+    Cli,
+}
+
 struct ModelRow {
     name_editor: ViewHandle<EditorView>,
     alias_editor: ViewHandle<EditorView>,
@@ -78,6 +90,9 @@ pub struct CustomEndpointModal {
     remove_endpoint_button: ViewHandle<ActionButton>,
     editing_index: Option<usize>,
     url_has_error: bool,
+    /// API endpoint vs. CLI agent — drives the URL/Command relabel, whether the
+    /// API-key field shows, and whether the URL is validated.
+    kind: EndpointKind,
 }
 
 impl CustomEndpointModal {
@@ -109,7 +124,7 @@ impl CustomEndpointModal {
                 ..Default::default()
             };
             let mut editor = EditorView::single_line(options, ctx);
-            editor.set_placeholder_text("e.g., Zach's external models", ctx);
+            editor.set_placeholder_text("e.g. My Claude", ctx);
             if let Some(ep) = endpoint {
                 editor.set_buffer_text(&ep.name, ctx);
             }
@@ -222,6 +237,7 @@ impl CustomEndpointModal {
             remove_endpoint_button,
             editing_index,
             url_has_error,
+            kind: EndpointKind::default(),
         }
     }
 
@@ -338,6 +354,24 @@ impl CustomEndpointModal {
         }
     }
 
+    /// Switch the form between API-endpoint and CLI-agent modes. Updates the
+    /// URL/Command placeholder to match and clears any stale URL error (a
+    /// command is never URL-validated). Call before `open`/`prefill`.
+    pub fn set_kind(&mut self, kind: EndpointKind, ctx: &mut ViewContext<Self>) {
+        self.kind = kind;
+        let placeholder = match kind {
+            EndpointKind::Api => "Please include 'https://'",
+            EndpointKind::Cli => "e.g. claude-code-acp --model opus",
+        };
+        self.endpoint_url_editor.update(ctx, |editor, ctx| {
+            editor.set_placeholder_text(placeholder, ctx);
+        });
+        if kind == EndpointKind::Cli {
+            self.url_has_error = false;
+        }
+        ctx.notify();
+    }
+
     pub fn on_open(&mut self, ctx: &mut ViewContext<Self>) {
         ctx.focus(&self.endpoint_name_editor);
         ctx.notify();
@@ -386,7 +420,10 @@ impl CustomEndpointModal {
     }
 
     fn save(&mut self, ctx: &mut ViewContext<Self>) {
-        self.validate_url_field(ctx);
+        // A CLI command is not a URL — never validate it or block Save on it.
+        if self.kind == EndpointKind::Api {
+            self.validate_url_field(ctx);
+        }
         if !self.is_valid(ctx) {
             return;
         }
@@ -465,7 +502,12 @@ impl CustomEndpointModal {
                 .trim()
                 .is_empty()
         });
-        is_endpoint_form_valid(&name, &url, &api_key, has_models)
+        match self.kind {
+            EndpointKind::Api => is_endpoint_form_valid(&name, &url, &api_key, has_models),
+            // A CLI just needs a name + a command; the model is optional and it
+            // has no key or URL to validate.
+            EndpointKind::Cli => !name.trim().is_empty() && !url.trim().is_empty(),
+        }
     }
 
     fn focus_next_editor(&self, current: &ViewHandle<EditorView>, ctx: &mut ViewContext<Self>) {
@@ -522,24 +564,45 @@ impl CustomEndpointModal {
     }
 
     fn handle_endpoint_url_event(&mut self, event: &EditorEvent, ctx: &mut ViewContext<Self>) {
+        // For a CLI the key field is hidden, so Tab/Enter jumps straight to the
+        // first model row; validation is API-only (a command is not a URL).
+        let after_url = |me: &Self, ctx: &mut ViewContext<Self>| match me.kind {
+            EndpointKind::Api => ctx.focus(&me.api_key_editor),
+            EndpointKind::Cli => {
+                if let Some(first_row) = me.model_rows.first() {
+                    ctx.focus(&first_row.name_editor);
+                }
+            }
+        };
         match event {
             EditorEvent::Navigate(NavigationKey::Tab) => {
-                self.validate_url_field(ctx);
-                ctx.focus(&self.api_key_editor);
+                if self.kind == EndpointKind::Api {
+                    self.validate_url_field(ctx);
+                }
+                after_url(self, ctx);
             }
             EditorEvent::Navigate(NavigationKey::ShiftTab) => {
-                self.validate_url_field(ctx);
+                if self.kind == EndpointKind::Api {
+                    self.validate_url_field(ctx);
+                }
                 ctx.focus(&self.endpoint_name_editor);
             }
             EditorEvent::Enter => {
-                self.validate_url_field(ctx);
-                ctx.focus(&self.api_key_editor);
+                if self.kind == EndpointKind::Api {
+                    self.validate_url_field(ctx);
+                }
+                after_url(self, ctx);
             }
             EditorEvent::Escape => {
                 self.cancel(ctx);
             }
             EditorEvent::Edited(_) => {
-                if !self.validate_url_field(ctx) {
+                // A CLI command never enters an error state; only validate an API URL.
+                if self.kind == EndpointKind::Api {
+                    if !self.validate_url_field(ctx) {
+                        ctx.notify();
+                    }
+                } else {
                     ctx.notify();
                 }
             }
@@ -643,11 +706,20 @@ impl View for CustomEndpointModal {
 
         let mut column = Flex::column();
 
-        // Description
+        // Description — a CLI agent is customized through its command line, not
+        // a URL + key, so speak to that.
+        let description = match self.kind {
+            EndpointKind::Api => {
+                "Provide the endpoint and model details. Paste your API key to finish connecting."
+            }
+            EndpointKind::Cli => {
+                "Provide the command for your signed-in CLI agent. Add any flags it supports — model, thinking, etc. — and it'll be passed through."
+            }
+        };
         column.add_child(
             Container::new(
                 Text::new(
-                    "Provide your endpoint details below. You can add as many models from the endpoint as you'd like and can also provide aliases for the model picker in your input.",
+                    description,
                     appearance.ui_font_family(),
                     LABEL_FONT_SIZE,
                 )
@@ -661,7 +733,7 @@ impl View for CustomEndpointModal {
 
         // Endpoint name
         column.add_child(
-            Container::new(label("Endpoint name"))
+            Container::new(label("Connection name"))
                 .with_margin_bottom(4.)
                 .finish(),
         );
@@ -678,9 +750,13 @@ impl View for CustomEndpointModal {
             .finish(),
         );
 
-        // Endpoint URL
+        // Endpoint URL — relabeled "Command" for a CLI agent.
+        let url_label = match self.kind {
+            EndpointKind::Api => "API endpoint",
+            EndpointKind::Cli => "Command",
+        };
         column.add_child(
-            Container::new(label("Endpoint URL"))
+            Container::new(label(url_label))
                 .with_margin_bottom(4.)
                 .finish(),
         );
@@ -704,24 +780,26 @@ impl View for CustomEndpointModal {
             .finish(),
         );
 
-        // API key
-        column.add_child(
-            Container::new(label("API key"))
-                .with_margin_bottom(4.)
-                .finish(),
-        );
-        column.add_child(
-            Container::new(
-                appearance
-                    .ui_builder()
-                    .text_input(self.api_key_editor.clone())
-                    .with_style(input_style)
-                    .build()
+        // API key — a CLI agent uses its own login, so it has no key field.
+        if self.kind == EndpointKind::Api {
+            column.add_child(
+                Container::new(label("API key"))
+                    .with_margin_bottom(4.)
                     .finish(),
-            )
-            .with_margin_bottom(16.)
-            .finish(),
-        );
+            );
+            column.add_child(
+                Container::new(
+                    appearance
+                        .ui_builder()
+                        .text_input(self.api_key_editor.clone())
+                        .with_style(input_style)
+                        .build()
+                        .finish(),
+                )
+                .with_margin_bottom(16.)
+                .finish(),
+            );
+        }
 
         // Model rows
         let has_remove_model_button = self.model_rows.len() > 1;
@@ -730,12 +808,12 @@ impl View for CustomEndpointModal {
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_spacing(MODEL_ROW_SPACING)
             .with_child(
-                ConstrainedBox::new(label("Model name"))
+                ConstrainedBox::new(label("Model"))
                     .with_width(MODEL_INPUT_WIDTH)
                     .finish(),
             )
             .with_child(
-                ConstrainedBox::new(label("Model alias (optional)"))
+                ConstrainedBox::new(label("Label (optional)"))
                     .with_width(MODEL_INPUT_WIDTH)
                     .finish(),
             );
@@ -864,7 +942,7 @@ impl View for CustomEndpointModal {
             .with_text_label(if is_editing {
                 "Save".to_string()
             } else {
-                "Add endpoint".to_string()
+                "Add connection".to_string()
             })
             .with_style(button_style);
         if !is_valid {
@@ -998,6 +1076,16 @@ impl CustomEndpointModalViewState {
         self.state.view.update(ctx, |modal, ctx| {
             modal.set_title(title);
             ctx.notify();
+        });
+    }
+
+    /// Switch the form between API-endpoint and CLI-agent modes (see
+    /// [`EndpointKind`]). Call before `prefill`/`open`.
+    pub fn set_kind<T: View>(&mut self, kind: EndpointKind, ctx: &mut ViewContext<T>) {
+        self.state.view.update(ctx, |modal, ctx| {
+            modal.body().update(ctx, |body, ctx| {
+                body.set_kind(kind, ctx);
+            });
         });
     }
 

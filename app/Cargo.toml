@@ -612,9 +612,10 @@ default = [
     "ask_user_question",
     "bundled_skills",
     "ambient_agents_rtc",
-    "cloud_mode",
-    "cloud_mode_from_local_session",
-    "cloud_mode_image_context",
+    # Uncaged: cloud-agent modes disabled (no account, no Warp cloud).
+    # "cloud_mode",
+    # "cloud_mode_from_local_session",
+    # "cloud_mode_image_context",
     "agent_mode_computer_use",
     "oz_platform_skills",
     "oz_identity_federation",
@@ -666,7 +667,8 @@ default = [
     "tab_configs",
     "agent_harness",
     "hoa_onboarding_flow",
-    "hoa_remote_control",
+    # Uncaged: remote-control (shared-session) disabled (no account/cloud).
+    # "hoa_remote_control",
     "codex_notifications",
     "codex_plugin",
     "trim_trailing_blank_lines",
@@ -675,17 +677,19 @@ default = [
     "settings_file",
     "directory_tab_colors",
     "git_credential_refresh",
-    "oz_handoff",
-    "handoff_local_cloud",
+    # Uncaged: hand-off-to-cloud disabled (no account/cloud).
+    # "oz_handoff",
+    # "handoff_local_cloud",
     "run_agents_tool",
     "orchestration_viewer_streamer",
     "owner_orchestration_ancestor_streamer",
     "pending_user_query_indicator",
     "queue_slash_command",
     "queued_prompts_v2",
-    "cloud_mode_input_v2",
-    "cloud_mode_setup_v2",
-    "handoff_cloud_cloud",
+    # Uncaged: cloud-mode input/setup + cloud handoff disabled.
+    # "cloud_mode_input_v2",
+    # "cloud_mode_setup_v2",
+    # "handoff_cloud_cloud",
     "remote_codebase_indexing",
     "solo_user_byok",
     "custom_inference_endpoints",
@@ -694,6 +698,9 @@ default = [
     "billing_and_usage_page_v2",
     "remote_code_review",
     "git_operations_in_code_review",
+    # Uncaged: the local engine now handles GeneratePassiveSuggestions and emits
+    # SuggestPrompt chips, so turn on passive prompt suggestions by default.
+    "prompt_suggestions_via_maa",
 ]
 # Enable this feature to automatically perform heap profiling.  NOTE: This will
 # substantially slow down program execution.

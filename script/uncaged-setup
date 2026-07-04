@@ -73,8 +73,8 @@ main() {
   echo "  4) Ollama          (local)  (http://localhost:11434)"
   echo "  5) LM Studio       (local)  (http://localhost:1234)"
   echo "  6) Custom OpenAI-compatible (llama.cpp, vLLM, a proxy, ...)"
-  echo "  7) CLI agent via ACP        (experimental — text only)"
-  echo "  8) Disable Uncaged       (use Warp's hosted agent)"
+  echo "  7) Local agent CLI          (Claude Code / Gemini / Codex — your login)"
+  echo "  8) Disable Uncaged          (fall back to Warp's hosted agent)"
   echo
   prompt CHOICE "Selection" "1"
   echo
@@ -125,8 +125,21 @@ JSON
       write_config "$(openai_compatible_json "$BASE" "$KEY" "$MODEL" "custom")"
       ;;
     7)
-      dim "Note: an ACP agent runs its own tool loop, so Warp's native tools/permission UI are bypassed."
-      prompt CMD "ACP command (argv, space-separated)" "claude-code-acp"
+      dim "Drives a CLI you already sign in to — no API key. It runs its own tool"
+      dim "loop over ACP, so Warp's native tools/permission UI are bypassed."
+      echo
+      echo "  a) Claude Code   (needs 'claude-code-acp' on PATH — npm i -g @zed-industries/claude-code-acp)"
+      echo "  b) Gemini CLI    (gemini --experimental-acp)"
+      echo "  c) Codex CLI     (codex acp)"
+      echo "  d) Custom ACP command"
+      echo
+      prompt AGENT "Agent" "a"
+      case "$AGENT" in
+        a|A) CMD="claude-code-acp" ;;
+        b|B) CMD="gemini --experimental-acp" ;;
+        c|C) CMD="codex acp" ;;
+        *)   prompt CMD "ACP command (argv, space-separated)" "claude-code-acp" ;;
+      esac
       # Build a JSON array from the space-separated argv.
       local args_json="" first=1 tok
       for tok in $CMD; do

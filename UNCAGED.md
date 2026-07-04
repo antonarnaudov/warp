@@ -78,12 +78,26 @@ models included), use `anthropic` or `openai_compatible`.
 
 ## Configure in a few clicks
 
+**In the app:** open **Settings → Agents → AI Models → Connect a model**. Pick a
+platform from the grouped gallery — *Use a local agent* (Claude Code / Gemini /
+Codex CLI, driven by your own login), *Run a model locally* (Ollama / LM Studio),
+or *Connect with an API key* (Anthropic, OpenAI, OpenRouter, Google, Groq,
+DeepSeek, Mistral, xAI, Together, or any OpenAI-compatible endpoint). Local and
+CLI options connect in one click; API providers just need a key. Keep several
+connected and switch the active one with **Use**; the active model powers Agent
+Mode. Your saved connections live in `~/.uncaged/connections.json` and the active
+one is projected into `engine.json` — everything stays on your machine.
+
+**From a terminal** (build-free, same result):
+
 ```bash
 ./script/uncaged-setup          # menu: pick a backend, paste a key or choose a local model
 ```
 
-Writes `~/.uncaged/engine.json`, read live by the app (no restart). Or use env vars
-(`UNCAGED_ENABLED=1 UNCAGED_PROVIDER=ollama UNCAGED_MODEL=...`) or edit the file directly:
+Both write `~/.uncaged/engine.json`, read live by the app (no restart). A config
+made this way (or by hand) shows up automatically in the Settings gallery. You can
+also use env vars (`UNCAGED_ENABLED=1 UNCAGED_PROVIDER=ollama UNCAGED_MODEL=...`)
+or edit the file directly:
 
 ```jsonc
 {

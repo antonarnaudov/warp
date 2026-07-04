@@ -2167,7 +2167,7 @@ fn test_harness_filter_matches_only_selected_harness() {
             assert!(oz_items.contains(&format!("conversation:{conv_id}")));
             assert!(
                 !oz_items.contains(&format!("task:{}", task_no_snapshot.task_id)),
-                "stub task with no snapshot should not match the Warp Agent filter"
+                "stub task with no snapshot should not match the agent filter"
             );
         });
     });

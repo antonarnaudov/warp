@@ -106,9 +106,9 @@ pub const WAITING_FOR_USER_INPUT_MESSAGE: &str = "Agent waiting for instructions
 const IMAGE_SOURCE_LINK_LINE_INDEX: usize = 1;
 
 const ERROR_APOLOGY_TEXT: &str = "I'm sorry, I couldn't complete that request.";
-const INTERNAL_WARP_ERROR: &str = "Internal Warp error.";
+const INTERNAL_WARP_ERROR: &str = "Internal error.";
 
-pub const LOAD_OUTPUT_MESSAGE: &str = "Warping...";
+pub const LOAD_OUTPUT_MESSAGE: &str = "Thinking...";
 pub const LOAD_OUTPUT_MESSAGE_FOR_ADJUSTING: &str = "Adjusting tasks...";
 pub const LOAD_OUTPUT_MESSAGE_FOR_PASSIVE_CODE_GEN: &str = "Generating fix...";
 pub const LOAD_OUTPUT_MESSAGE_FOR_CREATING_DIFF: &str = "Creating diff...";
@@ -564,10 +564,11 @@ pub fn render_warping_indicator_base(
     // will be rendered on a second line below the warping text. Captured before
     // `secondary_element` is consumed so the container can reserve room for it.
     let has_secondary_element = secondary_element.is_some();
-    // Unicode code point for the Warp glyph that is embedded in the version of Roboto we bundle
-    // into the app. This code point MUST be rendered using Roboto (the default ui font) or else the
-    // glyph may not be rendered.
-    const WARP_GLYPH: &str = "\u{E500}";
+    // The Uncaged caret (`›`, U+203A) that prefixes loading text. Replaces Warp's
+    // private-use logo glyph (U+E500) from the bundled Roboto; U+203A is present in
+    // Roboto (unlike the dingbat `❯` U+276F) so it renders without system fallback.
+    // Below, a transparent copy is used only to indent tips to match the caret width.
+    const UNCAGED_CARET: &str = "\u{203A}";
 
     let appearance = Appearance::as_ref(app);
 
@@ -605,7 +606,7 @@ pub fn render_warping_indicator_base(
         let sub_element = if should_indent_tip_for_warp_glyph {
             let font_size = appearance.monospace_font_size() - 3.;
             let glyph_indent = Text::new_inline(
-                format!("{WARP_GLYPH} "),
+                format!("{UNCAGED_CARET} "),
                 appearance.ui_font_family(),
                 font_size,
             )
@@ -3062,7 +3063,7 @@ pub fn render_failed_output(props: FailedOutputProps, app: &AppContext) -> Box<d
 
     // While an automatic retry/resume is still in flight, don't surface the underlying
     // transport failure at all. These are typically transient and recover on their own,
-    // so showing the alarming "Warp lost connection" banner (plus debug info) for every
+    // so showing the alarming "Lost connection" banner (plus debug info) for every
     // blip is noisy and misleading. Render nothing during in-flight recovery; the full
     // error banner is only shown once recovery has actually failed. Dogfood builds
     // (Local/Dev) opt out so developers still see every transport failure aggressively.
@@ -3089,7 +3090,7 @@ pub fn render_failed_output(props: FailedOutputProps, app: &AppContext) -> Box<d
             }
         }
         RenderableAIError::ServerOverloaded => {
-            "Warp is currently overloaded. Please try again later.".to_string()
+            "The model is currently overloaded. Please try again later.".to_string()
         }
         RenderableAIError::InternalWarpError => {
             format!("{ERROR_APOLOGY_TEXT}\n\n{INTERNAL_WARP_ERROR}")
@@ -3497,7 +3498,9 @@ pub fn render_user_avatar(
                 url: url.to_owned(),
                 display_name: user_display_name.to_owned(),
             })
-            .unwrap_or(AvatarContent::DisplayName(user_display_name.to_owned())),
+            // Uncaged has no accounts, so a name initial is meaningless — show a
+            // neutral "you" glyph for the human turn instead of a stray letter.
+            .unwrap_or(AvatarContent::Icon(Icon::User)),
         UiComponentStyles {
             width: Some(icon_size(app)),
             height: Some(icon_size(app)),

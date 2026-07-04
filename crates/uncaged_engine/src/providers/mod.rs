@@ -39,8 +39,10 @@ pub trait Provider: Send + Sync {
     fn stream(&self, conversation: Conversation) -> BoxStream<'static, ProviderEvent>;
 }
 
-/// Construct the provider selected by config.
-pub fn build(config: &UncagedConfig) -> Box<dyn Provider> {
+/// Construct the provider selected by config. `conversation_id` keys the CLI/ACP
+/// session pool so a tab reuses one agent session across turns (ignored by the
+/// stateless HTTP providers, which rebuild full history from each request).
+pub fn build(config: &UncagedConfig, conversation_id: &str) -> Box<dyn Provider> {
     match &config.provider {
         ProviderConfig::Anthropic {
             api_key,
@@ -65,8 +67,10 @@ pub fn build(config: &UncagedConfig) -> Box<dyn Provider> {
             model: model.clone(),
             max_tokens: *max_tokens,
         }),
-        ProviderConfig::Acp { command, .. } => Box::new(acp::AcpProvider {
+        ProviderConfig::Acp { command, model } => Box::new(acp::AcpProvider {
             command: command.clone(),
+            model: model.clone(),
+            conversation_id: conversation_id.to_string(),
         }),
     }
 }
