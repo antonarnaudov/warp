@@ -150,9 +150,11 @@ release. Straight talk on what's solid vs. what's still rough:
   release build packaged as an ad-hoc-signed `.app` + `.dmg` (see
   [RELEASING.md](RELEASING.md)).
 - **Enforced in code:** on the `oss` channel the agent seam hard-fails instead of
-  falling back to Warp's servers, autoupdate never polls, and login is refused —
-  so a release build cannot silently phone home. The only egress is to the model
-  endpoint you configure.
+  falling back to Warp's servers, autoupdate never polls, login is refused (so
+  every account-gated call is structurally unreachable), telemetry/analytics/crash
+  reporting are off, and the on-demand fallback-font fetch is disabled in favor of
+  OS system fonts — so a release build cannot silently phone home. The only egress
+  is to the model endpoint you configure.
 - **Deferred / follow-ups:** a from-scratch interactive "connect your engine"
   onboarding slide (today: rebranded copy + configure in Settings /
   `uncaged-setup`); the ACP backend is experimental (text-only, bypasses native

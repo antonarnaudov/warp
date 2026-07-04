@@ -104,6 +104,21 @@ lazy_static! {
 }
 
 pub fn fallback_font_fn(ch: char) -> Option<ExternalFontFamily> {
+    // Uncaged: never download fallback fonts from Warp's servers. These
+    // `ExternalFontFamily` entries point at `{server_root_url}/assets/client/...`
+    // (i.e. app.warp.dev) and would be fetched on demand the first time a glyph
+    // outside the bundled fonts is rendered — an automatic phone-home that no
+    // account or setting gates. Returning `None` on the Oss channel makes the
+    // renderer fall through to the OS system-font fallback instead (macOS ships
+    // emoji, CJK, Arabic, and the rest), so those glyphs still render — with zero
+    // network egress. See `glyph_for_char`: app fallback is tried first, then
+    // `.or(system_font_fallback)`.
+    if matches!(
+        ChannelState::channel(),
+        warp_core::channel::Channel::Oss
+    ) {
+        return None;
+    }
     match ch {
         '\u{007F}'..='\u{007F}'
         | '\u{21EA}'..='\u{21EA}'
