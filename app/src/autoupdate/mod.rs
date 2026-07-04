@@ -139,6 +139,12 @@ impl AutoupdateState {
         if self.polling_started {
             return;
         }
+        // Uncaged: never start the update poll loop on the Oss channel — it ships
+        // without an update server and must not contact app.warp.dev on launch or
+        // on activation.
+        if matches!(ChannelState::channel(), Channel::Oss) {
+            return;
+        }
         if FeatureFlag::Autoupdate.is_enabled() && AppExecutionMode::as_ref(ctx).can_autoupdate() {
             log::info!("Starting autoupdate polling loop");
             self.polling_started = true;

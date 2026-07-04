@@ -140,6 +140,17 @@ impl AuthManager {
         enforce_state_validation: bool,
         ctx: &mut ModelContext<Self>,
     ) {
+        // Uncaged: no accounts. Refuse to complete any Warp login on the Oss
+        // channel, so no credentials are ever stored and no login-gated egress to
+        // app.warp.dev can occur — even via a crafted uncagedoss:// callback.
+        if matches!(
+            warp_core::channel::ChannelState::channel(),
+            warp_core::channel::Channel::Oss
+        ) {
+            log::info!("Uncaged: ignoring auth payload (accounts are disabled).");
+            return;
+        }
+
         let AuthRedirectPayload {
             refresh_token,
             user_uid,

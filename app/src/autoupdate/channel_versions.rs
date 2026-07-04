@@ -26,6 +26,13 @@ pub async fn fetch_channel_versions(
             .context("Failed to parse channel versions JSON");
     }
 
+    // Uncaged: the Oss channel has no update server and must never contact
+    // app.warp.dev — refuse the version check outright (belt-and-suspenders with
+    // the start_polling gate).
+    if matches!(ChannelState::channel(), Channel::Oss) {
+        anyhow::bail!("Autoupdate is disabled on the Uncaged channel");
+    }
+
     let channel_versions = server_api
         .fetch_channel_versions(include_changelogs, is_daily)
         .await

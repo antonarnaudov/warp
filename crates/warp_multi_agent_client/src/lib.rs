@@ -64,6 +64,18 @@ pub async fn generate_multi_agent_output(
         return Ok(mapped.boxed());
     }
 
+    // Uncaged: NEVER fall back to Warp's servers. On the Oss channel the local
+    // engine is the only inference source — if it isn't active, hard-fail with a
+    // clear message instead of POSTing the prompt to app.warp.dev.
+    #[cfg(not(target_family = "wasm"))]
+    if matches!(ChannelState::channel(), warp_core::channel::Channel::Oss) {
+        return Err(Error::LocalEngine(anyhow::anyhow!(
+            "No model is connected. Open Settings \u{2192} AI Models and connect a model \
+             (an API key, a local runtime like LM Studio or Ollama, or a CLI agent) \
+             to use the agent — Uncaged never sends your prompts to a remote server."
+        )));
+    }
+
     let auth_token = client
         .get_or_refresh_access_token()
         .await

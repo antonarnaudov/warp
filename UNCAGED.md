@@ -1,6 +1,6 @@
 <div align="center">
 
-# Uncaged  ❯▮
+# Uncaged  `[ ❯_ ]`
 
 **The open terminal you own. Bring your own AI — free forever.**
 
@@ -140,15 +140,21 @@ need `./script/bootstrap` (it installs Docker/gcloud/PowerShell you won't need).
 
 ## Status & honest limitations
 
-This is a working fork built and compiled from source. Straight talk on what's
-solid vs. what needs a human pass:
+This is a working fork, built and run from source and prepared for a 0.1.0
+release. Straight talk on what's solid vs. what's still rough:
 
-- **Solid / verified:** the engine (compiles clean, 13 passing tests against the
-  real proto types), the free-for-all gate (AI with no account), telemetry-off
-  defaults, name + logo/icon assets, and the full app builds green.
-- **Needs your eyes (visual QA):** the logo/icon and onboarding *rendering* were
-  authored by construction, not visually verified — give them a look and we'll refine.
+- **Solid / verified:** the local engine (compiles clean, tests pass against the
+  real proto types), the no-account gate (Agent Mode works with no login),
+  telemetry/analytics/crash-reporting/autoupdate all off, the `[ ❯_ ]` app icon
+  and ember theme (visually verified on-device), the account UI removed, and the
+  release build packaged as an ad-hoc-signed `.app` + `.dmg` (see
+  [RELEASING.md](RELEASING.md)).
+- **Enforced in code:** on the `oss` channel the agent seam hard-fails instead of
+  falling back to Warp's servers, autoupdate never polls, and login is refused —
+  so a release build cannot silently phone home. The only egress is to the model
+  endpoint you configure.
 - **Deferred / follow-ups:** a from-scratch interactive "connect your engine"
-  onboarding slide (today: rebranded copy + AI works without account, configure in
-  Settings/`uncaged-setup`); a bespoke Uncaged terminal theme; deeper removal of unused
-  Warp-account/Drive/billing menus; ACP is experimental.
+  onboarding slide (today: rebranded copy + configure in Settings /
+  `uncaged-setup`); the ACP backend is experimental (text-only, bypasses native
+  tools); no Apple Developer ID yet, so distributed builds need a one-time
+  `xattr -dr com.apple.quarantine`.

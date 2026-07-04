@@ -1,7 +1,7 @@
 [package]
-authors = ["Warp Team <dev@warp.dev>"]
+authors = ["The Uncaged contributors"]
 default-run = "warp-oss"
-description = "The cloud-backed terminal for individuals and teams"
+description = "The account-free, bring-your-own-model terminal."
 edition = "2021"
 autobins = false
 name = "warp"
@@ -531,7 +531,8 @@ default = [
     "agent_mode_pre_plan_xml",
     "command_correction_key",
     "kitty_images",
-    "global_ai_analytics_collection",
+    # Uncaged: no analytics collection.
+    # "global_ai_analytics_collection",
     "grep_tool",
     "validate_autosuggestions",
     "clear_autosuggestion_on_escape",
@@ -1032,12 +1033,12 @@ prompt_cache_expiry_warning = []
 
 [package.metadata.bundle.bin.warp-oss]
 category = "public.app-category.developer-tools"
-copyright = "© 2025, Denver Technologies, Inc"
+copyright = "© 2026 the Uncaged contributors. Based on Warp © Denver Technologies, Inc."
 identifier = "dev.uncaged.WarpOss"
 name = "Uncaged"
 resources = ["assets/onboarding"]
 icon = ["channels/oss/icon/no-padding/512x512.png", "channels/oss/icon/no-padding/icon.ico"]
-short_description = "The open-source, cloud-backed terminal for individuals and teams."
+short_description = "A free, account-free terminal you power with your own AI model. An open fork of Warp."
 
 [package.metadata.bundle.bin.stable]
 category = "public.app-category.developer-tools"
