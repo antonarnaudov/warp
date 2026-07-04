@@ -1,0 +1,21 @@
+app/src/font_fallback.rs
+  s_77c4875a77399f::t_c2cf7203e79658 107-121
+UNCAGED.md
+  s_77c4875a77399f::t_3e0435b1e615d6 153-157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "365323b90cdef4b267a11dd92cce150217c55d8d",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
