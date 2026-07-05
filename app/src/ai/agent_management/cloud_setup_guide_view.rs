@@ -31,9 +31,9 @@ use crate::view_components::action_button::{ActionButton, SecondaryTheme};
 use crate::workflows::workflow::{Argument, ArgumentType, Workflow};
 use crate::workflows::WorkflowType;
 
-const DOCS_URL: &str = "https://github.com/uncaged-terminal/uncaged#readme";
+const DOCS_URL: &str = crate::brand::README_URL;
 const ENV_DOCS_URL: &str =
-    "https://github.com/uncaged-terminal/uncaged#readme";
+    crate::brand::README_URL;
 const OZ_URL: &str = "https://oz.warp.dev";
 
 const CONTENT_MAX_WIDTH: f32 = 720.;

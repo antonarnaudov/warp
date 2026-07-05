@@ -26,8 +26,28 @@ pub const NAME_LOWER: &str = "uncaged";
 /// One-line description of what the product is.
 pub const TAGLINE: &str = "A free, account-free terminal — powered by your own model.";
 
+/// Builds a repository URL from a path/fragment suffix at compile time. This is
+/// the ONE place the repo base lives — a fork changes this single literal and
+/// every in-app link (home, issues, discussions, docs) follows. Nothing else in
+/// the codebase should hard-code the repo URL; reach for the constants below.
+macro_rules! repo_url {
+    ($suffix:literal) => {
+        concat!("https://github.com/uncaged-terminal/uncaged", $suffix)
+    };
+}
+
 /// Project home (docs, issues, source).
-pub const HOME_URL: &str = "https://github.com/uncaged-terminal/uncaged";
+pub const HOME_URL: &str = repo_url!("");
+/// The repository README — the app's generic "learn more" destination.
+pub const README_URL: &str = repo_url!("#readme");
+/// The issue tracker.
+pub const ISSUES_URL: &str = repo_url!("/issues");
+/// The "open a new issue" form.
+pub const NEW_ISSUE_URL: &str = repo_url!("/issues/new");
+/// Community discussions.
+pub const DISCUSSIONS_URL: &str = repo_url!("/discussions");
+/// The privacy section of the README.
+pub const PRIVACY_URL: &str = repo_url!("#privacy");
 
 /// Bundled path to the in-app monochrome mark (recolour sentinel).
 pub const MARK_SVG: &str = "bundled/svg/brand/uncaged-mark.svg";

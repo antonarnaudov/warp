@@ -763,7 +763,7 @@ impl CategoriesView {
                 .link(
                     "creating your own workflow".into(),
                     Some(
-                        "https://github.com/uncaged-terminal/uncaged#readme"
+                        crate::brand::README_URL
                             .into(),
                     ),
                     None,

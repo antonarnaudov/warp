@@ -18,7 +18,7 @@ use crate::{Appearance, FeatureFlag, WorkspaceAction};
 const TITLE_EXISTING_USERS: &str = "We've updated our telemetry policy.";
 const TITLE_NEW_USERS: &str = "Help improve Uncaged.";
 const DESCRIPTION: &str = "We may collect certain console interactions to improve Uncaged's AI capabilities. You can opt out any time.";
-const PRIVACY_URL: &str = "https://github.com/uncaged-terminal/uncaged";
+const PRIVACY_URL: &str = crate::brand::HOME_URL;
 
 #[derive(Default, Debug, Clone)]
 pub struct TelemetryBanner {

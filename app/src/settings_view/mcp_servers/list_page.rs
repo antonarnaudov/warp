@@ -1141,7 +1141,7 @@ impl MCPServersListPageView {
                 ),
                 FormattedTextFragment::hyperlink(
                     "See supported providers.",
-                    "https://github.com/uncaged-terminal/uncaged#readme",
+                    crate::brand::README_URL,
                 ),
             ]
         });
@@ -1179,7 +1179,7 @@ impl MCPServersListPageView {
             FormattedTextFragment::plain_text(DESCRIPTION_TEXT),
             FormattedTextFragment::hyperlink(
                 "Learn more.",
-                "https://github.com/uncaged-terminal/uncaged#readme",
+                crate::brand::README_URL,
             ),
         ];
 

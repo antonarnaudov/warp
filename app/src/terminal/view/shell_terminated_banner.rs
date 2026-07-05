@@ -216,7 +216,7 @@ impl TerminationType {
                         .build()
                         .on_click(|ctx, _, _| {
                             ctx.dispatch_typed_action(Action::OpenUrl(
-                                "https://github.com/uncaged-terminal/uncaged/issues/new".to_string(),
+                                crate::brand::NEW_ISSUE_URL.to_string(),
                             ));
                         })
                         .finish(),
@@ -226,7 +226,7 @@ impl TerminationType {
                         .build()
                         .on_click(|ctx, _, _| {
                             ctx.dispatch_typed_action(Action::OpenUrl(
-                                "https://github.com/uncaged-terminal/uncaged#readme".to_string(),
+                                crate::brand::README_URL.to_string(),
                             ));
                         })
                         .finish(),
@@ -254,7 +254,7 @@ impl TerminationType {
                         .build()
                         .on_click(|ctx, _, _| {
                             ctx.dispatch_typed_action(Action::OpenUrl(
-                                "https://github.com/uncaged-terminal/uncaged/issues/new".to_string(),
+                                crate::brand::NEW_ISSUE_URL.to_string(),
                             ));
                         })
                         .finish(),
@@ -264,7 +264,7 @@ impl TerminationType {
                         .build()
                         .on_click(|ctx, _, _| {
                             ctx.dispatch_typed_action(Action::OpenUrl(
-                                "https://github.com/uncaged-terminal/uncaged#readme".to_string(),
+                                crate::brand::README_URL.to_string(),
                             ));
                         })
                         .finish(),

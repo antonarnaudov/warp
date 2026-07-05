@@ -29,8 +29,8 @@ use crate::util::openable_file_type::{is_file_openable_in_warp, OpenableFileType
 mod tests;
 
 const LEARN_MORE_MARKDOWN_URL: &str =
-    "https://github.com/uncaged-terminal/uncaged#readme";
-const LEARN_MORE_CODE_URL: &str = "https://github.com/uncaged-terminal/uncaged#readme";
+    crate::brand::README_URL;
+const LEARN_MORE_CODE_URL: &str = crate::brand::README_URL;
 
 /// A path to a file that can be opened in Warp, along with its type.
 #[derive(Debug, Clone, PartialEq, Eq)]

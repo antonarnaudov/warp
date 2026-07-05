@@ -63,19 +63,19 @@ pub fn sections(ctx: &mut ViewContext<ResourceCenterMainView>) -> Vec<Section> {
             ContentItem {
                 title: "Use your custom prompt",
                 description: "Set up Uncaged to honor your PS1 setting",
-                url: "https://github.com/uncaged-terminal/uncaged#readme",
+                url: crate::brand::README_URL,
                 button_label: "View documentation",
             },
             ContentItem {
                 title: "Integrate Uncaged with your IDE",
                 description: "Configure Uncaged to launch from your most used development tools",
-                url: "https://github.com/uncaged-terminal/uncaged#readme",
+                url: crate::brand::README_URL,
                 button_label: "View documentation",
             },
             ContentItem {
                 title: "Get the most out of Uncaged",
                 description: "Tips and tricks for power users",
-                url: "https://github.com/uncaged-terminal/uncaged",
+                url: crate::brand::HOME_URL,
                 button_label: "Read article",
             },
         ],

@@ -281,7 +281,7 @@ impl TypedActionView for WasmNUXDialog {
                 ctx.notify();
             }
             WasmNUXDialogAction::LearnMore => {
-                ctx.open_url("https://github.com/uncaged-terminal/uncaged");
+                ctx.open_url(crate::brand::HOME_URL);
             }
         }
     }

@@ -253,7 +253,7 @@ impl SettingsWidget for WarpDriveToggleWidget {
             Some(AdditionalInfo {
                 mouse_state: self.info_icon_mouse_state.clone(),
                 on_click_action: Some(WarpDriveSettingsPageAction::OpenUrl(
-                    "https://github.com/uncaged-terminal/uncaged#readme".to_string(),
+                    crate::brand::README_URL.to_string(),
                 )),
                 secondary_text: None,
                 tooltip_override_text: None,

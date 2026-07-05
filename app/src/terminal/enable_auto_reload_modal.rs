@@ -223,7 +223,7 @@ impl EnableAutoReloadModalBody {
             ),
             FormattedTextFragment::hyperlink(
                 "Learn more",
-                "https://github.com/uncaged-terminal/uncaged#readme",
+                crate::brand::README_URL,
             ),
         ];
         let explanation_text = warpui::elements::FormattedTextElement::new(

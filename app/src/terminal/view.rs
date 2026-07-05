@@ -628,15 +628,15 @@ const BOOTSTRAP_FAILED_DURATION: Duration = Duration::from_secs(7);
 /// during the bootstrap period.
 const ENV_VAR_BOOTSTRAP_FAILED_DURATION: Duration = Duration::from_secs(60);
 const KNOWN_ISSUES_URL: &str =
-    "https://github.com/uncaged-terminal/uncaged#readme";
+    crate::brand::README_URL;
 
 /// Link to supported custom prompts.
 const PROMPT_COMPATIBILITY_URL: &str =
-    "https://github.com/uncaged-terminal/uncaged#readme";
+    crate::brand::README_URL;
 
 /// Link to troubleshooting steps for ControlMaster errors.
 const CONTROLMASTER_ISSUES_URL: &str =
-    "https://github.com/uncaged-terminal/uncaged#readme";
+    crate::brand::README_URL;
 
 /// Link to instructions on how to update p10k.
 const P10K_UPDATE_INSTRUCTIONS_URL: &str =
@@ -652,9 +652,9 @@ const MIN_DELTA_FOR_TEXT_SELECTION: f32 = 0.5;
 /// Notifications-specific info
 /// TODO (suraj): add documentation for notifications in gitbook
 const NOTIFICATIONS_LEARN_MORE_URL: &str =
-    "https://github.com/uncaged-terminal/uncaged#readme";
+    crate::brand::README_URL;
 pub const NOTIFICATIONS_TROUBLESHOOT_URL: &str =
-    "https://github.com/uncaged-terminal/uncaged#readme";
+    crate::brand::README_URL;
 
 const DEBOUNCE_PERIOD: Duration = Duration::from_millis(40);
 
@@ -20042,7 +20042,7 @@ impl TerminalView {
                     ctx.emit(Event::OpenWarpDriveObjectInPane(uid.clone()));
                 }
                 AIAgentCitation::WarpDocumentation { path } => {
-                    ctx.open_url(&format!("https://github.com/uncaged-terminal/uncaged#readme"));
+                    ctx.open_url(crate::brand::README_URL);
                 }
                 AIAgentCitation::WebPage { url } => {
                     ctx.open_url(url);

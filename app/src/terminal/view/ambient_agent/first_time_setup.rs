@@ -161,7 +161,7 @@ impl FirstTimeCloudAgentSetupView {
             ),
             FormattedTextFragment::hyperlink(
                 "Visit docs",
-                "https://github.com/uncaged-terminal/uncaged#readme",
+                crate::brand::README_URL,
             ),
         ];
         column.add_child(

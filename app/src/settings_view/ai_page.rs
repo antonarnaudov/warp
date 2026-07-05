@@ -192,8 +192,8 @@ const GIT_OPERATIONS_AUTOGEN_DESCRIPTION: &str =
     "Let AI generate commit messages and pull request titles and descriptions.";
 const WISPR_FLOW_URL: &str = "https://wisprflow.ai/";
 const CUSTOM_INFERENCE_LEARN_MORE_URL: &str =
-    "https://github.com/uncaged-terminal/uncaged#readme";
-const CUSTOM_INFERENCE_TERMS_URL: &str = "https://github.com/uncaged-terminal/uncaged";
+    crate::brand::README_URL;
+const CUSTOM_INFERENCE_TERMS_URL: &str = crate::brand::HOME_URL;
 const CUSTOM_INFERENCE_INFO_TOOLTIP_MAX_WIDTH: f32 = 320.;
 
 pub fn init_actions_from_parent_view<T: Action + Clone>(
@@ -6352,7 +6352,7 @@ impl AgentsWidget {
             ),
             FormattedTextFragment::hyperlink(
                 "Learn more",
-                "https://github.com/uncaged-terminal/uncaged#readme",
+                crate::brand::README_URL,
             ),
         ];
         let description = Container::new(
@@ -6430,7 +6430,7 @@ impl AgentsWidget {
                 FormattedTextFragment::plain_text(" or "),
                 FormattedTextFragment::hyperlink(
                     "learn more about MCPs.",
-                    "https://github.com/uncaged-terminal/uncaged#readme",
+                    crate::brand::README_URL,
                 ),
             ];
 
@@ -6944,7 +6944,7 @@ impl SettingsWidget for MCPServersWidget {
             ),
             FormattedTextFragment::hyperlink(
                 "Learn more",
-                "https://github.com/uncaged-terminal/uncaged#readme",
+                crate::brand::README_URL,
             ),
         ];
 
@@ -6990,7 +6990,7 @@ impl SettingsWidget for MCPServersWidget {
                                 ),
                                 FormattedTextFragment::hyperlink(
                                     "See supported providers.",
-                                    "https://github.com/uncaged-terminal/uncaged#readme",
+                                    crate::brand::README_URL,
                                 ),
                             ]
                         });
@@ -7075,7 +7075,7 @@ impl AIFactWidget {
             ),
             FormattedTextFragment::hyperlink(
                 "Learn more",
-                "https://github.com/uncaged-terminal/uncaged#readme",
+                crate::brand::README_URL,
             ),
         ];
         let description = Container::new(

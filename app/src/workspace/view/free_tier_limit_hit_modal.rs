@@ -233,7 +233,7 @@ impl FreeTierLimitHitModal {
                                     FormattedTextFragment::plain_text("Access to "),
                                     FormattedTextFragment::hyperlink(
                                         "Reload Credits".to_string(),
-                                        "https://github.com/uncaged-terminal/uncaged#readme".to_string(),
+                                        crate::brand::README_URL.to_string(),
                                     ),
                                 ])]);
                                 Flex::row()
@@ -276,7 +276,7 @@ impl FreeTierLimitHitModal {
                                 let formatted_text = FormattedText::new([FormattedTextLine::Line(vec![
                                     FormattedTextFragment::hyperlink(
                                         "Extended cloud agents access".to_string(),
-                                        "https://github.com/uncaged-terminal/uncaged".to_string(),
+                                        crate::brand::HOME_URL.to_string(),
                                     ),
                                 ])]);
                                 Flex::row()

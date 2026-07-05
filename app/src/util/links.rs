@@ -1,13 +1,13 @@
 use crate::channel::ChannelState;
 
-pub const USER_DOCS_URL: &str = "https://github.com/uncaged-terminal/uncaged#readme";
+pub const USER_DOCS_URL: &str = crate::brand::README_URL;
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-pub const GITHUB_ISSUES_URL: &str = "https://github.com/uncaged-terminal/uncaged/issues";
-pub const SLACK_URL: &str = "https://github.com/uncaged-terminal/uncaged/discussions";
-pub const PRIVACY_POLICY_URL: &str = "https://github.com/uncaged-terminal/uncaged#privacy";
+pub const GITHUB_ISSUES_URL: &str = crate::brand::ISSUES_URL;
+pub const SLACK_URL: &str = crate::brand::DISCUSSIONS_URL;
+pub const PRIVACY_POLICY_URL: &str = crate::brand::PRIVACY_URL;
 
 pub fn feedback_form_url() -> String {
-    let mut url = url::Url::parse("https://github.com/uncaged-terminal/uncaged/issues/new")
+    let mut url = url::Url::parse(crate::brand::NEW_ISSUE_URL)
         .expect("Should not fail to parse");
     if let Some(version) = ChannelState::app_version() {
         url.query_pairs_mut().append_pair("warp-version", version);

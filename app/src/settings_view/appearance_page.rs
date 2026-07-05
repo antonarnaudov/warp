@@ -2704,7 +2704,7 @@ impl SettingsWidget for CreateCustomThemeWidget {
                 .ui_builder()
                 .link(
                     "Create your own custom theme".to_string(),
-                    Some("https://github.com/uncaged-terminal/uncaged#readme".to_string()),
+                    Some(crate::brand::README_URL.to_string()),
                     None,
                     self.mouse_state.clone(),
                 )
@@ -3294,7 +3294,7 @@ impl SettingsWidget for WindowBlurWidget {
         let label_info = AdditionalInfo {
             mouse_state: self.info_button.clone(),
             on_click_action: Some(AppearancePageAction::OpenUrl(
-                "https://github.com/uncaged-terminal/uncaged#readme".into(),
+                crate::brand::README_URL.into(),
             )),
             secondary_text: None,
             tooltip_override_text: None,
@@ -5204,7 +5204,7 @@ impl SettingsWidget for AltScreenPaddingWidget {
             Some(AdditionalInfo {
                 mouse_state: self.additional_info_mouse_state.clone(),
                 on_click_action: Some(AppearancePageAction::OpenUrl(
-                    "https://github.com/uncaged-terminal/uncaged#readme".into(),
+                    crate::brand::README_URL.into(),
                 )),
                 secondary_text: None,
                 tooltip_override_text: None,

@@ -469,7 +469,7 @@ impl HoaOnboardingFlow {
             styles: FormattedTextStyles {
                 underline: true,
                 hyperlink: Some(Hyperlink::Url(
-                    "https://github.com/uncaged-terminal/uncaged#readme".into(),
+                    crate::brand::README_URL.into(),
                 )),
                 ..Default::default()
             },

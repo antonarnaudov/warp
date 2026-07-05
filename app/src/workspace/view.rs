@@ -6805,7 +6805,7 @@ impl Workspace {
                 },
             ),
             NewSessionMenuItem::OpenLaunchConfigDocs => {
-                ctx.open_url("https://github.com/uncaged-terminal/uncaged#readme")
+                ctx.open_url(crate::brand::README_URL)
             }
             #[cfg(feature = "local_fs")]
             NewSessionMenuItem::CreateNewTabConfig => {
@@ -8841,7 +8841,7 @@ impl Workspace {
             let message = format!("Successfully installed the Uncaged CLI! You can now run '{command_name}' from the command line.");
             let toast = DismissibleToast::success(message).with_link(
                 ToastLink::new("Learn more".to_string())
-                    .with_href("https://github.com/uncaged-terminal/uncaged#readme".to_string()),
+                    .with_href(crate::brand::README_URL.to_string()),
             );
             view.handle_cli_command_result(result, toast, "Failed to install Uncaged command", ctx);
         });
@@ -12132,7 +12132,7 @@ impl Workspace {
 
     pub fn open_autoupdate_failure_link(&mut self, ctx: &mut ViewContext<Self>) {
         ctx.open_url(
-            "https://github.com/uncaged-terminal/uncaged#readme",
+            crate::brand::README_URL,
         );
     }
 
@@ -20428,7 +20428,7 @@ impl Workspace {
                 .finish()
             })
             .on_click(|ctx, _, _| {
-                ctx.dispatch_typed_action(WorkspaceAction::OpenLink("https://github.com/uncaged-terminal/uncaged".to_owned()));
+                ctx.dispatch_typed_action(WorkspaceAction::OpenLink(crate::brand::HOME_URL.to_owned()));
             })
             .with_cursor(Cursor::PointingHand)
             .finish();
@@ -23364,7 +23364,7 @@ impl Workspace {
 
         if !is_app_installed {
             // App not installed - redirect to download page
-            ctx.open_url("https://github.com/uncaged-terminal/uncaged");
+            ctx.open_url(crate::brand::HOME_URL);
             // In webapp code we cannot distinguish between
             // the localhost:9277/install_detection endpoint not running (not installed) vs
             // the browser blocking Local Network Access which results in CORS error;
@@ -24819,7 +24819,7 @@ impl TypedActionView for Workspace {
             #[cfg(all(enable_crash_recovery, target_os = "linux"))]
             DismissWaylandCrashRecoveryBannerAndOpenLink => {
                 self.dismiss_workspace_banner(ctx, &WorkspaceBanner::WaylandCrashRecovery);
-                ctx.open_url("https://github.com/uncaged-terminal/uncaged#readme");
+                ctx.open_url(crate::brand::README_URL);
             }
             FixInAgentMode { query } => {
                 self.active_tab_pane_group().update(ctx, |pane_group, ctx| {

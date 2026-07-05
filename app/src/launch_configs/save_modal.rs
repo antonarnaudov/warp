@@ -531,7 +531,7 @@ impl LaunchConfigSaveModal {
                     .link(
                         "Link to Documentation".to_string(),
                         Some(
-                            "https://github.com/uncaged-terminal/uncaged#readme"
+                            crate::brand::README_URL
                                 .to_string(),
                         ),
                         None,
