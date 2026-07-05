@@ -1037,6 +1037,8 @@ pub struct Workspace {
     palette: ViewHandle<CommandPalette>,
     ctrl_tab_palette: ViewHandle<CommandPalette>,
     mouse_states: WorkspaceMouseStates,
+    /// One hover state per CLI-agent variant, for the top launcher bar.
+    cli_agent_launcher_states: Vec<MouseStateHandle>,
     settings_pane: ViewHandle<SettingsView>,
     import_modal: ViewHandle<ImportModal>,
     theme_chooser_view: ViewHandle<ThemeChooser>,
@@ -3353,6 +3355,11 @@ impl Workspace {
             palette,
             ctrl_tab_palette,
             mouse_states: Default::default(),
+            cli_agent_launcher_states: enum_iterator::all::<
+                crate::terminal::cli_agent::CLIAgent,
+            >()
+            .map(|_| MouseStateHandle::default())
+            .collect(),
             previous_theme: None,
             settings_pane,
             theme_chooser_view,
@@ -21013,6 +21020,85 @@ impl Workspace {
     }
 
     /// Renders the tab bar contents, wrapped in hover and drag-drop behaviors.
+    /// A thin bar of launcher buttons for the third-party CLI agents detected
+    /// on this machine (claude, codex, gemini, …). Clicking one opens a new
+    /// terminal tab and runs that agent's CLI. Returns `None` when none are
+    /// installed, so the bar takes no space. Fully local — only reads the
+    /// install scan; the launch is a local shell command.
+    fn render_cli_agent_launcher_bar(&self, app: &AppContext) -> Option<Box<dyn Element>> {
+        use crate::terminal::cli_agent::{CLIAgent, CLIAgentInstallModel};
+
+        let install = CLIAgentInstallModel::as_ref(app);
+        let appearance = Appearance::as_ref(app);
+        let theme = appearance.theme();
+
+        let mut row = Flex::row()
+            .with_cross_axis_alignment(CrossAxisAlignment::Center)
+            .with_spacing(4.);
+        let mut any = false;
+
+        for (agent, state) in
+            enum_iterator::all::<CLIAgent>().zip(self.cli_agent_launcher_states.iter())
+        {
+            if matches!(agent, CLIAgent::Unknown) || !install.is_installed(agent) {
+                continue;
+            }
+            any = true;
+            let state = state.clone();
+            let name = agent.display_name().to_string();
+            let icon_opt = agent.icon();
+            let ui_font = appearance.ui_font_family();
+            let label_color = theme.nonactive_ui_text_color().into_solid();
+            let icon_fill = theme.nonactive_ui_text_color();
+            let hover_bg = theme.surface_2().into_solid();
+
+            let button = Hoverable::new(state, move |hover| {
+                let mut inner = Flex::row()
+                    .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                    .with_spacing(6.);
+                if let Some(icon) = icon_opt {
+                    inner = inner.with_child(
+                        ConstrainedBox::new(icon.to_warpui_icon(icon_fill).finish())
+                            .with_width(14.)
+                            .with_height(14.)
+                            .finish(),
+                    );
+                }
+                inner = inner.with_child(
+                    Text::new_inline(name.clone(), ui_font.clone(), 12.)
+                        .with_color(label_color)
+                        .finish(),
+                );
+                let mut container = Container::new(inner.finish())
+                    .with_horizontal_padding(8.)
+                    .with_vertical_padding(3.);
+                if hover.is_hovered() {
+                    container = container.with_background_color(hover_bg);
+                }
+                container.finish()
+            })
+            .with_cursor(Cursor::PointingHand)
+            .on_click(move |ctx, _, _| {
+                ctx.dispatch_typed_action(WorkspaceAction::LaunchCliAgent { agent });
+            })
+            .finish();
+
+            row = row.with_child(button);
+        }
+
+        if !any {
+            return None;
+        }
+
+        Some(
+            Container::new(row.finish())
+                .with_horizontal_padding(8.)
+                .with_padding_top(2.)
+                .with_padding_bottom(4.)
+                .finish(),
+        )
+    }
+
     fn render_tab_bar(
         &self,
         tab_fixed_width: Option<f32>,
@@ -23798,14 +23884,64 @@ impl TypedActionView for Workspace {
                 self.restore_settings(ctx);
             }
             ConnectSsh { host } => {
-                // Open a fresh terminal tab and run `ssh <host>`.
+                // Open a fresh terminal tab and run `ssh <host>`. The new tab's
+                // shell isn't bootstrapped yet, so `try_execute_command` would be
+                // silently dropped — use the pending-aware path on the terminal
+                // view, which runs the command once the shell is ready.
                 self.add_terminal_tab(false, ctx);
-                if let Some(input) = self.get_active_input_view_handle(ctx) {
-                    let command = format!("ssh {host}");
-                    input.update(ctx, |input, ctx| {
-                        input.try_execute_command(&command, ctx);
-                        ctx.notify();
+                let command = format!("ssh {host}");
+                if let Some(terminal_view_handle) = self
+                    .active_tab_pane_group()
+                    .read(ctx, |pane_group_view, ctx| {
+                        pane_group_view.active_session_view(ctx)
+                    })
+                {
+                    terminal_view_handle.update(ctx, |terminal_view, ctx| {
+                        terminal_view.execute_command_or_set_pending(&command, ctx);
                     });
+                }
+            }
+            LaunchCliAgent { agent } => {
+                // Open a fresh terminal tab and run the agent's CLI. Uses the
+                // pending-aware path so the command isn't dropped before the
+                // new shell finishes bootstrapping (same as ConnectSsh).
+                let command = agent.launch_command();
+                if !command.is_empty() {
+                    self.add_terminal_tab(false, ctx);
+                    if let Some(terminal_view_handle) = self
+                        .active_tab_pane_group()
+                        .read(ctx, |pane_group_view, ctx| {
+                            pane_group_view.active_session_view(ctx)
+                        })
+                    {
+                        terminal_view_handle.update(ctx, |terminal_view, ctx| {
+                            terminal_view.execute_command_or_set_pending(command, ctx);
+                        });
+                    }
+                }
+            }
+            OpenSshConfig => {
+                if let Some(home) = dirs::home_dir() {
+                    let ssh_dir = home.join(".ssh");
+                    let path = ssh_dir.join("config");
+                    // Create ~/.ssh/config with a commented skeleton if it's
+                    // missing, so "Add host" always opens an editable file.
+                    if !path.exists() {
+                        let _ = std::fs::create_dir_all(&ssh_dir);
+                        #[cfg(unix)]
+                        {
+                            use std::os::unix::fs::PermissionsExt;
+                            let _ = std::fs::set_permissions(
+                                &ssh_dir,
+                                std::fs::Permissions::from_mode(0o700),
+                            );
+                        }
+                        let skeleton = "# SSH hosts. Each Host block appears in the Uncaged SSH panel.\n# Example:\n# Host myserver\n#     HostName 203.0.113.10\n#     User admin\n#     Port 22\n\n";
+                        let _ = std::fs::write(&path, skeleton);
+                    }
+                    if path.exists() {
+                        self.add_tab_for_code_file(path, None, ctx);
+                    }
                 }
             }
             OpenLocalToCloudHandoffPane {
@@ -26074,6 +26210,9 @@ impl View for Workspace {
             let mut outer_column = Flex::column();
             if tab_bar_mode == ShowTabBar::Stacked {
                 outer_column.add_child(self.render_tab_bar(self.tab_fixed_width, appearance, app));
+                if let Some(bar) = self.render_cli_agent_launcher_bar(app) {
+                    outer_column.add_child(bar);
+                }
             }
             let content = self.render_banner_and_active_tab(app, appearance);
             // Hide the vertical tab rail for simplified WASM views (notebooks, shared sessions, etc.)
@@ -26086,6 +26225,9 @@ impl View for Workspace {
             let mut outer_column = Flex::column();
             if tab_bar_mode == ShowTabBar::Stacked {
                 outer_column.add_child(self.render_tab_bar(self.tab_fixed_width, appearance, app));
+                if let Some(bar) = self.render_cli_agent_launcher_bar(app) {
+                    outer_column.add_child(bar);
+                }
             }
             let content = self.render_banner_and_active_tab(app, appearance);
             let panels_row = self.render_panels(app, Shrinkable::new(1.0, content).finish(), false);

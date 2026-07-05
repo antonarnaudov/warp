@@ -59,7 +59,7 @@ fn skill_row(name: &str, appearance: &Appearance) -> Box<dyn Element> {
     // measurement pass an unconstrained icon fills infinite height, which makes
     // the centered row paint at an infinite Y origin and panics.
     let icon = ConstrainedBox::new(
-        Icon::Stars
+        Icon::Dataflow02
             .to_warpui_icon(theme.nonactive_ui_text_color())
             .finish(),
     )

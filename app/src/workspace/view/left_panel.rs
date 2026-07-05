@@ -182,6 +182,7 @@ pub struct LeftPanelView {
     conversation_list_view: ViewHandle<ConversationListView>,
     ssh_hosts: Vec<String>,
     ssh_row_states: Vec<MouseStateHandle>,
+    ssh_add_button_state: MouseStateHandle,
     ssh_scroll_state: ClippedScrollStateHandle,
     installed_skills: Vec<String>,
     skills_scroll_state: ClippedScrollStateHandle,
@@ -354,6 +355,7 @@ impl LeftPanelView {
             conversation_list_view,
             ssh_hosts,
             ssh_row_states,
+            ssh_add_button_state: Default::default(),
             ssh_scroll_state: Default::default(),
             installed_skills,
             skills_scroll_state: Default::default(),
@@ -504,7 +506,7 @@ impl LeftPanelView {
             ToolPanelView::Skills => {
                 let tooltip_keybinding_names = vec![];
                 ToolbeltButtonConfig {
-                    icon: Icon::Stars,
+                    icon: Icon::Dataflow02,
                     active_icon: None,
                     tooltip_text: "Skills".to_string(),
                     action: LeftPanelAction::Skills,
@@ -773,9 +775,21 @@ impl LeftPanelView {
                     view.on_left_panel_focused(ctx);
                 });
             }
-            ToolPanelView::Ssh => {}
+            ToolPanelView::Ssh => self.refresh_ssh_hosts(ctx),
             ToolPanelView::Skills => {}
         }
+    }
+
+    /// Re-reads `~/.ssh/config` so hosts added since the panel was created show
+    /// up. Called every time the SSH panel is entered.
+    fn refresh_ssh_hosts(&mut self, ctx: &mut ViewContext<Self>) {
+        self.ssh_hosts = ssh_panel::read_ssh_hosts();
+        self.ssh_row_states = self
+            .ssh_hosts
+            .iter()
+            .map(|_| MouseStateHandle::default())
+            .collect();
+        ctx.notify();
     }
 
     #[cfg(not(feature = "local_fs"))]
@@ -1270,6 +1284,7 @@ impl View for LeftPanelView {
                 ssh_panel::render_ssh_content(
                     &self.ssh_hosts,
                     &self.ssh_row_states,
+                    &self.ssh_add_button_state,
                     &self.ssh_scroll_state,
                     appearance,
                 ),

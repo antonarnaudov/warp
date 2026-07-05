@@ -91,32 +91,69 @@ fn host_row(host: &str, mouse_state: MouseStateHandle, appearance: &Appearance) 
     .finish()
 }
 
-/// Renders the SSH panel's content: a list of hosts (each opens `ssh <host>` in
-/// a new terminal on click), or an empty hint. `row_states` must be at least as
-/// long as `hosts`.
+/// A clickable "Add host…" row that opens `~/.ssh/config` in an editor tab.
+fn add_host_row(mouse_state: MouseStateHandle, appearance: &Appearance) -> Box<dyn Element> {
+    let theme = appearance.theme();
+    let ui_font_family = appearance.ui_font_family();
+    let text_color = theme.nonactive_ui_text_color().into_solid();
+    let icon_fill = theme.nonactive_ui_text_color();
+    let hover_bg = theme.surface_2().into_solid();
+
+    Hoverable::new(mouse_state, move |state| {
+        let icon = ConstrainedBox::new(Icon::Plus.to_warpui_icon(icon_fill).finish())
+            .with_width(16.)
+            .with_height(16.)
+            .finish();
+        let label = Text::new_inline("Add host…".to_string(), ui_font_family, 12.)
+            .with_color(text_color)
+            .finish();
+        let row = Flex::row()
+            .with_cross_axis_alignment(CrossAxisAlignment::Center)
+            .with_main_axis_size(MainAxisSize::Max)
+            .with_spacing(8.)
+            .with_child(Container::new(icon).with_margin_left(6.).finish())
+            .with_child(label)
+            .finish();
+        let mut container = Container::new(row).with_vertical_padding(6.);
+        if state.is_hovered() {
+            container = container.with_background_color(hover_bg);
+        }
+        container.finish()
+    })
+    .with_cursor(Cursor::PointingHand)
+    .on_click(move |ctx, _, _| ctx.dispatch_typed_action(WorkspaceAction::OpenSshConfig))
+    .finish()
+}
+
+/// Renders the SSH panel's content: an "Add host…" row followed by a list of
+/// hosts (each opens `ssh <host>` in a new terminal on click). `row_states`
+/// must be at least as long as `hosts`.
 pub fn render_ssh_content(
     hosts: &[String],
     row_states: &[MouseStateHandle],
+    add_button_state: &MouseStateHandle,
     scroll_state: &ClippedScrollStateHandle,
     appearance: &Appearance,
 ) -> Box<dyn Element> {
     let theme = appearance.theme();
 
-    if hosts.is_empty() {
-        return Container::new(
-            Text::new_inline(
-                "No hosts in ~/.ssh/config yet.".to_string(),
-                appearance.ui_font_family(),
-                12.,
-            )
-            .with_color(theme.nonactive_ui_text_color().into_solid())
-            .finish(),
-        )
-        .with_uniform_padding(12.)
-        .finish();
-    }
-
     let mut column = Flex::column().with_main_axis_size(MainAxisSize::Min);
+    column.add_child(add_host_row(add_button_state.clone(), appearance));
+    if hosts.is_empty() {
+        column.add_child(
+            Container::new(
+                Text::new_inline(
+                    "No hosts in ~/.ssh/config yet.".to_string(),
+                    appearance.ui_font_family(),
+                    12.,
+                )
+                .with_color(theme.nonactive_ui_text_color().into_solid())
+                .finish(),
+            )
+            .with_uniform_padding(12.)
+            .finish(),
+        );
+    }
     for (i, host) in hosts.iter().enumerate() {
         let state = row_states.get(i).cloned().unwrap_or_default();
         column.add_child(host_row(host, state, appearance));

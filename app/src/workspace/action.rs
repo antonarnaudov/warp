@@ -856,6 +856,14 @@ pub enum WorkspaceAction {
     RestoreSettings,
     /// Opens a new terminal tab and connects to an `~/.ssh/config` host via `ssh`.
     ConnectSsh { host: String },
+    /// Opens `~/.ssh/config` in a code editor tab (creating it if missing) so
+    /// the user can add/manage SSH hosts.
+    OpenSshConfig,
+    /// Opens a new terminal tab and launches the given third-party CLI agent
+    /// (e.g. `claude`, `codex`) by running its command in a fresh shell.
+    LaunchCliAgent {
+        agent: crate::terminal::cli_agent::CLIAgent,
+    },
     /// Opens a new agent session to fix settings.toml errors using the modify-settings skill.
     FixSettingsWithOz {
         error_description: String,
@@ -1178,6 +1186,8 @@ impl WorkspaceAction {
             | BackUpSettings
             | RestoreSettings
             | ConnectSsh { .. }
+            | OpenSshConfig
+            | LaunchCliAgent { .. }
             | FixSettingsWithOz { .. }
             | OpenLocalToCloudHandoffPane { .. }
             | AutoHandoffActiveAgentToCloud { .. }

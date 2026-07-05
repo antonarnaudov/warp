@@ -178,6 +178,17 @@ impl CLIAgent {
         }
     }
 
+    /// The binary name to invoke when launching this agent from the CLI-agent
+    /// launcher bar. Differs from [`command_prefix`](Self::command_prefix) only
+    /// for Cursor, whose installed binary is `cursor-agent` (the bare `agent`
+    /// prefix is used only for in-terminal detection).
+    pub fn launch_command(&self) -> &'static str {
+        match self {
+            CLIAgent::CursorCli => "cursor-agent",
+            other => other.command_prefix(),
+        }
+    }
+
     /// Serialized version of the CLIAgent name (e.g. "Claude", "Gemini"). Used for the
     /// session-sharing protocol's opaque `cli_agent` string field.
     pub fn to_serialized_name(&self) -> String {
