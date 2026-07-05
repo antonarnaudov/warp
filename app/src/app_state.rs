@@ -315,6 +315,7 @@ pub enum LeftPanelDisplayedTab {
     ConversationListView,
     Ssh,
     Skills,
+    Config,
 }
 
 impl From<ToolPanelView> for LeftPanelDisplayedTab {
@@ -326,6 +327,7 @@ impl From<ToolPanelView> for LeftPanelDisplayedTab {
             ToolPanelView::ConversationListView => LeftPanelDisplayedTab::ConversationListView,
             ToolPanelView::Ssh => LeftPanelDisplayedTab::Ssh,
             ToolPanelView::Skills => LeftPanelDisplayedTab::Skills,
+            ToolPanelView::Config => LeftPanelDisplayedTab::Config,
         }
     }
 }

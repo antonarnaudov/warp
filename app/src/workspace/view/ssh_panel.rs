@@ -62,7 +62,7 @@ fn host_row(host: &str, mouse_state: MouseStateHandle, appearance: &Appearance) 
     Hoverable::new(mouse_state, move |state| {
         // Fixed icon size: an unconstrained icon fills the scroll's infinite
         // measurement height and makes the centered row paint at infinite Y.
-        let icon = ConstrainedBox::new(Icon::Terminal.to_warpui_icon(icon_fill).finish())
+        let icon = ConstrainedBox::new(Icon::Globe.to_warpui_icon(icon_fill).finish())
             .with_width(16.)
             .with_height(16.)
             .finish();

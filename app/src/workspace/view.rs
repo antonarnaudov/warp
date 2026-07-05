@@ -11,6 +11,7 @@ pub mod global_search;
 pub(crate) mod launch_modal;
 pub(crate) mod left_panel;
 pub(crate) mod onboarding;
+pub(crate) mod config_panel;
 pub(crate) mod skills_panel;
 pub(crate) mod ssh_panel;
 pub(crate) mod openwarp_launch_modal;
@@ -4153,6 +4154,7 @@ impl Workspace {
                 LeftPanelDisplayedTab::ConversationListView => ToolPanelView::ConversationListView,
                 LeftPanelDisplayedTab::Ssh => ToolPanelView::Ssh,
                 LeftPanelDisplayedTab::Skills => ToolPanelView::Skills,
+                LeftPanelDisplayedTab::Config => ToolPanelView::Config,
             };
             lp.restore_active_view_from_snapshot(active_view, ctx);
             lp.set_active_pane_group(pane_group.clone(), &self.working_directories_model, ctx);
@@ -20104,6 +20106,7 @@ impl Workspace {
                         ToolPanelView::ConversationListView => "Agent conversations",
                         ToolPanelView::Ssh => "SSH hosts",
                         ToolPanelView::Skills => "Skills",
+                        ToolPanelView::Config => "Config",
                     }
                 } else {
                     "Tools panel"
@@ -20160,6 +20163,7 @@ impl Workspace {
                 ToolPanelView::ConversationListView => "Agent conversations",
                 ToolPanelView::Ssh => "SSH hosts",
                 ToolPanelView::Skills => "Skills",
+                ToolPanelView::Config => "Config",
             }
         } else {
             "Tools panel"
@@ -23441,6 +23445,8 @@ impl Workspace {
         views.push(ToolPanelView::Ssh);
         // Uncaged: always offer the Skills panel (lists installed skills; local only).
         views.push(ToolPanelView::Skills);
+        // Uncaged: always offer the Config panel (lists config files; local only).
+        views.push(ToolPanelView::Config);
         views
     }
 
@@ -23882,6 +23888,13 @@ impl TypedActionView for Workspace {
                             terminal_view.execute_command_or_set_pending(command, ctx);
                         });
                     }
+                }
+            }
+            OpenConfigFile { path } => {
+                if path.is_dir() {
+                    crate::settings_backup::reveal(path);
+                } else {
+                    self.add_tab_for_code_file(path.clone(), None, ctx);
                 }
             }
             OpenSshConfig => {

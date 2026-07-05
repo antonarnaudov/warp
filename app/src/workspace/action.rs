@@ -864,6 +864,11 @@ pub enum WorkspaceAction {
     LaunchCliAgent {
         agent: crate::terminal::cli_agent::CLIAgent,
     },
+    /// Opens a config file/dir from the Config panel: files open in an editor
+    /// tab, directories are revealed in the file manager.
+    OpenConfigFile {
+        path: std::path::PathBuf,
+    },
     /// Opens a new agent session to fix settings.toml errors using the modify-settings skill.
     FixSettingsWithOz {
         error_description: String,
@@ -1188,6 +1193,7 @@ impl WorkspaceAction {
             | ConnectSsh { .. }
             | OpenSshConfig
             | LaunchCliAgent { .. }
+            | OpenConfigFile { .. }
             | FixSettingsWithOz { .. }
             | OpenLocalToCloudHandoffPane { .. }
             | AutoHandoffActiveAgentToCloud { .. }

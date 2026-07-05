@@ -28,6 +28,7 @@ use crate::coding_panel_enablement_state::CodingPanelEnablementState;
 use crate::drive::panel::{
     DrivePanel, DrivePanelEvent, MAX_SIDEBAR_WIDTH_RATIO, MIN_SIDEBAR_WIDTH,
 };
+use super::config_panel;
 use super::skills_panel;
 use super::ssh_panel;
 use crate::pane_group::pane::view::header::components::HEADER_EDGE_PADDING;
@@ -74,6 +75,7 @@ struct MouseStateHandles {
     warp_drive_button: MouseStateHandle,
     ssh_button: MouseStateHandle,
     skills_button: MouseStateHandle,
+    config_button: MouseStateHandle,
 }
 
 #[derive(Clone, Debug)]
@@ -84,6 +86,7 @@ pub enum LeftPanelAction {
     ConversationListView,
     Ssh,
     Skills,
+    Config,
 }
 
 #[allow(clippy::large_enum_variant)]
@@ -113,6 +116,7 @@ pub enum ToolPanelView {
     ConversationListView,
     Ssh,
     Skills,
+    Config,
 }
 
 /// Encapsulates the active view state to enforce that all mutations go through
@@ -186,6 +190,10 @@ pub struct LeftPanelView {
     ssh_scroll_state: ClippedScrollStateHandle,
     installed_skills: Vec<String>,
     skills_scroll_state: ClippedScrollStateHandle,
+    config_entries: Vec<config_panel::ConfigEntry>,
+    config_row_states: Vec<MouseStateHandle>,
+    config_action_states: [MouseStateHandle; 2],
+    config_scroll_state: ClippedScrollStateHandle,
     active_view: active_view_state::ActiveViewState,
     toolbelt_buttons: Vec<ToolbeltButtonConfig>,
     active_pane_group: Option<WeakViewHandle<PaneGroup>>,
@@ -347,6 +355,12 @@ impl LeftPanelView {
 
         let installed_skills = skills_panel::read_installed_skills();
 
+        let config_entries = config_panel::read_config_entries();
+        let config_row_states = config_entries
+            .iter()
+            .map(|_| MouseStateHandle::default())
+            .collect();
+
         let mut view = Self {
             resizable_state_handle,
             mouse_state_handles: Default::default(),
@@ -359,6 +373,10 @@ impl LeftPanelView {
             ssh_scroll_state: Default::default(),
             installed_skills,
             skills_scroll_state: Default::default(),
+            config_entries,
+            config_row_states,
+            config_action_states: Default::default(),
+            config_scroll_state: Default::default(),
             active_view: active_view_state::new(active_view),
             toolbelt_buttons,
             active_pane_group: None,
@@ -494,7 +512,7 @@ impl LeftPanelView {
             ToolPanelView::Ssh => {
                 let tooltip_keybinding_names = vec![];
                 ToolbeltButtonConfig {
-                    icon: Icon::Terminal,
+                    icon: Icon::Globe,
                     active_icon: None,
                     tooltip_text: "SSH hosts".to_string(),
                     action: LeftPanelAction::Ssh,
@@ -510,6 +528,18 @@ impl LeftPanelView {
                     active_icon: None,
                     tooltip_text: "Skills".to_string(),
                     action: LeftPanelAction::Skills,
+                    render_with_active_state: false,
+                    tooltip_keybinding: toolbelt_tooltip_keybinding(&tooltip_keybinding_names, ctx),
+                    tooltip_keybinding_names,
+                }
+            }
+            ToolPanelView::Config => {
+                let tooltip_keybinding_names = vec![];
+                ToolbeltButtonConfig {
+                    icon: Icon::Gear,
+                    active_icon: None,
+                    tooltip_text: "Config".to_string(),
+                    action: LeftPanelAction::Config,
                     render_with_active_state: false,
                     tooltip_keybinding: toolbelt_tooltip_keybinding(&tooltip_keybinding_names, ctx),
                     tooltip_keybinding_names,
@@ -777,6 +807,7 @@ impl LeftPanelView {
             }
             ToolPanelView::Ssh => self.refresh_ssh_hosts(ctx),
             ToolPanelView::Skills => {}
+            ToolPanelView::Config => self.refresh_config_entries(ctx),
         }
     }
 
@@ -786,6 +817,18 @@ impl LeftPanelView {
         self.ssh_hosts = ssh_panel::read_ssh_hosts();
         self.ssh_row_states = self
             .ssh_hosts
+            .iter()
+            .map(|_| MouseStateHandle::default())
+            .collect();
+        ctx.notify();
+    }
+
+    /// Re-reads the config items on disk (e.g. after a restore). Called every
+    /// time the Config panel is entered.
+    fn refresh_config_entries(&mut self, ctx: &mut ViewContext<Self>) {
+        self.config_entries = config_panel::read_config_entries();
+        self.config_row_states = self
+            .config_entries
             .iter()
             .map(|_| MouseStateHandle::default())
             .collect();
@@ -957,6 +1000,7 @@ impl LeftPanelView {
                 }
                 LeftPanelAction::Ssh => self.active_view.get() == ToolPanelView::Ssh,
                 LeftPanelAction::Skills => self.active_view.get() == ToolPanelView::Skills,
+                LeftPanelAction::Config => self.active_view.get() == ToolPanelView::Config,
             };
         }
     }
@@ -1104,6 +1148,9 @@ impl LeftPanelView {
             LeftPanelAction::Skills => {
                 active_view_state::set(self, ToolPanelView::Skills, ctx);
             }
+            LeftPanelAction::Config => {
+                active_view_state::set(self, ToolPanelView::Config, ctx);
+            }
         }
     }
 
@@ -1205,6 +1252,7 @@ impl View for LeftPanelView {
                 ToolPanelView::ConversationListView => ctx.focus(&self.conversation_list_view),
                 ToolPanelView::Ssh => {}
                 ToolPanelView::Skills => {}
+                ToolPanelView::Config => {}
             }
         }
     }
@@ -1221,6 +1269,7 @@ impl View for LeftPanelView {
             self.mouse_state_handles.warp_drive_button.clone(),
             self.mouse_state_handles.ssh_button.clone(),
             self.mouse_state_handles.skills_button.clone(),
+            self.mouse_state_handles.config_button.clone(),
         ];
 
         // If there is only one button in the toolbelt row,
@@ -1295,6 +1344,17 @@ impl View for LeftPanelView {
                 skills_panel::render_skills_content(
                     &self.installed_skills,
                     &self.skills_scroll_state,
+                    appearance,
+                ),
+            )
+            .finish(),
+            ToolPanelView::Config => Shrinkable::new(
+                1.0,
+                config_panel::render_config_content(
+                    &self.config_entries,
+                    &self.config_row_states,
+                    &self.config_action_states,
+                    &self.config_scroll_state,
                     appearance,
                 ),
             )
