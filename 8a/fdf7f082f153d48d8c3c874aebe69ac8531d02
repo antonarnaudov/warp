@@ -1,0 +1,26 @@
+README.md
+  s_77c4875a77399f::t_4a39f7fb479b10 89-90
+  s_77c4875a77399f::t_96f3defa7274ed 73-76
+docs/migrate-from-warp.md
+  s_77c4875a77399f::t_32878b646a6e42 1-78
+MODIFYING.md
+  s_77c4875a77399f::t_9805e9f0f60872 1-269
+DIRECTION.md
+  s_77c4875a77399f::t_64c18efb75d466 1-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "8afdf7f082f153d48d8c3c874aebe69ac8531d02",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
