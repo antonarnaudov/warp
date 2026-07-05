@@ -1,0 +1,23 @@
+app/src/settings_view/about_page.rs
+  s_77c4875a77399f::t_7f32e32502a1d2 67,69
+app/assets/bundled/svg/uncaged-logo-dark-title.svg
+  s_77c4875a77399f::t_df611464e5dcdb 2-7,9
+app/assets/bundled/svg/uncaged-logo-light-title.svg
+  s_77c4875a77399f::t_35c7e7eac98fc6 2-7,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "1fb52554a0466a92903fd6c4e8a98f9eb1baa7ef",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
