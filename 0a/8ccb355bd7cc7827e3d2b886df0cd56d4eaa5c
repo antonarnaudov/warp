@@ -1,0 +1,75 @@
+app/src/workspace/view/left_panel.rs
+  s_3e4cc0ba3e0ede::t_2c15ce898c1942 489
+  s_3e4cc0ba3e0ede::t_71905005f14854 195
+README.md
+  s_3e4cc0ba3e0ede::t_f6d91b2c9b73fc 62
+app/src/workspace/view.rs
+  s_3e4cc0ba3e0ede::t_f2fdb026607c36 10571-10643
+  s_3e4cc0ba3e0ede::t_39ae97a3351358 23929-23934
+  s_3e4cc0ba3e0ede::t_2c15ce898c1942 20178,20235
+DIRECTION.md
+  s_3e4cc0ba3e0ede::t_6f44e1a7970472 131,133-138
+  s_3e4cc0ba3e0ede::t_acd4b04439362a 112-113
+SECURITY.md
+  s_3e4cc0ba3e0ede::t_f6d91b2c9b73fc 11
+app/src/workspace/action.rs
+  s_3e4cc0ba3e0ede::t_16e755030cb918 857-862
+  s_3e4cc0ba3e0ede::t_f39ee3e5e8fb12 1199-1200
+app/src/drive/index.rs
+  s_3e4cc0ba3e0ede::t_2c15ce898c1942 100,3960
+  s_3e4cc0ba3e0ede::t_504131b1c708d7 947-951
+  s_3e4cc0ba3e0ede::t_4338522fdffb5d 649-653
+app/src/cloud_object/model/persistence.rs
+  s_3e4cc0ba3e0ede::t_3cccb45a0b0dc4 2,10
+  s_3e4cc0ba3e0ede::t_0769adf41aa3c9 117-124,138-142,147,151-162
+  s_3e4cc0ba3e0ede::t_1c03a7537fa5b9 1847-1849
+  s_3e4cc0ba3e0ede::t_2a38ba3fb0b416 163
+CODE_OF_CONDUCT.md
+  s_3e4cc0ba3e0ede::t_d9607ac213fc1d 39
+app/src/drive/settings.rs
+  s_3e4cc0ba3e0ede::t_d6688ab481cbe1 39-40,43
+app/src/workspace/view/config_panel.rs
+  s_3e4cc0ba3e0ede::t_57707ea14a674b 98
+  s_3e4cc0ba3e0ede::t_c61f8e3682015b 132-145
+app/assets/bundled/svg/uncaged-logo-dark-title.svg
+  s_3e4cc0ba3e0ede::t_e24a232ab0391b 2-9,11
+CONTRIBUTING.md
+  s_3e4cc0ba3e0ede::t_f6d91b2c9b73fc 24,138
+app/src/gist_sync.rs
+  s_3e4cc0ba3e0ede::t_5c81c2e94c79b2 151,153-159
+  s_3e4cc0ba3e0ede::t_59d699be78056a 22-26
+  s_3e4cc0ba3e0ede::t_bbd8f5846cf3f6 14
+  s_3e4cc0ba3e0ede::t_2cb3dcfbfaec02 212-213,215,218-223
+  s_3e4cc0ba3e0ede::t_19a85c25a41fb2 1-13,15-21,27-150,152,160-211,214,216-217,224-279
+app/src/workspaces/user_workspaces.rs
+  s_3e4cc0ba3e0ede::t_8a178406e74525 710-715,719-729
+  s_3e4cc0ba3e0ede::t_d68e89229e55d8 18
+  s_3e4cc0ba3e0ede::t_49c6cfca497191 751-754
+app/src/lib.rs
+  s_3e4cc0ba3e0ede::t_2cebcd5520f398 46
+RELEASING.md
+  s_3e4cc0ba3e0ede::t_f6d91b2c9b73fc 101
+app/assets/bundled/svg/uncaged-logo-light-title.svg
+  s_3e4cc0ba3e0ede::t_31265db28a89fc 2-9,11
+app/src/brand.rs
+  s_3e4cc0ba3e0ede::t_5f2a04ae512496 27-39
+  s_3e4cc0ba3e0ede::t_1f9d72c4871d37 47
+FAQ.md
+  s_3e4cc0ba3e0ede::t_f6d91b2c9b73fc 52,56,94,99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "0a8ccb355bd7cc7827e3d2b886df0cd56d4eaa5c",
+  "prompts": {},
+  "sessions": {
+    "s_3e4cc0ba3e0ede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e772dcd-0cc7-45ef-b232-59d0e8d0d1c9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
