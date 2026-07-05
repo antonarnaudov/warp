@@ -10568,6 +10568,79 @@ impl Workspace {
         );
     }
 
+    /// Push the portable config + Drive bundle to a private GitHub gist via the
+    /// system `gh` CLI (opt-in; no token stored — `gh` owns the credential).
+    /// Captures the shell's interactive PATH so a GUI-launched app finds a
+    /// Homebrew `gh`. Shows a toast with the gist URL on success, or an
+    /// actionable error message on failure.
+    fn push_config_to_gist(&mut self, ctx: &mut ViewContext<Self>) {
+        #[cfg(feature = "local_tty")]
+        let path_future = crate::terminal::local_shell::LocalShellState::handle(ctx)
+            .update(ctx, |shell_state, ctx| {
+                shell_state.get_interactive_path_env_var(ctx)
+            });
+        #[cfg(not(feature = "local_tty"))]
+        let path_future = futures::future::ready(None);
+
+        ctx.spawn(
+            async move {
+                let path_env = path_future.await;
+                crate::gist_sync::push(path_env.as_deref()).await
+            },
+            |view, result, ctx| {
+                view.toast_stack.update(ctx, |toast_stack, ctx| {
+                    let toast = match result {
+                        Ok(url) => DismissibleToast::success(
+                            "Config synced to your private gist.".to_string(),
+                        )
+                        .with_link(
+                            ToastLink::new("Open gist".to_string()).with_href(url),
+                        ),
+                        Err(e) => {
+                            log::error!("gist sync (push) failed: {e:#}");
+                            DismissibleToast::error(format!("{e}"))
+                        }
+                    };
+                    toast_stack.add_persistent_toast(toast, ctx);
+                });
+            },
+        );
+    }
+
+    /// Pull the portable config + Drive bundle from the stored private gist and
+    /// import it (validates + snapshots + extracts). Shows a toast on success or
+    /// an actionable error on failure.
+    fn pull_config_from_gist(&mut self, ctx: &mut ViewContext<Self>) {
+        #[cfg(feature = "local_tty")]
+        let path_future = crate::terminal::local_shell::LocalShellState::handle(ctx)
+            .update(ctx, |shell_state, ctx| {
+                shell_state.get_interactive_path_env_var(ctx)
+            });
+        #[cfg(not(feature = "local_tty"))]
+        let path_future = futures::future::ready(None);
+
+        ctx.spawn(
+            async move {
+                let path_env = path_future.await;
+                crate::gist_sync::pull(path_env.as_deref()).await
+            },
+            |view, result, ctx| {
+                view.toast_stack.update(ctx, |toast_stack, ctx| {
+                    let toast = match result {
+                        Ok(()) => DismissibleToast::success(
+                            "Config restored from your private gist.".to_string(),
+                        ),
+                        Err(e) => {
+                            log::error!("gist sync (pull) failed: {e:#}");
+                            DismissibleToast::error(format!("{e}"))
+                        }
+                    };
+                    toast_stack.add_persistent_toast(toast, ctx);
+                });
+            },
+        );
+    }
+
     fn open_repo_picker_for_tab_config_modal(
         &mut self,
         param_index: usize,
@@ -20102,7 +20175,7 @@ impl Workspace {
                     {
                         ToolPanelView::ProjectExplorer => "Project explorer",
                         ToolPanelView::GlobalSearch { .. } => "Global search",
-                        ToolPanelView::WarpDrive => "Warp Drive",
+                        ToolPanelView::WarpDrive => "Drive",
                         ToolPanelView::ConversationListView => "Agent conversations",
                         ToolPanelView::Ssh => "SSH hosts",
                         ToolPanelView::Skills => "Skills",
@@ -20159,7 +20232,7 @@ impl Workspace {
             {
                 ToolPanelView::ProjectExplorer => "Project explorer",
                 ToolPanelView::GlobalSearch { .. } => "Global search",
-                ToolPanelView::WarpDrive => "Warp Drive",
+                ToolPanelView::WarpDrive => "Drive",
                 ToolPanelView::ConversationListView => "Agent conversations",
                 ToolPanelView::Ssh => "SSH hosts",
                 ToolPanelView::Skills => "Skills",
@@ -23852,6 +23925,12 @@ impl TypedActionView for Workspace {
             }
             RestoreSettings => {
                 self.restore_settings(ctx);
+            }
+            PushConfigToGist => {
+                self.push_config_to_gist(ctx);
+            }
+            PullConfigFromGist => {
+                self.pull_config_from_gist(ctx);
             }
             ConnectSsh { host } => {
                 // Open a fresh terminal tab and run `ssh <host>`. The new tab's

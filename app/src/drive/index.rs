@@ -97,7 +97,7 @@ use crate::workspaces::user_workspaces::UserWorkspaces;
 use crate::workspaces::workspace::WorkspaceUid;
 use crate::{report_if_error, send_telemetry_from_ctx, ObjectActions};
 
-const WARP_DRIVE_TITLE: &str = "Warp Drive";
+const WARP_DRIVE_TITLE: &str = "Drive";
 
 // Team zero state consts
 const HINT_HORIZONTAL_PADDING: f32 = 18.;
@@ -646,7 +646,11 @@ impl DriveIndex {
             .map(|space| DriveIndexSection::Space(*space))
             .collect::<Vec<_>>();
 
-        if !user_workspaces.as_ref(ctx).has_teams() {
+        // Uncaged (Oss) is account-free and has no teams — the Drive is a purely
+        // local, personal store, so never surface the Create/Join team sections.
+        let teams_supported = warp_core::channel::ChannelState::channel()
+            != warp_core::channel::Channel::Oss;
+        if teams_supported && !user_workspaces.as_ref(ctx).has_teams() {
             if user_workspaces
                 .as_ref(ctx)
                 .total_teammates_in_joinable_teams()
@@ -940,8 +944,11 @@ impl DriveIndex {
 
         let sorting_choice = *WarpDriveSettings::as_ref(ctx).sorting_choice.value();
 
-        // Hide Uncaged Drive loading icon once initial load is complete
-        let initial_load_complete = UpdateManager::as_ref(ctx).initial_load_complete();
+        // Hide Uncaged Drive loading icon once initial load is complete.
+        // Uncaged is account-free: the server-driven UpdateManager initial load
+        // never fires when logged out, so we wait on CloudModel's local-restore
+        // signal (satisfied right after the local sqlite restore) instead.
+        let initial_load_complete = CloudModel::as_ref(ctx).initial_load_complete();
         ctx.spawn(initial_load_complete, |me, _, ctx| {
             me.show_warp_drive_loading_icon = false;
             me.initialize_section_states(ctx);
@@ -3950,7 +3957,7 @@ impl DriveIndex {
             .with_cross_axis_alignment(CrossAxisAlignment::Start)
             .with_main_axis_alignment(MainAxisAlignment::SpaceBetween)
             .with_child(
-                Text::new_inline("Warp Drive".to_string(), appearance.ui_font_family(), 14.)
+                Text::new_inline("Drive".to_string(), appearance.ui_font_family(), 14.)
                     .with_color(theme.main_text_color(background_color).into())
                     .with_style(Properties {
                         weight: warpui::fonts::Weight::Bold,

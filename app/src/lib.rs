@@ -43,6 +43,7 @@ mod external_secrets;
 #[cfg(target_family = "wasm")]
 mod font_fallback;
 mod settings_backup;
+mod gist_sync;
 mod global_resource_handles;
 mod gpu_state;
 mod input_classifier;

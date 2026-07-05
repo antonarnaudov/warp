@@ -109,9 +109,8 @@ confidence we'll ever get. They arrived at the same answers on:
    that an unattended session can't approve.*
 2. **Give `HOME_URL` a real destination + fix the ~194 in-app links.**
    *(release-blocking, but pending your call)* Every "docs/issues/source" link in
-   the app points at the non-existent `uncaged-terminal/uncaged`. This is gated on
-   the repo-identity decision below — one `brand.rs` constant + a sweep once the
-   slug is chosen.
+   the app now points at the canonical `getuncaged/uncaged`. The repo-identity
+   decision below is resolved — one `brand.rs` constant + a sweep of stale links.
 3. **Cross-platform release pipeline (CI).** Prebuilt dmg (arm64+intel), deb, rpm,
    AppImage, Windows, tarballs via GitHub Actions with SHA-pinned actions. Keep
    the Developer-ID/notarize path behind an env-secret flag; ship ad-hoc by
@@ -129,15 +128,14 @@ confidence we'll ever get. They arrived at the same answers on:
 
 ---
 
-## The one open decision that's yours: repo identity
+## Repo identity: decided
 
-The product is "Uncaged" everywhere internally, but the repo is still
-`antonarnaudov/warp` (a GitHub fork of `warpdotdev/warp`), and the app's ~194
-links point at a phantom `uncaged-terminal/uncaged`. Recommendation stands:
-converge on one real slug (an org like `uncaged-terminal/uncaged`, or
-`antonarnaudov/uncaged`), detach from the fork network, keep attribution in
-NOTICE/README. Once you pick, items 2 above is a mechanical sweep. I did not
-choose for you or push anything.
+The product is "Uncaged" everywhere, and the repo identity is now settled:
+the canonical slug is `getuncaged/uncaged` under the `github.com/getuncaged`
+org, on the `getuncaged.dev` domain. The app's in-app links and `brand.rs`
+point at this real slug; what remains is detaching from the `warpdotdev/warp`
+fork network and keeping upstream attribution in NOTICE/README. Item 2 above is
+now a mechanical sweep of any stale links.
 
 ---
 

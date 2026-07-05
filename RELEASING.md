@@ -98,7 +98,7 @@ Confirm on a clean profile (`~/.uncaged/` absent or renamed):
 ## 4. Distribute
 
 Attach `Uncaged.dmg` to a GitHub Release on
-<https://github.com/antonarnaudov/warp/releases> for the tag from step 1.
+<https://github.com/getuncaged/uncaged/releases> for the tag from step 1.
 
 Because the app is ad-hoc signed (no Apple Developer ID), macOS Gatekeeper marks
 it as quarantined on download. Tell users to clear it once after dragging the app

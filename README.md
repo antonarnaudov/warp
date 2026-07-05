@@ -59,7 +59,7 @@ recommended local models.
 ## Install
 
 **Download** — grab the latest `Uncaged.dmg` from the
-[Releases](https://github.com/antonarnaudov/warp/releases) page, open it, and drag
+[Releases](https://github.com/getuncaged/uncaged/releases) page, open it, and drag
 Uncaged into Applications.
 
 Because Uncaged is an independent fork without an Apple Developer ID, the app is

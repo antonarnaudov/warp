@@ -95,7 +95,7 @@ fn action_row(
 pub fn render_config_content(
     entries: &[ConfigEntry],
     row_states: &[MouseStateHandle],
-    action_states: &[MouseStateHandle; 2],
+    action_states: &[MouseStateHandle; 4],
     scroll_state: &ClippedScrollStateHandle,
     appearance: &Appearance,
 ) -> Box<dyn Element> {
@@ -127,6 +127,20 @@ pub fn render_config_content(
         "Restore config…",
         WorkspaceAction::RestoreSettings,
         action_states[1].clone(),
+        appearance,
+    ));
+    column.add_child(action_row(
+        Icon::UploadCloud,
+        "Sync to gist…",
+        WorkspaceAction::PushConfigToGist,
+        action_states[2].clone(),
+        appearance,
+    ));
+    column.add_child(action_row(
+        Icon::CloudOffline,
+        "Restore from gist…",
+        WorkspaceAction::PullConfigFromGist,
+        action_states[3].clone(),
         appearance,
     ));
 

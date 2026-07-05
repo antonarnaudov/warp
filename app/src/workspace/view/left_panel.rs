@@ -192,7 +192,7 @@ pub struct LeftPanelView {
     skills_scroll_state: ClippedScrollStateHandle,
     config_entries: Vec<config_panel::ConfigEntry>,
     config_row_states: Vec<MouseStateHandle>,
-    config_action_states: [MouseStateHandle; 2],
+    config_action_states: [MouseStateHandle; 4],
     config_scroll_state: ClippedScrollStateHandle,
     active_view: active_view_state::ActiveViewState,
     toolbelt_buttons: Vec<ToolbeltButtonConfig>,
@@ -486,7 +486,7 @@ impl LeftPanelView {
                 ToolbeltButtonConfig {
                     icon: Icon::WarpDrive,
                     active_icon: None,
-                    tooltip_text: "Warp Drive".to_string(),
+                    tooltip_text: "Drive".to_string(),
                     action: LeftPanelAction::WarpDrive,
                     render_with_active_state: false,
                     tooltip_keybinding: toolbelt_tooltip_keybinding(&tooltip_keybinding_names, ctx),

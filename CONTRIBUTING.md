@@ -21,7 +21,7 @@ Uncaged is an independent community fork. There is no company behind it, no CLA 
 
 ## Filing a Good Issue
 
-Search [existing issues](https://github.com/antonarnaudov/warp/issues) before filing to avoid duplicates. Use the issue templates when filing.
+Search [existing issues](https://github.com/getuncaged/uncaged/issues) before filing to avoid duplicates. Use the issue templates when filing.
 
 ### Bug reports
 
@@ -135,4 +135,4 @@ See [`SECURITY.md`](SECURITY.md) for the security disclosure policy and private 
 ## Getting Help
 
 - Browse [AGENTS.md](AGENTS.md) for the engineering guide and build setup.
-- Open a [GitHub issue](https://github.com/antonarnaudov/warp/issues) for bugs or feature requests.
+- Open a [GitHub issue](https://github.com/getuncaged/uncaged/issues) for bugs or feature requests.

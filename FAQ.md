@@ -49,11 +49,11 @@ You can then open the app normally.
 
 ### How do I contribute?
 
-Start with a GitHub issue on [the Uncaged repository](https://github.com/antonarnaudov/warp/issues). Bug reports can go straight to a code PR once they are actionable; feature requests are best discussed on an issue first, and larger changes benefit from a short spec PR before code is written. The full flow is documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+Start with a GitHub issue on [the Uncaged repository](https://github.com/getuncaged/uncaged/issues). Bug reports can go straight to a code PR once they are actionable; feature requests are best discussed on an issue first, and larger changes benefit from a short spec PR before code is written. The full flow is documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### How do I file a good bug report or feature request?
 
-Use the [issue templates](https://github.com/antonarnaudov/warp/issues/new/choose). For bugs, include reproduction steps, expected vs. actual behavior, your Uncaged version (`Settings → About`), and OS. For features, describe the user-facing problem before proposing an implementation.
+Use the [issue templates](https://github.com/getuncaged/uncaged/issues/new/choose). For bugs, include reproduction steps, expected vs. actual behavior, your Uncaged version (`Settings → About`), and OS. For features, describe the user-facing problem before proposing an implementation.
 
 ### Why do larger changes benefit from a spec PR before code?
 
@@ -91,9 +91,9 @@ Yes — that's what AGPL is for. The license prevents fully-proprietary relaunch
 
 ### Where do I get help?
 
-- [GitHub Issues](https://github.com/antonarnaudov/warp/issues) for bug reports and feature requests.
+- [GitHub Issues](https://github.com/getuncaged/uncaged/issues) for bug reports and feature requests.
 - [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for build setup and the contribution flow.
 
 ### How do I report a security vulnerability?
 
-Please don't open a public GitHub issue. See [SECURITY.md](SECURITY.md) — report privately by opening a [GitHub Security Advisory](https://github.com/antonarnaudov/warp/security/advisories/new) on the Uncaged repository.
+Please don't open a public GitHub issue. See [SECURITY.md](SECURITY.md) — report privately by opening a [GitHub Security Advisory](https://github.com/getuncaged/uncaged/security/advisories/new) on the Uncaged repository.

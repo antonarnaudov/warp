@@ -854,6 +854,12 @@ pub enum WorkspaceAction {
     BackUpSettings,
     /// Restores portable settings from a chosen backup archive.
     RestoreSettings,
+    /// Pushes the portable config + Drive bundle to a private GitHub gist via
+    /// the system `gh` CLI (user-initiated, opt-in; no token stored).
+    PushConfigToGist,
+    /// Pulls the portable config + Drive bundle from the stored private gist and
+    /// imports it (validates + snapshots + extracts).
+    PullConfigFromGist,
     /// Opens a new terminal tab and connects to an `~/.ssh/config` host via `ssh`.
     ConnectSsh { host: String },
     /// Opens `~/.ssh/config` in a code editor tab (creating it if missing) so
@@ -1190,6 +1196,8 @@ impl WorkspaceAction {
             | OpenSettingsFile
             | BackUpSettings
             | RestoreSettings
+            | PushConfigToGist
+            | PullConfigFromGist
             | ConnectSsh { .. }
             | OpenSshConfig
             | LaunchCliAgent { .. }

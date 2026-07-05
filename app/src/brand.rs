@@ -24,7 +24,19 @@ pub const NAME: &str = "Uncaged";
 pub const NAME_LOWER: &str = "uncaged";
 
 /// One-line description of what the product is.
-pub const TAGLINE: &str = "A free, account-free terminal — powered by your own model.";
+pub const TAGLINE: &str = "No account. No cloud. No cage.";
+
+/// The secondary line — what you get in exchange.
+pub const SUBLINE: &str = "Your terminal. Your models. Uncaged.";
+
+/// Primary domain (docs, marketing, downloads).
+pub const DOMAIN: &str = "getuncaged.dev";
+
+/// The project homepage on the web.
+pub const WEBSITE_URL: &str = "https://getuncaged.dev";
+
+/// The GitHub organization that owns the project.
+pub const GITHUB_ORG: &str = "github.com/getuncaged";
 
 /// Builds a repository URL from a path/fragment suffix at compile time. This is
 /// the ONE place the repo base lives — a fork changes this single literal and
@@ -32,7 +44,7 @@ pub const TAGLINE: &str = "A free, account-free terminal — powered by your own
 /// the codebase should hard-code the repo URL; reach for the constants below.
 macro_rules! repo_url {
     ($suffix:literal) => {
-        concat!("https://github.com/uncaged-terminal/uncaged", $suffix)
+        concat!("https://github.com/getuncaged/uncaged", $suffix)
     };
 }
 

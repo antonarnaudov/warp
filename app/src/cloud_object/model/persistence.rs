@@ -1,4 +1,5 @@
 use std::collections::{HashMap, HashSet};
+use std::future::Future;
 use std::sync::mpsc::SyncSender;
 
 use chrono::{DateTime, Duration, Utc};
@@ -6,6 +7,7 @@ use itertools::Itertools;
 use rand::Rng;
 use warp_core::features::FeatureFlag;
 use warp_graphql::scalars::time::ServerTimestamp;
+use warp_util::sync::Condition;
 use warpui::{AppContext, Entity, ModelContext, SingletonEntity};
 
 use super::generic_string_model::GenericStringObjectId;
@@ -112,6 +114,14 @@ pub struct CloudModel {
     model_event_sender: Option<SyncSender<ModelEvent>>,
 
     time_of_next_force_refresh: Option<DateTime<Utc>>,
+
+    /// Signals that the initial local load of cached objects is complete and
+    /// the store is readable. Unlike the server-driven `UpdateManager` initial
+    /// load (which never fires when logged out), this is satisfied as soon as
+    /// the local sqlite restore has populated the model — which is exactly the
+    /// point at which `CloudModel::new` runs. UI (e.g. the Warp Drive panel)
+    /// awaits this so it doesn't spin forever in the account-free Uncaged build.
+    initial_load_complete: Condition,
 }
 
 impl CloudModel {
@@ -125,11 +135,30 @@ impl CloudModel {
             .map(|object| (object.uid().to_owned(), object))
             .collect::<HashMap<ObjectUid, Box<dyn CloudObject>>>();
 
+        // The cached objects passed in above are the result of the local sqlite
+        // restore, so by the time we construct the model the local load is done.
+        let initial_load_complete = Condition::new();
+        initial_load_complete.set();
+
         Self {
             objects_by_id,
             model_event_sender,
             time_of_next_force_refresh,
+            initial_load_complete,
         }
+    }
+
+    /// Wait for the initial local load to complete. In the account-free build
+    /// this resolves as soon as the local sqlite restore has run (see
+    /// [`CloudModel::new`]).
+    pub fn initial_load_complete(&self) -> impl Future<Output = ()> {
+        // Not an `async fn` so the returned Future doesn't borrow `self`.
+        self.initial_load_complete.wait()
+    }
+
+    /// Mark the initial local load as complete.
+    pub fn mark_initial_load_complete(&self) {
+        self.initial_load_complete.set();
     }
 
     /// This method updates the in-memory object after the CreateObject() endpoint returns successfully.
@@ -1815,6 +1844,9 @@ impl CloudModel {
     pub fn reset(&mut self) {
         self.objects_by_id = HashMap::new();
         self.time_of_next_force_refresh = None;
+        // The local store is immediately readable after a reset (it's just
+        // empty), so keep the initial-load signal satisfied.
+        self.initial_load_complete.set();
     }
 }
 

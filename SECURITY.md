@@ -8,7 +8,7 @@ If you believe you've found a security vulnerability in Uncaged, please follow r
 
 Instead, please report it privately through GitHub:
 
-- **GitHub Security Advisory (preferred):** [Open a private advisory](https://github.com/antonarnaudov/warp/security/advisories/new) on the Uncaged repository.
+- **GitHub Security Advisory (preferred):** [Open a private advisory](https://github.com/getuncaged/uncaged/security/advisories/new) on the Uncaged repository.
 
 We will acknowledge your report and work with you to understand and resolve the issue as quickly as possible.
 

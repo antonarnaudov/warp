@@ -15,6 +15,7 @@ use super::workspace::{
     UgcCollectionEnablementSetting, Workspace, WorkspaceUid,
 };
 use crate::ai::llms::LLMModelHost;
+use crate::auth::user::TEST_USER_UID;
 use crate::auth::{AuthStateProvider, UserUid};
 use crate::channel::ChannelState;
 use crate::cloud_object::model::persistence::CloudModel;
@@ -706,13 +707,26 @@ impl UserWorkspaces {
         spaces
     }
 
-    // Returns the [`Owner`] for the user's personal drive. If the user is not authenticated, this
-    // returns `None`.
-    pub fn personal_drive(&self, ctx: &AppContext) -> Option<Owner> {
+    // The owner uid used for the personal drive. In the account-free Uncaged
+    // build there is usually no real signed-in user, so we fall back to a stable
+    // local placeholder uid. Stability matters: local objects persist their
+    // owner into sqlite, so if this changed across restarts old objects would no
+    // longer resolve to the Personal space and would appear to vanish.
+    fn effective_personal_user_uid(ctx: &AppContext) -> UserUid {
         AuthStateProvider::as_ref(ctx)
             .get()
             .user_id()
-            .map(|user_uid| Owner::User { user_uid })
+            .unwrap_or_else(|| UserUid::new(TEST_USER_UID))
+    }
+
+    // Returns the [`Owner`] for the user's personal drive. Uncaged is
+    // account-free, so this always yields an owner (using a stable local
+    // placeholder uid when no real user is signed in); local create/import
+    // actions rely on this being `Some`.
+    pub fn personal_drive(&self, ctx: &AppContext) -> Option<Owner> {
+        Some(Owner::User {
+            user_uid: Self::effective_personal_user_uid(ctx),
+        })
     }
 
     // Maps a [`Space`] into an [`Owner`], based on the user's team memberships. If the space
@@ -734,8 +748,10 @@ impl UserWorkspaces {
                     return Space::Personal;
                 }
 
-                let current_user = AuthStateProvider::as_ref(ctx).get().user_id();
-                if Some(user_uid) == current_user {
+                // Compare against the effective personal uid so that objects
+                // owned by the account-free local placeholder still resolve to
+                // the Personal space (not Shared).
+                if user_uid == Self::effective_personal_user_uid(ctx) {
                     Space::Personal
                 } else {
                     Space::Shared
