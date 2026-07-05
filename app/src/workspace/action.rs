@@ -854,6 +854,8 @@ pub enum WorkspaceAction {
     BackUpSettings,
     /// Restores portable settings from a chosen backup archive.
     RestoreSettings,
+    /// Opens a new terminal tab and connects to an `~/.ssh/config` host via `ssh`.
+    ConnectSsh { host: String },
     /// Opens a new agent session to fix settings.toml errors using the modify-settings skill.
     FixSettingsWithOz {
         error_description: String,
@@ -1175,6 +1177,7 @@ impl WorkspaceAction {
             | OpenSettingsFile
             | BackUpSettings
             | RestoreSettings
+            | ConnectSsh { .. }
             | FixSettingsWithOz { .. }
             | OpenLocalToCloudHandoffPane { .. }
             | AutoHandoffActiveAgentToCloud { .. }

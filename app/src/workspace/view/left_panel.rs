@@ -6,9 +6,9 @@ use warp_core::ui::theme::color::internal_colors;
 use warp_core::ui::Icon;
 use warp_util::path::LineAndColumnArg;
 use warpui::elements::{
-    resizable_state_handle, ChildView, ConstrainedBox, Container, CrossAxisAlignment, DragBarSide,
-    Element, Empty, Flex, MainAxisAlignment, MainAxisSize, MouseStateHandle, ParentElement,
-    Resizable, ResizableStateHandle, Shrinkable,
+    resizable_state_handle, ChildView, ClippedScrollStateHandle, ConstrainedBox, Container,
+    CrossAxisAlignment, DragBarSide, Element, Empty, Flex, MainAxisAlignment, MainAxisSize,
+    MouseStateHandle, ParentElement, Resizable, ResizableStateHandle, Shrinkable,
 };
 use warpui::platform::Cursor;
 use warpui::ui_components::components::{Coords, UiComponent, UiComponentStyles};
@@ -28,6 +28,7 @@ use crate::coding_panel_enablement_state::CodingPanelEnablementState;
 use crate::drive::panel::{
     DrivePanel, DrivePanelEvent, MAX_SIDEBAR_WIDTH_RATIO, MIN_SIDEBAR_WIDTH,
 };
+use super::ssh_panel;
 use crate::pane_group::pane::view::header::components::HEADER_EDGE_PADDING;
 use crate::pane_group::pane::view::header::PANE_HEADER_HEIGHT;
 use crate::pane_group::working_directories::WorkingDirectory;
@@ -70,6 +71,7 @@ struct MouseStateHandles {
     conversation_list_view_button: MouseStateHandle,
     global_search_button: MouseStateHandle,
     warp_drive_button: MouseStateHandle,
+    ssh_button: MouseStateHandle,
 }
 
 #[derive(Clone, Debug)]
@@ -78,6 +80,7 @@ pub enum LeftPanelAction {
     GlobalSearch { entry_focus: GlobalSearchEntryFocus },
     WarpDrive,
     ConversationListView,
+    Ssh,
 }
 
 #[allow(clippy::large_enum_variant)]
@@ -105,6 +108,7 @@ pub enum ToolPanelView {
     GlobalSearch { entry_focus: GlobalSearchEntryFocus },
     WarpDrive,
     ConversationListView,
+    Ssh,
 }
 
 /// Encapsulates the active view state to enforce that all mutations go through
@@ -172,6 +176,9 @@ pub struct LeftPanelView {
     close_button_mouse_state: MouseStateHandle,
     warp_drive_view: ViewHandle<DrivePanel>,
     conversation_list_view: ViewHandle<ConversationListView>,
+    ssh_hosts: Vec<String>,
+    ssh_row_states: Vec<MouseStateHandle>,
+    ssh_scroll_state: ClippedScrollStateHandle,
     active_view: active_view_state::ActiveViewState,
     toolbelt_buttons: Vec<ToolbeltButtonConfig>,
     active_pane_group: Option<WeakViewHandle<PaneGroup>>,
@@ -325,12 +332,21 @@ impl LeftPanelView {
             }
         });
 
+        let ssh_hosts = ssh_panel::read_ssh_hosts();
+        let ssh_row_states = ssh_hosts
+            .iter()
+            .map(|_| MouseStateHandle::default())
+            .collect();
+
         let mut view = Self {
             resizable_state_handle,
             mouse_state_handles: Default::default(),
             close_button_mouse_state: Default::default(),
             warp_drive_view,
             conversation_list_view,
+            ssh_hosts,
+            ssh_row_states,
+            ssh_scroll_state: Default::default(),
             active_view: active_view_state::new(active_view),
             toolbelt_buttons,
             active_pane_group: None,
@@ -458,6 +474,18 @@ impl LeftPanelView {
                     active_icon: Some(Icon::Conversation),
                     tooltip_text: "Agent conversations".to_string(),
                     action: LeftPanelAction::ConversationListView,
+                    render_with_active_state: false,
+                    tooltip_keybinding: toolbelt_tooltip_keybinding(&tooltip_keybinding_names, ctx),
+                    tooltip_keybinding_names,
+                }
+            }
+            ToolPanelView::Ssh => {
+                let tooltip_keybinding_names = vec![];
+                ToolbeltButtonConfig {
+                    icon: Icon::Terminal,
+                    active_icon: None,
+                    tooltip_text: "SSH hosts".to_string(),
+                    action: LeftPanelAction::Ssh,
                     render_with_active_state: false,
                     tooltip_keybinding: toolbelt_tooltip_keybinding(&tooltip_keybinding_names, ctx),
                     tooltip_keybinding_names,
@@ -723,6 +751,7 @@ impl LeftPanelView {
                     view.on_left_panel_focused(ctx);
                 });
             }
+            ToolPanelView::Ssh => {}
         }
     }
 
@@ -889,6 +918,7 @@ impl LeftPanelView {
                 LeftPanelAction::ConversationListView => {
                     self.active_view.get() == ToolPanelView::ConversationListView
                 }
+                LeftPanelAction::Ssh => self.active_view.get() == ToolPanelView::Ssh,
             };
         }
     }
@@ -1030,6 +1060,9 @@ impl LeftPanelView {
                 active_view_state::set(self, ToolPanelView::ConversationListView, ctx);
                 send_telemetry_from_ctx!(TelemetryEvent::ConversationListViewOpened, ctx);
             }
+            LeftPanelAction::Ssh => {
+                active_view_state::set(self, ToolPanelView::Ssh, ctx);
+            }
         }
     }
 
@@ -1129,6 +1162,7 @@ impl View for LeftPanelView {
                 }
                 ToolPanelView::WarpDrive => ctx.focus(&self.warp_drive_view),
                 ToolPanelView::ConversationListView => ctx.focus(&self.conversation_list_view),
+                ToolPanelView::Ssh => {}
             }
         }
     }
@@ -1143,6 +1177,7 @@ impl View for LeftPanelView {
                 .clone(),
             self.mouse_state_handles.global_search_button.clone(),
             self.mouse_state_handles.warp_drive_button.clone(),
+            self.mouse_state_handles.ssh_button.clone(),
         ];
 
         // If there is only one button in the toolbelt row,
@@ -1201,6 +1236,11 @@ impl View for LeftPanelView {
             ToolPanelView::ConversationListView => {
                 Shrinkable::new(1.0, ChildView::new(&self.conversation_list_view).finish()).finish()
             }
+            ToolPanelView::Ssh => Shrinkable::new(
+                1.0,
+                ssh_panel::render_ssh_content(&self.ssh_hosts, &self.ssh_row_states, appearance),
+            )
+            .finish(),
         };
 
         let panel_content = Container::new({

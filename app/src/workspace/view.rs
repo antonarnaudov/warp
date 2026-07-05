@@ -11,6 +11,7 @@ pub mod global_search;
 pub(crate) mod launch_modal;
 pub(crate) mod left_panel;
 pub(crate) mod onboarding;
+pub(crate) mod ssh_panel;
 pub(crate) mod openwarp_launch_modal;
 pub(crate) mod orchestration_launch_modal;
 pub(crate) mod right_panel;
@@ -4142,6 +4143,7 @@ impl Workspace {
                 },
                 LeftPanelDisplayedTab::WarpDrive => ToolPanelView::WarpDrive,
                 LeftPanelDisplayedTab::ConversationListView => ToolPanelView::ConversationListView,
+                LeftPanelDisplayedTab::Ssh => ToolPanelView::Ssh,
             };
             lp.restore_active_view_from_snapshot(active_view, ctx);
             lp.set_active_pane_group(pane_group.clone(), &self.working_directories_model, ctx);
@@ -20091,6 +20093,7 @@ impl Workspace {
                         ToolPanelView::GlobalSearch { .. } => "Global search",
                         ToolPanelView::WarpDrive => "Warp Drive",
                         ToolPanelView::ConversationListView => "Agent conversations",
+                        ToolPanelView::Ssh => "SSH hosts",
                     }
                 } else {
                     "Tools panel"
@@ -20145,6 +20148,7 @@ impl Workspace {
                 ToolPanelView::GlobalSearch { .. } => "Global search",
                 ToolPanelView::WarpDrive => "Warp Drive",
                 ToolPanelView::ConversationListView => "Agent conversations",
+                ToolPanelView::Ssh => "SSH hosts",
             }
         } else {
             "Tools panel"
@@ -23379,6 +23383,8 @@ impl Workspace {
         if WarpDriveSettings::is_warp_drive_enabled(ctx) {
             views.push(ToolPanelView::WarpDrive);
         }
+        // Uncaged: always offer the SSH hosts panel (reads ~/.ssh/config; local only).
+        views.push(ToolPanelView::Ssh);
         views
     }
 
@@ -23784,6 +23790,17 @@ impl TypedActionView for Workspace {
             }
             RestoreSettings => {
                 self.restore_settings(ctx);
+            }
+            ConnectSsh { host } => {
+                // Open a fresh terminal tab and run `ssh <host>`.
+                self.add_terminal_tab(false, ctx);
+                if let Some(input) = self.get_active_input_view_handle(ctx) {
+                    let command = format!("ssh {host}");
+                    input.update(ctx, |input, ctx| {
+                        input.try_execute_command(&command, ctx);
+                        ctx.notify();
+                    });
+                }
             }
             OpenLocalToCloudHandoffPane {
                 launch,
