@@ -484,6 +484,7 @@ struct MouseStateHandles {
     anonymous_sign_up_button_mouse_state: MouseStateHandle,
     anonymous_object_limit_close_button_mouse_state: MouseStateHandle,
     search_button_mouse_state: MouseStateHandle,
+    gist_sync_button_mouse_state: MouseStateHandle,
 }
 
 #[derive(Copy, Clone, PartialEq)]
@@ -731,6 +732,11 @@ impl DriveIndex {
         cloud_view_model: &CloudViewModel,
         app: &AppContext,
     ) {
+        // Uncaged (Oss) has no cloud and no upstream sync, so Warp's seeded
+        // "welcome/starter" objects (Starter prompts/workflows, "Getting started
+        // with Warp") aren't ours — hide them so the Drive is a clean personal store.
+        let hide_welcome = warp_core::channel::ChannelState::channel()
+            == warp_core::channel::Channel::Oss;
         let item_iter = match (self.index_variant, location) {
             (DriveIndexVariant::MainIndex, CloudObjectLocation::Space(Space::Shared)) => {
                 let user_uid = AuthStateProvider::as_ref(app).get().user_id();
@@ -738,6 +744,7 @@ impl DriveIndex {
                     .active_cloud_objects_in_location_without_descendents(location, app)
                     .filter(move |cloud_object| {
                         cloud_object.renders_in_warp_drive()
+                            && (!hide_welcome || !cloud_object.is_welcome_object())
                             && user_uid.is_some_and(|uid| {
                                 cloud_object.permissions().has_direct_user_access(uid)
                             })
@@ -750,7 +757,10 @@ impl DriveIndex {
             }
             (DriveIndexVariant::MainIndex, _) => cloud_model
                 .active_cloud_objects_in_location_without_descendents(location, app)
-                .filter(|cloud_object| cloud_object.renders_in_warp_drive())
+                .filter(move |cloud_object| {
+                    cloud_object.renders_in_warp_drive()
+                        && (!hide_welcome || !cloud_object.is_welcome_object())
+                })
                 .sorted_by(self.sorting_choice.sort_by(
                     cloud_view_model,
                     UpdateTimestamp::Revision,
@@ -2512,6 +2522,26 @@ impl DriveIndex {
         if self.num_errored_objects > 0 && self.is_online(app) {
             title_right_side.add_child(self.render_retry_button(appearance));
         }
+
+        // Uncaged: back up the local Drive (+ config) to a private GitHub gist.
+        // Reuses the same bundle as the Config panel — drive content is included.
+        let gist_sync_button = icon_button(
+            appearance,
+            Icon::UploadCloud,
+            false,
+            self.mouse_state_handles.gist_sync_button_mouse_state.clone(),
+        )
+        .build()
+        .on_click(|ctx, _, _| {
+            ctx.dispatch_typed_action(crate::workspace::WorkspaceAction::PushConfigToGist)
+        })
+        .finish();
+
+        title_right_side.add_child(
+            Container::new(Align::new(gist_sync_button).finish())
+                .with_padding_right(crate::drive::panel::styles::SEARCH_BUTTON_PADDING_RIGHT)
+                .finish(),
+        );
 
         let search_button = icon_button(
             appearance,

@@ -484,7 +484,7 @@ impl LeftPanelView {
                 ];
 
                 ToolbeltButtonConfig {
-                    icon: Icon::WarpDrive,
+                    icon: Icon::FolderClosed,
                     active_icon: None,
                     tooltip_text: "Drive".to_string(),
                     action: LeftPanelAction::WarpDrive,
