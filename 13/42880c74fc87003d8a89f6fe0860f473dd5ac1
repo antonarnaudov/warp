@@ -1,0 +1,112 @@
+app/src/settings_view/features_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 831,4575,4607,4660,5626,6786,7051,7338
+app/src/workspace/view.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 6808,8844,12135,20431,23367,24822
+app/src/settings_view/platform/create_api_key_modal.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 34
+app/src/settings_view/platform_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 43
+app/src/terminal/warpify/render.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 34-35
+app/src/settings_view/warpify_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 490
+app/src/resource_center/sections.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 66,72,78
+app/src/terminal/view/block_onboarding/onboarding_prompt_block.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 69,242
+app/src/workspace/view/build_plan_migration_modal.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 635,650
+app/src/drive/import/modal_body.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 38
+app/src/ai/agent_management/cloud_setup_guide_view.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 34,36
+app/src/auth/login_slide.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 46
+app/src/terminal/view/ambient_agent/first_time_setup.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 164
+app/src/auth/auth_view_shared_helpers.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 22
+app/src/launch_configs/save_modal.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 534
+app/src/settings_view/ai_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 195-196,6355,6433,6947,6993,7078
+app/src/settings_view/referrals_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 95
+app/src/ai/blocklist/telemetry_banner.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 21
+app/src/wasm_nux_dialog.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 284
+app/src/auth/login_failure_notification.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 12
+app/src/terminal/view.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 631,635,639,655,657
+  s_77c4875a77399f::t_8469300bc7b768 20045
+app/src/settings_view/warp_drive_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 256
+app/src/terminal/view/ambient_agent/tips.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 45,49,53,61,65,69,73,81,85,89,93,97,101,105,109,113,117,121,129,133,137,141,145,149,153,157,161,165,169,173,177,181,185,189,193,197,201
+app/src/ai/blocklist/agent_view/zero_state_block.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 51,1129
+app/src/workspace/view/orchestration_launch_modal/view.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 23
+FORKING.md
+  s_77c4875a77399f::t_09fbc55b9f332b 1-99
+app/src/terminal/view/open_in_warp.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 32-33
+app/src/auth/auth_view_body.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 43
+app/src/settings_view/privacy_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 84
+app/src/ai/auth_secret_types.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 39,41,43
+app/src/resource_center/section_views/changelog_section.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 370
+app/src/brand.rs
+  s_77c4875a77399f::t_b59db0b041ef3b 29-38,40-50
+app/src/pane_group/mod.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 276
+app/src/ai/blocklist/block/cli.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 1548
+app/src/ai/blocklist/block.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 6282
+app/src/settings_view/features/external_editor.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 361
+app/src/settings_view/appearance_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 2707,3297,5207
+app/src/util/links.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 3,5-7,10
+app/src/terminal/enable_auto_reload_modal.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 226
+app/src/settings_view/admin_actions.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 28
+app/src/workflows/categories.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 766
+app/src/ai/agent_tips.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 91,98,105,112,130,137,144,151,158,165,172,179,186,193,214,221,235,249,256,263,270,277,284,291,419
+app/src/settings_view/main_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 691
+app/src/workspace/view/free_tier_limit_hit_modal.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 236,279
+app/src/workspace/hoa_onboarding/hoa_onboarding_flow.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 472
+app/src/terminal/view/shell_terminated_banner.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 219,229,257,267
+app/src/settings_view/mcp_servers/list_page.rs
+  s_77c4875a77399f::t_0b37d2e6fb9756 1144,1182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "1342880c74fc87003d8a89f6fe0860f473dd5ac1",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
