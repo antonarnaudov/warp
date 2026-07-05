@@ -51,7 +51,7 @@ impl SettingsWidget for AboutPageWidget {
     type View = AboutPageView;
 
     fn search_terms(&self) -> &str {
-        "about warp version"
+        "about uncaged version"
     }
 
     fn render(
@@ -69,7 +69,11 @@ impl SettingsWidget for AboutPageWidget {
             "bundled/svg/warp-logo-with-dark-title.svg"
         };
 
-        let version = ChannelState::app_version().unwrap_or("v#.##.###");
+        // Release bundles carry a GIT_RELEASE_TAG; dev/local builds don't, so
+        // fall back to the crate version (e.g. "v0.1.0") instead of showing a
+        // "v#.##.###" placeholder.
+        let version =
+            ChannelState::app_version().unwrap_or(concat!("v", env!("CARGO_PKG_VERSION")));
 
         let version_text = ui_builder
             .span(version.to_string())
