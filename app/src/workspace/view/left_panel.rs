@@ -28,6 +28,7 @@ use crate::coding_panel_enablement_state::CodingPanelEnablementState;
 use crate::drive::panel::{
     DrivePanel, DrivePanelEvent, MAX_SIDEBAR_WIDTH_RATIO, MIN_SIDEBAR_WIDTH,
 };
+use super::skills_panel;
 use super::ssh_panel;
 use crate::pane_group::pane::view::header::components::HEADER_EDGE_PADDING;
 use crate::pane_group::pane::view::header::PANE_HEADER_HEIGHT;
@@ -72,6 +73,7 @@ struct MouseStateHandles {
     global_search_button: MouseStateHandle,
     warp_drive_button: MouseStateHandle,
     ssh_button: MouseStateHandle,
+    skills_button: MouseStateHandle,
 }
 
 #[derive(Clone, Debug)]
@@ -81,6 +83,7 @@ pub enum LeftPanelAction {
     WarpDrive,
     ConversationListView,
     Ssh,
+    Skills,
 }
 
 #[allow(clippy::large_enum_variant)]
@@ -109,6 +112,7 @@ pub enum ToolPanelView {
     WarpDrive,
     ConversationListView,
     Ssh,
+    Skills,
 }
 
 /// Encapsulates the active view state to enforce that all mutations go through
@@ -179,6 +183,8 @@ pub struct LeftPanelView {
     ssh_hosts: Vec<String>,
     ssh_row_states: Vec<MouseStateHandle>,
     ssh_scroll_state: ClippedScrollStateHandle,
+    installed_skills: Vec<String>,
+    skills_scroll_state: ClippedScrollStateHandle,
     active_view: active_view_state::ActiveViewState,
     toolbelt_buttons: Vec<ToolbeltButtonConfig>,
     active_pane_group: Option<WeakViewHandle<PaneGroup>>,
@@ -338,6 +344,8 @@ impl LeftPanelView {
             .map(|_| MouseStateHandle::default())
             .collect();
 
+        let installed_skills = skills_panel::read_installed_skills();
+
         let mut view = Self {
             resizable_state_handle,
             mouse_state_handles: Default::default(),
@@ -347,6 +355,8 @@ impl LeftPanelView {
             ssh_hosts,
             ssh_row_states,
             ssh_scroll_state: Default::default(),
+            installed_skills,
+            skills_scroll_state: Default::default(),
             active_view: active_view_state::new(active_view),
             toolbelt_buttons,
             active_pane_group: None,
@@ -486,6 +496,18 @@ impl LeftPanelView {
                     active_icon: None,
                     tooltip_text: "SSH hosts".to_string(),
                     action: LeftPanelAction::Ssh,
+                    render_with_active_state: false,
+                    tooltip_keybinding: toolbelt_tooltip_keybinding(&tooltip_keybinding_names, ctx),
+                    tooltip_keybinding_names,
+                }
+            }
+            ToolPanelView::Skills => {
+                let tooltip_keybinding_names = vec![];
+                ToolbeltButtonConfig {
+                    icon: Icon::Stars,
+                    active_icon: None,
+                    tooltip_text: "Skills".to_string(),
+                    action: LeftPanelAction::Skills,
                     render_with_active_state: false,
                     tooltip_keybinding: toolbelt_tooltip_keybinding(&tooltip_keybinding_names, ctx),
                     tooltip_keybinding_names,
@@ -752,6 +774,7 @@ impl LeftPanelView {
                 });
             }
             ToolPanelView::Ssh => {}
+            ToolPanelView::Skills => {}
         }
     }
 
@@ -919,6 +942,7 @@ impl LeftPanelView {
                     self.active_view.get() == ToolPanelView::ConversationListView
                 }
                 LeftPanelAction::Ssh => self.active_view.get() == ToolPanelView::Ssh,
+                LeftPanelAction::Skills => self.active_view.get() == ToolPanelView::Skills,
             };
         }
     }
@@ -1063,6 +1087,9 @@ impl LeftPanelView {
             LeftPanelAction::Ssh => {
                 active_view_state::set(self, ToolPanelView::Ssh, ctx);
             }
+            LeftPanelAction::Skills => {
+                active_view_state::set(self, ToolPanelView::Skills, ctx);
+            }
         }
     }
 
@@ -1163,6 +1190,7 @@ impl View for LeftPanelView {
                 ToolPanelView::WarpDrive => ctx.focus(&self.warp_drive_view),
                 ToolPanelView::ConversationListView => ctx.focus(&self.conversation_list_view),
                 ToolPanelView::Ssh => {}
+                ToolPanelView::Skills => {}
             }
         }
     }
@@ -1178,6 +1206,7 @@ impl View for LeftPanelView {
             self.mouse_state_handles.global_search_button.clone(),
             self.mouse_state_handles.warp_drive_button.clone(),
             self.mouse_state_handles.ssh_button.clone(),
+            self.mouse_state_handles.skills_button.clone(),
         ];
 
         // If there is only one button in the toolbelt row,
@@ -1238,7 +1267,21 @@ impl View for LeftPanelView {
             }
             ToolPanelView::Ssh => Shrinkable::new(
                 1.0,
-                ssh_panel::render_ssh_content(&self.ssh_hosts, &self.ssh_row_states, appearance),
+                ssh_panel::render_ssh_content(
+                    &self.ssh_hosts,
+                    &self.ssh_row_states,
+                    &self.ssh_scroll_state,
+                    appearance,
+                ),
+            )
+            .finish(),
+            ToolPanelView::Skills => Shrinkable::new(
+                1.0,
+                skills_panel::render_skills_content(
+                    &self.installed_skills,
+                    &self.skills_scroll_state,
+                    appearance,
+                ),
             )
             .finish(),
         };

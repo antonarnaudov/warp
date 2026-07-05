@@ -9,8 +9,9 @@
 use std::path::PathBuf;
 
 use warpui::elements::{
-    Container, CrossAxisAlignment, Element, Flex, Hoverable, MainAxisSize, MouseStateHandle,
-    ParentElement, Text,
+    ClippedScrollStateHandle, ClippedScrollable, ConstrainedBox, Container, CrossAxisAlignment,
+    Element, Fill, Flex, Hoverable, MainAxisSize, MouseStateHandle, ParentElement, ScrollbarWidth,
+    Text,
 };
 use warpui::platform::Cursor;
 
@@ -59,7 +60,12 @@ fn host_row(host: &str, mouse_state: MouseStateHandle, appearance: &Appearance) 
     let host_for_click = host.to_string();
 
     Hoverable::new(mouse_state, move |state| {
-        let icon = Icon::Terminal.to_warpui_icon(icon_fill).finish();
+        // Fixed icon size: an unconstrained icon fills the scroll's infinite
+        // measurement height and makes the centered row paint at infinite Y.
+        let icon = ConstrainedBox::new(Icon::Terminal.to_warpui_icon(icon_fill).finish())
+            .with_width(16.)
+            .with_height(16.)
+            .finish();
         let label = Text::new_inline(host_owned.clone(), ui_font_family, 12.)
             .with_color(text_color)
             .finish();
@@ -91,6 +97,7 @@ fn host_row(host: &str, mouse_state: MouseStateHandle, appearance: &Appearance) 
 pub fn render_ssh_content(
     hosts: &[String],
     row_states: &[MouseStateHandle],
+    scroll_state: &ClippedScrollStateHandle,
     appearance: &Appearance,
 ) -> Box<dyn Element> {
     let theme = appearance.theme();
@@ -114,8 +121,17 @@ pub fn render_ssh_content(
         let state = row_states.get(i).cloned().unwrap_or_default();
         column.add_child(host_row(host, state, appearance));
     }
+    let body = Container::new(column.finish()).with_padding_top(4.).finish();
 
-    Container::new(column.finish())
-        .with_padding_top(4.)
-        .finish()
+    // Bound the list to the panel height and scroll — an unbounded
+    // `Flex::column` here paints at infinite height and panics.
+    ClippedScrollable::vertical(
+        scroll_state.clone(),
+        body,
+        ScrollbarWidth::Auto,
+        theme.disabled_text_color(theme.background()).into(),
+        theme.main_text_color(theme.background()).into(),
+        Fill::None,
+    )
+    .finish()
 }

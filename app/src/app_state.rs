@@ -314,6 +314,7 @@ pub enum LeftPanelDisplayedTab {
     WarpDrive,
     ConversationListView,
     Ssh,
+    Skills,
 }
 
 impl From<ToolPanelView> for LeftPanelDisplayedTab {
@@ -324,6 +325,7 @@ impl From<ToolPanelView> for LeftPanelDisplayedTab {
             ToolPanelView::WarpDrive => LeftPanelDisplayedTab::WarpDrive,
             ToolPanelView::ConversationListView => LeftPanelDisplayedTab::ConversationListView,
             ToolPanelView::Ssh => LeftPanelDisplayedTab::Ssh,
+            ToolPanelView::Skills => LeftPanelDisplayedTab::Skills,
         }
     }
 }

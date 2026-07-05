@@ -11,6 +11,7 @@ pub mod global_search;
 pub(crate) mod launch_modal;
 pub(crate) mod left_panel;
 pub(crate) mod onboarding;
+pub(crate) mod skills_panel;
 pub(crate) mod ssh_panel;
 pub(crate) mod openwarp_launch_modal;
 pub(crate) mod orchestration_launch_modal;
@@ -4144,6 +4145,7 @@ impl Workspace {
                 LeftPanelDisplayedTab::WarpDrive => ToolPanelView::WarpDrive,
                 LeftPanelDisplayedTab::ConversationListView => ToolPanelView::ConversationListView,
                 LeftPanelDisplayedTab::Ssh => ToolPanelView::Ssh,
+                LeftPanelDisplayedTab::Skills => ToolPanelView::Skills,
             };
             lp.restore_active_view_from_snapshot(active_view, ctx);
             lp.set_active_pane_group(pane_group.clone(), &self.working_directories_model, ctx);
@@ -20094,6 +20096,7 @@ impl Workspace {
                         ToolPanelView::WarpDrive => "Warp Drive",
                         ToolPanelView::ConversationListView => "Agent conversations",
                         ToolPanelView::Ssh => "SSH hosts",
+                        ToolPanelView::Skills => "Skills",
                     }
                 } else {
                     "Tools panel"
@@ -20149,6 +20152,7 @@ impl Workspace {
                 ToolPanelView::WarpDrive => "Warp Drive",
                 ToolPanelView::ConversationListView => "Agent conversations",
                 ToolPanelView::Ssh => "SSH hosts",
+                ToolPanelView::Skills => "Skills",
             }
         } else {
             "Tools panel"
@@ -23385,6 +23389,8 @@ impl Workspace {
         }
         // Uncaged: always offer the SSH hosts panel (reads ~/.ssh/config; local only).
         views.push(ToolPanelView::Ssh);
+        // Uncaged: always offer the Skills panel (lists installed skills; local only).
+        views.push(ToolPanelView::Skills);
         views
     }
 
