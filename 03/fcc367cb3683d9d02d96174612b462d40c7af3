@@ -1,0 +1,59 @@
+app/src/workspace/view.rs
+  s_77c4875a77399f::t_994d3ad63c6389 14
+  s_77c4875a77399f::t_d98523558ef09f 23392-23393
+  s_77c4875a77399f::t_3fd9cfc4dc1b4d 4148
+  s_77c4875a77399f::t_3f89ec10305679 20099
+  s_77c4875a77399f::t_8c489a3ef8efe2 20155
+app/src/workspace/view/left_panel.rs
+  s_77c4875a77399f::t_c508c0cb2c08c0 1280-1284
+  s_77c4875a77399f::t_d06c991bbd43a9 777
+  s_77c4875a77399f::t_6fee9b532d8d2d 359
+  s_77c4875a77399f::t_9a8a9b05d9b4fb 76
+  s_77c4875a77399f::t_57bc9ba98dab2c 945
+  s_77c4875a77399f::t_95725bb2475519 507
+  s_77c4875a77399f::t_99d3959e0f4f45 1270-1275
+  s_77c4875a77399f::t_c0e011e3ca3eeb 1193
+  s_77c4875a77399f::t_35571b14bc5386 347-348
+  s_77c4875a77399f::t_3468e9076ff1cf 1209
+  s_77c4875a77399f::t_69ee678e0ea774 86
+  s_77c4875a77399f::t_19204d5d6f3511 504-506,508-510
+  s_77c4875a77399f::t_98054cfb8c7da1 515,1090-1092
+  s_77c4875a77399f::t_c50a74c9cb7983 186
+  s_77c4875a77399f::t_8937fe53c90e17 115
+  s_77c4875a77399f::t_7fe2a56369f00a 31
+  s_77c4875a77399f::t_4b8e59d724a74d 358
+  s_77c4875a77399f::t_2f9322b586683d 1278
+  s_77c4875a77399f::t_5a46c6b9b95525 187
+  s_77c4875a77399f::t_6c410706f79756 511-514
+  s_77c4875a77399f::t_046a4f5832a54e 1276-1277
+  s_77c4875a77399f::t_3f2d8b07b935af 1279
+app/src/workspace/view/skills_panel.rs
+  s_77c4875a77399f::t_fc5e1a7a3236f0 1,4,10,14,17-20,54-57,70-77,79-83,91-107,110,112,124
+  s_77c4875a77399f::t_4b5ece442d2078 84-90,111,113-123
+  s_77c4875a77399f::t_4b5decd2d1de63 15-16
+  s_77c4875a77399f::t_4482f10f9c0790 58-68
+  s_77c4875a77399f::t_7263e414f3083c 2-3,5-9,11-13,21,27-30,32-38,40-41,45-48,51-52
+  s_77c4875a77399f::t_fa92daa7b6af01 22-26,31,39,42-44,49-50,53,69,78,108-109
+app/src/app_state.rs
+  s_77c4875a77399f::t_2692bb0c05515f 317,328
+app/src/workspace/view/ssh_panel.rs
+  s_77c4875a77399f::t_6b2ec2ae7cfd55 12-14
+  s_77c4875a77399f::t_c634531630347d 100,124,126-136
+  s_77c4875a77399f::t_093c343da52380 63-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "03fcc367cb3683d9d02d96174612b462d40c7af3",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
