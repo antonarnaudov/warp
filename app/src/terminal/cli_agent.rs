@@ -17,7 +17,7 @@ use warp_completer::parsers::simple::top_level_command;
 use warp_editor::content::buffer::Buffer;
 use warp_editor::content::markdown::MarkdownStyle;
 use warp_util::path::EscapeChar;
-use warpui::{AppContext, SingletonEntity};
+use warpui::{AppContext, Entity, ModelContext, SingletonEntity};
 
 use crate::ai::agent::{AgentReviewCommentBatch, DiffSetHunk};
 use crate::ai::blocklist::CLAUDE_ORANGE;
@@ -589,6 +589,117 @@ impl From<CLIAgent> for CLIAgentType {
             CLIAgent::Unknown => CLIAgentType::Unknown,
         }
     }
+}
+
+// ─── Installed-agent detection ──────────────────────────────────────────────
+//
+// Uncaged: a fully-local scan of $PATH (plus the bin dirs GUI apps commonly
+// miss — homebrew/cargo/bun/local/nvm) for each known CLI agent's binary, so
+// the "Third party CLI agents" settings page can show which agents you actually
+// have installed. Zero network, no subprocess (we stat files rather than shell
+// out, so there's no window flash), no telemetry.
+
+use std::path::PathBuf;
+
+/// Emitted when the background installed-agent scan finishes.
+pub enum CLIAgentInstallEvent {
+    ScanComplete,
+}
+
+/// Singleton that scans for installed CLI-agent binaries once at startup and
+/// caches the result. Read it with [`CLIAgentInstallModel::as_ref`].
+pub struct CLIAgentInstallModel {
+    /// `None` until the first scan completes.
+    installed: Option<HashMap<CLIAgent, bool>>,
+}
+
+impl CLIAgentInstallModel {
+    pub fn new(ctx: &mut ModelContext<Self>) -> Self {
+        let _ = ctx.spawn(
+            async move { scan_cli_agent_installations() },
+            |me, results, ctx| {
+                me.installed = Some(results);
+                ctx.emit(CLIAgentInstallEvent::ScanComplete);
+            },
+        );
+        Self { installed: None }
+    }
+
+    /// Whether the given agent's binary was found on the user's PATH. Returns
+    /// `false` until the scan completes.
+    pub fn is_installed(&self, agent: CLIAgent) -> bool {
+        self.installed
+            .as_ref()
+            .and_then(|m| m.get(&agent).copied())
+            .unwrap_or(false)
+    }
+
+    /// Whether the background scan has finished — the UI shows a "checking…"
+    /// state until this is true.
+    pub fn is_scan_complete(&self) -> bool {
+        self.installed.is_some()
+    }
+}
+
+impl Entity for CLIAgentInstallModel {
+    type Event = CLIAgentInstallEvent;
+}
+
+impl SingletonEntity for CLIAgentInstallModel {}
+
+/// Scans `$PATH` + common bin dirs for each known agent's binary. Pure
+/// filesystem stats — no network, no subprocess.
+fn scan_cli_agent_installations() -> HashMap<CLIAgent, bool> {
+    let dirs = cli_agent_search_dirs();
+    enum_iterator::all::<CLIAgent>()
+        .filter(|a| !matches!(a, CLIAgent::Unknown))
+        .map(|a| (a, cli_agent_binary_on_path(a, &dirs)))
+        .collect()
+}
+
+fn cli_agent_binary_on_path(agent: CLIAgent, dirs: &[PathBuf]) -> bool {
+    match agent {
+        CLIAgent::Unknown => false,
+        // Cursor's installed binary is `cursor-agent`, not the generic `agent`
+        // command prefix used for in-terminal detection.
+        CLIAgent::CursorCli => binary_in_dirs("cursor-agent", dirs),
+        other => binary_in_dirs(other.command_prefix(), dirs),
+    }
+}
+
+fn binary_in_dirs(cmd: &str, dirs: &[PathBuf]) -> bool {
+    !cmd.is_empty() && dirs.iter().any(|dir| dir.join(cmd).is_file())
+}
+
+/// `$PATH` entries plus the common bin dirs a GUI-launched app often can't see
+/// (homebrew, cargo, bun, ~/.local, and each installed nvm node version).
+fn cli_agent_search_dirs() -> Vec<PathBuf> {
+    let mut dirs: Vec<PathBuf> = std::env::var_os("PATH")
+        .map(|p| std::env::split_paths(&p).collect())
+        .unwrap_or_default();
+    dirs.extend([
+        PathBuf::from("/opt/homebrew/bin"),
+        PathBuf::from("/opt/homebrew/sbin"),
+        PathBuf::from("/usr/local/bin"),
+        PathBuf::from("/usr/local/sbin"),
+    ]);
+    if let Some(home) = std::env::var_os("HOME").map(PathBuf::from) {
+        dirs.extend([
+            home.join(".cargo/bin"),
+            home.join(".bun/bin"),
+            home.join(".local/bin"),
+        ]);
+        if let Ok(node_versions) = std::fs::read_dir(home.join(".nvm/versions/node")) {
+            dirs.extend(
+                node_versions
+                    .filter_map(Result::ok)
+                    .map(|e| e.path().join("bin")),
+            );
+        }
+    }
+    dirs.sort();
+    dirs.dedup();
+    dirs
 }
 
 #[cfg(test)]

@@ -7637,6 +7637,91 @@ impl SettingsWidget for CLIAgentWidget {
                     .finish(),
             );
 
+        // Uncaged: list which third-party CLI agents are actually installed on
+        // this machine, so they "show up" rather than being an invisible config.
+        // Driven by CLIAgentInstallModel — a local PATH scan, no network, no
+        // subprocess. The scan runs at startup, so by the time this page opens it
+        // has usually completed (a brief "Checking…" self-corrects on next paint).
+        {
+            use crate::terminal::cli_agent::{CLIAgent, CLIAgentInstallModel};
+
+            let theme = appearance.theme();
+            let install = CLIAgentInstallModel::as_ref(app);
+            let scanned = install.is_scan_complete();
+
+            let mut detected = Flex::column().with_child(
+                Container::new(
+                    build_sub_header(
+                        appearance,
+                        "Detected on this machine",
+                        Some(styles::header_font_color(true, app)),
+                    )
+                    .with_padding_bottom(HEADER_PADDING)
+                    .finish(),
+                )
+                .with_margin_top(14.)
+                .finish(),
+            );
+
+            for agent in
+                enum_iterator::all::<CLIAgent>().filter(|a| !matches!(a, CLIAgent::Unknown))
+            {
+                let (pill_text, pill_color) = if !scanned {
+                    ("Checking…", theme.nonactive_ui_text_color())
+                } else if install.is_installed(agent) {
+                    ("Installed", ThemeFill::Solid(theme.ansi_fg_green()))
+                } else {
+                    ("Not installed", theme.nonactive_ui_text_color())
+                };
+
+                let pill = Container::new(
+                    Text::new(pill_text.to_string(), appearance.ui_font_family(), 10.)
+                        .with_color(pill_color.into())
+                        .with_style(Properties::default().weight(Weight::Semibold))
+                        .finish(),
+                )
+                .with_horizontal_padding(7.)
+                .with_vertical_padding(3.)
+                .with_background(internal_colors::fg_overlay_2(theme))
+                .with_corner_radius(CornerRadius::with_all(Radius::Pixels(5.)))
+                .finish();
+
+                let name = Text::new(
+                    agent.display_name().to_string(),
+                    appearance.ui_font_family(),
+                    12.,
+                )
+                .with_color(styles::header_font_color(true, app).into())
+                .finish();
+
+                let mut row = Flex::row()
+                    .with_main_axis_size(MainAxisSize::Max)
+                    .with_cross_axis_alignment(CrossAxisAlignment::Center)
+                    .with_spacing(9.);
+                if let Some(icon) = agent.icon() {
+                    row = row.with_child(
+                        ConstrainedBox::new(
+                            icon.to_warpui_icon(theme.active_ui_text_color()).finish(),
+                        )
+                        .with_width(16.)
+                        .with_height(16.)
+                        .finish(),
+                    );
+                }
+                row = row
+                    .with_child(Shrinkable::new(1., name).finish())
+                    .with_child(pill);
+
+                detected.add_child(
+                    Container::new(row.finish())
+                        .with_vertical_padding(4.)
+                        .finish(),
+                );
+            }
+
+            column.add_child(detected.finish());
+        }
+
         if is_footer_enabled {
             use super::settings_page::AdditionalInfo;
             use crate::settings::{

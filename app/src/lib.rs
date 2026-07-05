@@ -1151,6 +1151,11 @@ fn run_internal(mut launch_mode: LaunchMode) -> Result<()> {
         ctx.add_singleton_model(move |_ctx| private_preferences);
         let startup_toml_parse_error = startup_toml_parse_error;
 
+        // Uncaged: scan for installed third-party CLI agents (Claude Code, Codex,
+        // Gemini, …) so the "Third party CLI agents" settings page can list which
+        // ones you have. Local PATH scan only — no network, no subprocess.
+        ctx.add_singleton_model(|ctx| crate::terminal::cli_agent::CLIAgentInstallModel::new(ctx));
+
         #[cfg(enable_crash_recovery)]
         ctx.add_singleton_model(move |_ctx| crash_recovery);
 
