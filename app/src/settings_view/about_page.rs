@@ -64,9 +64,9 @@ impl SettingsWidget for AboutPageWidget {
         let ui_builder = appearance.ui_builder();
 
         let image_path = if theme.inferred_color_scheme() == ColorScheme::LightOnDark {
-            "bundled/svg/warp-logo-with-light-title.svg"
+            "bundled/svg/uncaged-logo-light-title.svg"
         } else {
-            "bundled/svg/warp-logo-with-dark-title.svg"
+            "bundled/svg/uncaged-logo-dark-title.svg"
         };
 
         // Release bundles carry a GIT_RELEASE_TAG; dev/local builds don't, so
