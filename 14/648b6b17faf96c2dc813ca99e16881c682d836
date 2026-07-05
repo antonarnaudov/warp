@@ -1,0 +1,44 @@
+app/src/workspace/view/skills_panel.rs
+  s_77c4875a77399f::t_3290129f739fed 62
+app/src/workspace/view.rs
+  s_77c4875a77399f::t_1f63e6af4fb0bd 23925-23941
+  s_77c4875a77399f::t_eb4c6189111267 3358-3362
+  s_77c4875a77399f::t_6730f41ea9e3b8 1040-1041
+  s_77c4875a77399f::t_c2159889f91ee6 23887-23890,23892-23900,23923-23924,23942-23944
+  s_77c4875a77399f::t_4d1369027266ba 23945,26213-26215,26228-26230
+  s_77c4875a77399f::t_07a08700dfb813 23904-23922,23946
+  s_77c4875a77399f::t_2a9f80f6fefbf0 21023-21101
+app/src/workspace/view/ssh_panel.rs
+  s_77c4875a77399f::t_73172dfc83b16b 94-130,134,140-141,143-151,153,155
+app/src/workspace/action.rs
+  s_77c4875a77399f::t_350616e14ed5fb 1190
+  s_77c4875a77399f::t_4d82d26200d646 859-861
+  s_77c4875a77399f::t_c2af58025ed3f4 862-866
+  s_77c4875a77399f::t_dd01215f3abd34 1189
+app/src/terminal/cli_agent.rs
+  s_77c4875a77399f::t_efdfea7cd1f83e 181-189
+  s_77c4875a77399f::t_5019e19ac83982 179-180
+app/src/workspace/view/left_panel.rs
+  s_77c4875a77399f::t_6bf7cf87e9d2e7 778,783-792
+  s_77c4875a77399f::t_0b99f64f73619e 185
+  s_77c4875a77399f::t_63cbd84c61217c 509
+  s_77c4875a77399f::t_8f35f99915fb60 358
+  s_77c4875a77399f::t_fee558638fd669 1287
+  s_77c4875a77399f::t_60acb7ca379ddb 793-794
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "14648b6b17faf96c2dc813ca99e16881c682d836",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
