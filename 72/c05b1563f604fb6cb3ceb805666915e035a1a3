@@ -1,0 +1,23 @@
+app/src/drive/index.rs
+  s_3e4cc0ba3e0ede::t_ef9ee31016ca62 487
+  s_3e4cc0ba3e0ede::t_663cfd47a0a019 735-739,747,760-763
+  s_3e4cc0ba3e0ede::t_b70b9d86d1c5e4 2526-2545
+app/src/workspace/view/left_panel.rs
+  s_3e4cc0ba3e0ede::t_c1e0f886daaade 487
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "72c05b1563f604fb6cb3ceb805666915e035a1a3",
+  "prompts": {},
+  "sessions": {
+    "s_3e4cc0ba3e0ede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e772dcd-0cc7-45ef-b232-59d0e8d0d1c9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
