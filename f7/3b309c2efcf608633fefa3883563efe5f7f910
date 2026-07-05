@@ -1,0 +1,22 @@
+script/uncaged-backup
+  s_77c4875a77399f::t_d89b8b865ab982 90,155
+  s_77c4875a77399f::t_ff4bd0e592c70e 1-64,66-89,91-92,94-107,109-154,156-170
+  s_77c4875a77399f::t_cb1ad983092379 65
+  s_77c4875a77399f::t_5df1e74e2a2cc2 93,108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "f73b309c2efcf608633fefa3883563efe5f7f910",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
