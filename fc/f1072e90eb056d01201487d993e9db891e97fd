@@ -1,0 +1,51 @@
+app/src/workspace/view.rs
+  s_3e4cc0ba3e0ede::t_93fefa78d92a9c 23893-23894,23896,23898-23899
+  s_3e4cc0ba3e0ede::t_2b211a61289c10 14
+  s_3e4cc0ba3e0ede::t_3052fc12c2df7a 20109
+  s_3e4cc0ba3e0ede::t_97339197a105f7 23895,23897
+  s_3e4cc0ba3e0ede::t_1f2f9200fb7275 20166
+  s_3e4cc0ba3e0ede::t_8f6465916fd666 4157
+  s_3e4cc0ba3e0ede::t_29c4dd8efcd2c6 23448-23449
+app/src/workspace/view/config_panel.rs
+  s_3e4cc0ba3e0ede::t_2d49661fb65c22 1-144
+app/src/workspace/action.rs
+  s_3e4cc0ba3e0ede::t_24d871169a0d70 1196
+  s_3e4cc0ba3e0ede::t_6dca0f98f28d7d 867-871
+app/src/workspace/view/left_panel.rs
+  s_3e4cc0ba3e0ede::t_d92ae90ff5eb73 119
+  s_3e4cc0ba3e0ede::t_8b2e759dee720b 1003
+  s_3e4cc0ba3e0ede::t_fb1c2472948bc4 89
+  s_3e4cc0ba3e0ede::t_81af1d829ae953 1255
+  s_3e4cc0ba3e0ede::t_54248579133de3 358-363,832-834
+  s_3e4cc0ba3e0ede::t_1c00c56dd09de8 536-547
+  s_3e4cc0ba3e0ede::t_e3684b68f20b08 810,826-831
+  s_3e4cc0ba3e0ede::t_0c64b512d53283 31
+  s_3e4cc0ba3e0ede::t_52e248761289d5 193-196
+  s_3e4cc0ba3e0ede::t_17b75ce88384fd 78
+  s_3e4cc0ba3e0ede::t_e8e7df3cd67b8e 376-379
+  s_3e4cc0ba3e0ede::t_0b959ee51c35d7 1151-1153
+  s_3e4cc0ba3e0ede::t_74a23bc4645ac7 1272
+  s_3e4cc0ba3e0ede::t_f1d2093b27dc51 1351-1361
+  s_3e4cc0ba3e0ede::t_9558d5147d6016 515
+  s_3e4cc0ba3e0ede::t_dd046ab09714ca 835-837
+app/src/app_state.rs
+  s_3e4cc0ba3e0ede::t_0897481a796129 318,330
+app/src/workspace/view/ssh_panel.rs
+  s_3e4cc0ba3e0ede::t_50cee4fa58282a 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "fcf1072e90eb056d01201487d993e9db891e97fd",
+  "prompts": {},
+  "sessions": {
+    "s_3e4cc0ba3e0ede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e772dcd-0cc7-45ef-b232-59d0e8d0d1c9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
