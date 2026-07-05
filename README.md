@@ -70,6 +70,10 @@ clear the quarantine flag once:
 xattr -dr com.apple.quarantine /Applications/Uncaged.app
 ```
 
+Coming from Warp? See [docs/migrate-from-warp.md](docs/migrate-from-warp.md) —
+Uncaged is fully isolated from any Warp install (its own config dir and app
+identity), so nothing is shared unless you choose to copy it over.
+
 ## Build from source (macOS)
 
 ```bash
@@ -82,7 +86,8 @@ cargo run                                        # builds & launches Uncaged
 ./script/uncaged-setup                           # point it at your model
 ```
 
-Uses the toolchain pinned in `rust-toolchain.toml`. To produce a distributable
+Uses the toolchain pinned in `rust-toolchain.toml`. To add an AI provider,
+rebrand, or reskin, see [MODIFYING.md](MODIFYING.md). To produce a distributable
 `.app` + `.dmg`, see [RELEASING.md](RELEASING.md). Full engineering guide (style,
 tests, platform notes) is in [AGENTS.md](AGENTS.md).
 
