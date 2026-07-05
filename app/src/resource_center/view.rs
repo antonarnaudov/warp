@@ -31,8 +31,8 @@ use crate::util::links;
 use crate::workspace::{WorkspaceAction, PANEL_HEADER_HEIGHT};
 
 // Footer icons
-const DOCS_SVG_PATH: &str = "bundled/svg/gitbook-logo.svg";
-const SLACK_SVG_PATH: &str = "bundled/svg/slack-logo.svg";
+const DOCS_SVG_PATH: &str = "bundled/svg/book-open.svg";
+const SLACK_SVG_PATH: &str = "bundled/svg/conversation.svg";
 const FEEDBACK_SVG_PATH: &str = "bundled/svg/feedback.svg";
 
 #[derive(Debug, Clone, Copy)]
@@ -46,7 +46,7 @@ impl ResourceCenterFooterItem {
     pub fn ui_label(&self) -> &'static str {
         match self {
             ResourceCenterFooterItem::Docs => "Docs",
-            ResourceCenterFooterItem::Slack => "Slack",
+            ResourceCenterFooterItem::Slack => "Community",
             ResourceCenterFooterItem::Feedback => "Feedback",
         }
     }
