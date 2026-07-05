@@ -1,0 +1,33 @@
+app/src/lib.rs
+  s_77c4875a77399f::t_256b22db1235fb 45
+app/src/workspace/action.rs
+  s_77c4875a77399f::t_d2d07f87bff592 1176-1177
+  s_77c4875a77399f::t_12e0b21eb0a13f 853-856
+app/src/settings_backup.rs
+  s_77c4875a77399f::t_d59ad828d8343e 1-112
+app/src/settings_view/settings_file_footer.rs
+  s_77c4875a77399f::t_b0e53c2eb3efa4 106-124,133,138
+  s_77c4875a77399f::t_51f23dd2097845 172
+  s_77c4875a77399f::t_ee9b86cd805394 317-348
+  s_77c4875a77399f::t_c62ac241a01559 89-90
+  s_77c4875a77399f::t_123893adc31fb2 105
+app/src/workspace/view.rs
+  s_77c4875a77399f::t_3abdbf3ebe3679 10515-10557
+  s_77c4875a77399f::t_2443a51bbca001 23782-23787
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "72150b4fca65707cb438ecc6a4d4ced0918937eb",
+  "prompts": {},
+  "sessions": {
+    "s_77c4875a77399f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69dcb690-6b4b-4a9b-9dc6-a354deef59f7",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
