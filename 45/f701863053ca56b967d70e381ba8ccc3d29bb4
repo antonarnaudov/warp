@@ -1,0 +1,38 @@
+app/src/ai/execution_profiles/model_menu_items.rs
+  s_3e4cc0ba3e0ede::t_4b50cbfdf613bc 97
+app/src/terminal/input/models/data_source.rs
+  s_3e4cc0ba3e0ede::t_4b50cbfdf613bc 317
+app/src/terminal/view/ambient_agent/model_selector.rs
+  s_3e4cc0ba3e0ede::t_4b50cbfdf613bc 497
+crates/warp_core/src/ui/icons.rs
+  s_3e4cc0ba3e0ede::t_7ea23dbf60354a 299-301
+  s_3e4cc0ba3e0ede::t_b384a3fde2a42f 648
+app/src/workspace/view/ssh_panel.rs
+  s_3e4cc0ba3e0ede::t_cd54fb636a4815 65
+app/src/workspace/view/left_panel.rs
+  s_3e4cc0ba3e0ede::t_a93d16679e09fd 515
+app/src/ai/onboarding.rs
+  s_3e4cc0ba3e0ede::t_4b50cbfdf613bc 18
+app/assets/bundled/svg/brand/uncaged-mark.svg
+  s_3e4cc0ba3e0ede::t_853866d46a5b9a 1-10
+app/assets/bundled/svg/brand/ai-caret.svg
+  s_3e4cc0ba3e0ede::t_32d01bc3ee8d01 1-7
+app/src/ai/blocklist/agent_view/orchestration_pill_bar.rs
+  s_3e4cc0ba3e0ede::t_4b50cbfdf613bc 136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "45f701863053ca56b967d70e381ba8ccc3d29bb4",
+  "prompts": {},
+  "sessions": {
+    "s_3e4cc0ba3e0ede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e772dcd-0cc7-45ef-b232-59d0e8d0d1c9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
