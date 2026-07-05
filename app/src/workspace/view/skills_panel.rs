@@ -12,12 +12,11 @@ use std::path::PathBuf;
 
 use ai::skills::SKILL_PROVIDER_DEFINITIONS;
 use warpui::elements::{
-    ClippedScrollStateHandle, ClippedScrollable, ConstrainedBox, Container, CrossAxisAlignment,
-    Element, Fill, Flex, MainAxisSize, ParentElement, ScrollbarWidth, Text,
+    ClippedScrollStateHandle, ClippedScrollable, Container, Element, Fill, Flex, MainAxisSize,
+    ParentElement, ScrollbarWidth, Text,
 };
 
 use crate::appearance::Appearance;
-use crate::ui_components::icons::Icon;
 
 /// Scans the home provider directories and returns the names of installed
 /// skills. A skill is any subdirectory of a provider's `skills` folder that
@@ -52,33 +51,17 @@ pub fn read_installed_skills() -> Vec<String> {
 
 fn skill_row(name: &str, appearance: &Appearance) -> Box<dyn Element> {
     let theme = appearance.theme();
-    let ui_font_family = appearance.ui_font_family();
     let name_color = theme.main_text_color(theme.surface_1()).into_solid();
 
-    // The icon must be given a fixed size: inside the scroll's unbounded-height
-    // measurement pass an unconstrained icon fills infinite height, which makes
-    // the centered row paint at an infinite Y origin and panics.
-    let icon = ConstrainedBox::new(
-        Icon::Dataflow02
-            .to_warpui_icon(theme.nonactive_ui_text_color())
-            .finish(),
-    )
-    .with_width(16.)
-    .with_height(16.)
-    .finish();
-    let label = Text::new_inline(name.to_string(), ui_font_family, 12.)
+    // Just the skill name — no per-row icon.
+    let label = Text::new_inline(name.to_string(), appearance.ui_font_family(), 12.)
         .with_color(name_color)
         .finish();
 
-    let row = Flex::row()
-        .with_cross_axis_alignment(CrossAxisAlignment::Center)
-        .with_main_axis_size(MainAxisSize::Max)
-        .with_spacing(8.)
-        .with_child(Container::new(icon).with_margin_left(6.).finish())
-        .with_child(label)
-        .finish();
-
-    Container::new(row).with_vertical_padding(6.).finish()
+    Container::new(label)
+        .with_padding_left(12.)
+        .with_vertical_padding(5.)
+        .finish()
 }
 
 /// Renders the Skills panel's content: a scrollable list of installed skill

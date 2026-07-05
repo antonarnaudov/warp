@@ -506,7 +506,7 @@ impl LeftPanelView {
             ToolPanelView::Skills => {
                 let tooltip_keybinding_names = vec![];
                 ToolbeltButtonConfig {
-                    icon: Icon::Dataflow02,
+                    icon: Icon::BookOpen,
                     active_icon: None,
                     tooltip_text: "Skills".to_string(),
                     action: LeftPanelAction::Skills,
