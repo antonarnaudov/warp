@@ -86,6 +86,8 @@ impl SettingsFooterKind {
 #[derive(Clone, Default)]
 pub struct SettingsFooterMouseStates {
     pub open_settings_file_button: MouseStateHandle,
+    pub back_up_button: MouseStateHandle,
+    pub restore_button: MouseStateHandle,
     pub alert_open_file_button: MouseStateHandle,
     pub alert_fix_with_oz_button: MouseStateHandle,
     /// Scroll state for the error alert's text region (heading +
@@ -101,6 +103,26 @@ pub fn render_open_settings_file_button(
     appearance: &Appearance,
     mouse_state: MouseStateHandle,
 ) -> Box<dyn Element> {
+    render_footer_button(
+        appearance,
+        mouse_state,
+        Icon::Code2,
+        "Open settings file",
+        WorkspaceAction::OpenSettingsFile,
+    )
+}
+
+/// Renders one full-width, bordered footer action button (leading icon +
+/// semibold label) that dispatches `action` on click. Shared by "Open settings
+/// file", "Back up settings", and "Restore settings" so they stay visually
+/// consistent.
+fn render_footer_button(
+    appearance: &Appearance,
+    mouse_state: MouseStateHandle,
+    icon: Icon,
+    label_text: &'static str,
+    action: WorkspaceAction,
+) -> Box<dyn Element> {
     let theme = appearance.theme();
     let text_fill = theme.nonactive_ui_text_color();
     let text_color = text_fill.into_solid();
@@ -108,12 +130,12 @@ pub fn render_open_settings_file_button(
     let ui_font_family = appearance.ui_font_family();
 
     Hoverable::new(mouse_state, move |state| {
-        let icon = ConstrainedBox::new(Icon::Code2.to_warpui_icon(text_fill).finish())
+        let icon = ConstrainedBox::new(icon.to_warpui_icon(text_fill).finish())
             .with_width(FOOTER_ICON_SIZE)
             .with_height(FOOTER_ICON_SIZE)
             .finish();
 
-        let label = Text::new_inline("Open settings file", ui_font_family, FOOTER_FONT_SIZE)
+        let label = Text::new_inline(label_text, ui_font_family, FOOTER_FONT_SIZE)
             .with_color(text_color)
             .with_style(Properties {
                 weight: Weight::Semibold,
@@ -147,7 +169,7 @@ pub fn render_open_settings_file_button(
             .finish()
     })
     .with_cursor(Cursor::PointingHand)
-    .on_click(|ctx, _, _| ctx.dispatch_typed_action(WorkspaceAction::OpenSettingsFile))
+    .on_click(move |ctx, _, _| ctx.dispatch_typed_action(action.clone()))
     .finish()
 }
 
@@ -292,10 +314,38 @@ pub fn render_footer(
 ) -> Box<dyn Element> {
     let inner: Box<dyn Element> = match kind {
         SettingsFooterKind::Hidden => return Empty::new().finish(),
-        SettingsFooterKind::OpenButton => render_open_settings_file_button(
-            appearance,
-            mouse_states.open_settings_file_button.clone(),
-        ),
+        SettingsFooterKind::OpenButton => Flex::column()
+            .with_cross_axis_alignment(CrossAxisAlignment::Center)
+            .with_child(render_footer_button(
+                appearance,
+                mouse_states.open_settings_file_button.clone(),
+                Icon::Code2,
+                "Open settings file",
+                WorkspaceAction::OpenSettingsFile,
+            ))
+            .with_child(
+                Container::new(render_footer_button(
+                    appearance,
+                    mouse_states.back_up_button.clone(),
+                    Icon::Download,
+                    "Back up settings\u{2026}",
+                    WorkspaceAction::BackUpSettings,
+                ))
+                .with_margin_top(6.)
+                .finish(),
+            )
+            .with_child(
+                Container::new(render_footer_button(
+                    appearance,
+                    mouse_states.restore_button.clone(),
+                    Icon::Import,
+                    "Restore settings\u{2026}",
+                    WorkspaceAction::RestoreSettings,
+                ))
+                .with_margin_top(6.)
+                .finish(),
+            )
+            .finish(),
         SettingsFooterKind::ErrorAlert => match error {
             Some(error) => render_settings_error_alert(appearance, error, ai_enabled, mouse_states),
             // Defensive fallback: if the error disappears between `choose` and

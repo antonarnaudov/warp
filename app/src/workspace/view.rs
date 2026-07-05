@@ -10512,6 +10512,49 @@ impl Workspace {
 
     /// Opens a native folder picker and, when the user selects a folder, upserts it
     /// into `PersistedWorkspace` and notifies the modal's repo picker at `param_index`.
+    /// Back up portable settings + workflows: pick a destination folder, then
+    /// write a timestamped archive into it (secrets excluded) and reveal it in
+    /// Finder. The generic "Back up settings" action from the settings footer.
+    fn back_up_settings(&mut self, ctx: &mut ViewContext<Self>) {
+        ctx.open_file_picker(
+            move |result, _ctx| {
+                let Ok(paths) = result else { return };
+                let Some(dir) = paths.into_iter().next() else {
+                    return;
+                };
+                let dest: PathBuf = dir.into();
+                match crate::settings_backup::export_to_dir(&dest) {
+                    Ok(archive) => {
+                        log::info!("settings backed up to {}", archive.display());
+                        crate::settings_backup::reveal(&archive);
+                    }
+                    Err(e) => log::error!("settings backup failed: {e:#}"),
+                }
+            },
+            warpui::platform::FilePickerConfiguration::new().folders_only(),
+        );
+    }
+
+    /// Restore portable settings from a chosen backup archive. The current
+    /// config directory is snapshotted first. The generic "Restore settings"
+    /// action from the settings footer.
+    fn restore_settings(&mut self, ctx: &mut ViewContext<Self>) {
+        ctx.open_file_picker(
+            move |result, _ctx| {
+                let Ok(paths) = result else { return };
+                let Some(file) = paths.into_iter().next() else {
+                    return;
+                };
+                let archive: PathBuf = file.into();
+                match crate::settings_backup::import_from(&archive) {
+                    Ok(()) => log::info!("settings restored from {}", archive.display()),
+                    Err(e) => log::error!("settings restore failed: {e:#}"),
+                }
+            },
+            warpui::platform::FilePickerConfiguration::new(),
+        );
+    }
+
     fn open_repo_picker_for_tab_config_modal(
         &mut self,
         param_index: usize,
@@ -23735,6 +23778,12 @@ impl TypedActionView for Workspace {
             OpenSettingsFile => {
                 let path = crate::settings::user_preferences_toml_file_path();
                 self.add_tab_for_code_file(path, None, ctx);
+            }
+            BackUpSettings => {
+                self.back_up_settings(ctx);
+            }
+            RestoreSettings => {
+                self.restore_settings(ctx);
             }
             OpenLocalToCloudHandoffPane {
                 launch,

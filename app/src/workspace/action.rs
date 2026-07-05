@@ -850,6 +850,10 @@ pub enum WorkspaceAction {
     },
     /// Opens the settings.toml file in a code editor pane.
     OpenSettingsFile,
+    /// Exports portable settings + workflows to a chosen folder (secrets excluded).
+    BackUpSettings,
+    /// Restores portable settings from a chosen backup archive.
+    RestoreSettings,
     /// Opens a new agent session to fix settings.toml errors using the modify-settings skill.
     FixSettingsWithOz {
         error_description: String,
@@ -1169,6 +1173,8 @@ impl WorkspaceAction {
             | TabConfigSidecarEditConfig { .. }
             | TabConfigSidecarRemoveConfig { .. }
             | OpenSettingsFile
+            | BackUpSettings
+            | RestoreSettings
             | FixSettingsWithOz { .. }
             | OpenLocalToCloudHandoffPane { .. }
             | AutoHandoffActiveAgentToCloud { .. }
