@@ -63,6 +63,26 @@ impl WarpServerConfig {
             iap_config: None,
         }
     }
+
+    /// Uncaged: a fail-closed server config for the account-free Oss channel.
+    ///
+    /// Every Warp endpoint is pointed at an unroutable sentinel — `192.0.2.0`
+    /// (RFC 5737 TEST-NET-1, reserved for documentation and guaranteed to route
+    /// nowhere) on the discard port `9`. Uncaged drives Agent Mode entirely from
+    /// the local `uncaged_engine`, and all known egress paths are already gated
+    /// off for `Channel::Oss`; this is defense-in-depth so that ANY code path we
+    /// missed — now or after an upstream merge — fails to *connect* instead of
+    /// silently phoning home to `app.warp.dev`. The Firebase key is blanked
+    /// because login is disabled on this channel.
+    pub fn uncaged_sentinel() -> Self {
+        Self {
+            server_root_url: "http://192.0.2.0:9".into(),
+            rtc_server_url: "ws://192.0.2.0:9".into(),
+            session_sharing_server_url: None,
+            firebase_auth_api_key: "".into(),
+            iap_config: None,
+        }
+    }
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -80,6 +100,17 @@ impl OzConfig {
     pub fn production() -> Self {
         Self {
             oz_root_url: "https://oz.warp.dev".into(),
+            workload_audience_url: None,
+        }
+    }
+
+    /// Uncaged: fail-closed Oz config for the Oss channel. Oz (Warp's cloud
+    /// ambient-agent platform) does not exist in Uncaged; point its dashboard URL
+    /// at the unroutable sentinel so nothing can reach `oz.warp.dev`. See
+    /// [`WarpServerConfig::uncaged_sentinel`].
+    pub fn uncaged_sentinel() -> Self {
+        Self {
+            oz_root_url: "http://192.0.2.0:9".into(),
             workload_audience_url: None,
         }
     }

@@ -44,8 +44,12 @@ impl ChannelState {
             config: ChannelConfig {
                 app_id,
                 logfile_name: "".into(),
-                server_config: WarpServerConfig::production(),
-                oz_config: OzConfig::production(),
+                // Uncaged: fail closed. Every Warp endpoint points at an
+                // unroutable sentinel so nothing can reach app.warp.dev even via
+                // a code path we missed — defense-in-depth behind the per-site
+                // gates. telemetry/autoupdate/crash-reporting are already None.
+                server_config: WarpServerConfig::uncaged_sentinel(),
+                oz_config: OzConfig::uncaged_sentinel(),
                 telemetry_config: None,
                 autoupdate_config: None,
                 crash_reporting_config: None,
