@@ -133,7 +133,7 @@ pub(crate) fn render_orchestrator_avatar_disc(
 ) -> Box<dyn Element> {
     // Show the logo of the model/platform currently answering; fall back to the
     // Uncaged mark when the local engine isn't driving. See app/src/uncaged.rs.
-    let glyph = crate::uncaged::active_provider_icon().unwrap_or(Icon::Oz);
+    let glyph = crate::uncaged::active_provider_icon().unwrap_or(Icon::AiCaret);
     render_avatar_disc(
         theme.ansi_fg_cyan(),
         AvatarGlyph::Icon(glyph),

@@ -296,6 +296,9 @@ pub enum Icon {
     NLD,
     Oz,
     OzCloud,
+    /// The Uncaged AI reply mark: the ember `❯` prompt caret, shown beside an
+    /// AI response when the connected provider has no logo of its own.
+    AiCaret,
     Conversation,
     Prompt,
     Grid,
@@ -642,6 +645,7 @@ impl From<Icon> for &'static str {
             // asset (see app/src/brand.rs) so rebranding is a single-file change.
             Icon::Oz => "bundled/svg/brand/uncaged-mark.svg",
             Icon::OzCloud => "bundled/svg/brand/uncaged-mark.svg",
+            Icon::AiCaret => "bundled/svg/brand/ai-caret.svg",
             Icon::Conversation => "bundled/svg/conversation.svg",
             Icon::Prompt => "bundled/svg/prompt.svg",
             Icon::Grid => "bundled/svg/grid.svg",

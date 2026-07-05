@@ -512,7 +512,7 @@ impl LeftPanelView {
             ToolPanelView::Ssh => {
                 let tooltip_keybinding_names = vec![];
                 ToolbeltButtonConfig {
-                    icon: Icon::Globe,
+                    icon: Icon::Link,
                     active_icon: None,
                     tooltip_text: "SSH hosts".to_string(),
                     action: LeftPanelAction::Ssh,

@@ -94,7 +94,7 @@ fn make_item_fields<A: Action + Clone>(
     } else if is_custom_router {
         Icon::Dataflow
     } else {
-        llm.provider.icon().unwrap_or(Icon::Oz)
+        llm.provider.icon().unwrap_or(Icon::AiCaret)
     };
     let trailing_credential_icon = if !is_using_bedrock && is_using_api_key {
         Some(Icon::Key)
