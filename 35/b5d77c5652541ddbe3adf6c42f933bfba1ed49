@@ -1,0 +1,36 @@
+app/src/drive/index.rs
+  s_3e4cc0ba3e0ede::t_b92c36c096981d 4408-4416
+  s_3e4cc0ba3e0ede::t_75c1966e4224f7 1064-1074
+  s_3e4cc0ba3e0ede::t_c3ce88d74b0e82 4807-4825
+app/src/workspace/view.rs
+  s_3e4cc0ba3e0ede::t_9c9b92ca539c88 14440-14448
+  s_3e4cc0ba3e0ede::t_5365c16d6ce8e0 23438-23445
+app/src/auth/auth_manager.rs
+  s_3e4cc0ba3e0ede::t_fdd8d181b00ae3 651-659,670-676
+app/src/server/cloud_objects/update_manager.rs
+  s_3e4cc0ba3e0ede::t_d63f4c14695d09 2952-2977
+crates/warp_server_auth/src/auth_state.rs
+  s_3e4cc0ba3e0ede::t_5c69f40582d798 421-429
+app/src/gist_sync.rs
+  s_3e4cc0ba3e0ede::t_7815182351b31f 260-265,269-270,273-287
+  s_3e4cc0ba3e0ede::t_2f87ddce103553 18,26-34
+  s_3e4cc0ba3e0ede::t_07e3380824f6bf 186-192,194-195
+app/src/server/cloud_objects/listener.rs
+  s_3e4cc0ba3e0ede::t_a67b4fc75d0c71 236-244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "35b5d77c5652541ddbe3adf6c42f933bfba1ed49",
+  "prompts": {},
+  "sessions": {
+    "s_3e4cc0ba3e0ede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e772dcd-0cc7-45ef-b232-59d0e8d0d1c9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
