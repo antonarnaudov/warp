@@ -1,0 +1,42 @@
+app/src/settings_view/about_page.rs
+  s_3e4cc0ba3e0ede::t_4e4651bcbd2737 66-69,72-73
+  s_3e4cc0ba3e0ede::t_c6371e134753ea 126
+app/src/tab.rs
+  s_3e4cc0ba3e0ede::t_ab3b5d67d92c24 1449
+app/assets/bundled/svg/warp.svg
+  s_3e4cc0ba3e0ede::t_d62deaec887e38 2-7
+app/src/workspace/view/left_panel.rs
+  s_3e4cc0ba3e0ede::t_8de9398e54264d 527
+  s_3e4cc0ba3e0ede::t_892e5b092b7b22 487
+  s_3e4cc0ba3e0ede::t_cf6edeef8593d6 515
+  s_3e4cc0ba3e0ede::t_b29b64dc3b3683 539
+app/src/resource_center/view.rs
+  s_3e4cc0ba3e0ede::t_01467aee177169 49
+app/src/tab_configs/session_config.rs
+  s_3e4cc0ba3e0ede::t_691cb8523dd410 42
+app/src/workspace/view.rs
+  s_3e4cc0ba3e0ede::t_6f3ebaef5916ce 9556
+app/src/brand.rs
+  s_3e4cc0ba3e0ede::t_f9044497252f28 76-108
+  s_3e4cc0ba3e0ede::t_cb6fb9b19ceea0 3-4,6-15,19-20
+app/src/workspace/view/vertical_tabs.rs
+  s_3e4cc0ba3e0ede::t_272d313a030f5d 1467,1472
+  s_3e4cc0ba3e0ede::t_bd706cd79b5380 4930
+  s_3e4cc0ba3e0ede::t_c3172073d8d865 4829
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "32b030dd3a37b7d295bc3cdff9a982cb2f5062e2",
+  "prompts": {},
+  "sessions": {
+    "s_3e4cc0ba3e0ede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e772dcd-0cc7-45ef-b232-59d0e8d0d1c9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
