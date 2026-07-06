@@ -483,7 +483,7 @@ impl OrchestrationPillBar {
         if Self::oz_run_url_for_conversation(conversation_id, ctx).is_some() {
             items.push(item(
                 "View in Oz",
-                Icon::Oz,
+                crate::brand::design::AGENT,
                 OrchestrationPillBarAction::ViewInOz(conversation_id),
             ));
         }
@@ -638,7 +638,7 @@ impl OrchestrationPillBar {
             conversation_id: orchestrator_id,
             label: orchestrator_label(orchestrator),
             avatar_color: theme.ansi_fg_cyan(),
-            avatar_glyph: AvatarGlyph::Icon(Icon::Oz),
+            avatar_glyph: AvatarGlyph::Icon(crate::brand::design::AGENT),
             status: Some(aggregated_orchestrator_status(history, orchestrator_id)),
             is_selected: orchestrator_id == active_id,
             kind: PillKind::Orchestrator,
@@ -2288,7 +2288,7 @@ pub fn render_orchestration_breadcrumbs(
         conversation_id: parent_id,
         label: parent_label,
         avatar_color: theme.ansi_fg_cyan(),
-        avatar_glyph: AvatarGlyph::Icon(Icon::Oz),
+        avatar_glyph: AvatarGlyph::Icon(crate::brand::design::AGENT),
         is_active: false,
     };
 

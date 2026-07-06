@@ -421,7 +421,7 @@ impl View for AgentViewZeroStateBlock {
             HeaderProps {
                 title: "New Uncaged agent conversation".into(),
                 description: AgentViewDescription::PlainText(vec![local_description.into()]),
-                icon: Icon::Oz,
+                icon: crate::brand::design::AGENT,
             }
         };
 

@@ -3,5 +3,5 @@
      when no provider logo is available — "the AI answering at the prompt", the
      same caret that lives in the app mark. Single-colour recolour sentinel
      (#FF0000); tinted by the icon pipeline. Design system: ai/ai-caret-mono.svg. -->
-<polyline points="44,34 78,60 44,86" fill="none" stroke="#FF0000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="44,34 78,60 44,86" fill="none" stroke="#FF0000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
