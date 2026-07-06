@@ -30,6 +30,28 @@ const GIST_ARCHIVE_NAME: &str = "uncaged-config-backup.tgz";
 struct GistSyncState {
     gist_id: String,
     updated_at: u64,
+    /// When true, "Sync to gist" pushes without the confirmation prompt. Opt-in;
+    /// defaults to false so an outbound upload always asks first.
+    #[serde(default)]
+    auto_sync: bool,
+}
+
+/// Whether automated (no-confirmation) gist sync is turned on.
+pub fn auto_sync_enabled() -> bool {
+    read_state().map(|s| s.auto_sync).unwrap_or(false)
+}
+
+/// Turns automated gist sync on/off, preserving any existing gist id.
+pub fn set_auto_sync(enabled: bool) {
+    let mut state = read_state().unwrap_or(GistSyncState {
+        gist_id: String::new(),
+        updated_at: now_secs(),
+        auto_sync: false,
+    });
+    state.auto_sync = enabled;
+    if let Ok(json) = serde_json::to_string_pretty(&state) {
+        let _ = std::fs::write(state_path(), json);
+    }
 }
 
 fn state_path() -> PathBuf {
@@ -49,9 +71,11 @@ fn read_state() -> Option<GistSyncState> {
 }
 
 fn write_state(gist_id: &str) -> Result<()> {
+    let auto_sync = read_state().map(|s| s.auto_sync).unwrap_or(false);
     let state = GistSyncState {
         gist_id: gist_id.to_string(),
         updated_at: now_secs(),
+        auto_sync,
     };
     let json = serde_json::to_string_pretty(&state).context("failed to serialize gist_sync state")?;
     std::fs::write(state_path(), json).context("failed to write gist_sync.json")?;
@@ -161,19 +185,20 @@ pub async fn push(path_env: Option<&str>) -> Result<String> {
         .to_str()
         .ok_or_else(|| anyhow!("backup archive path is not valid UTF-8"))?;
 
-    let result = if let Some(state) = read_state() {
+    let result = if let Some(state) = read_state().filter(|s| !s.gist_id.is_empty()) {
         // Update the existing gist in place.
         gh(&["gist", "edit", &state.gist_id, archive_str], path_env).await?;
         // Refresh the persisted timestamp; id is unchanged.
         let _ = write_state(&state.gist_id);
         Ok(gist_url_from_id(&state.gist_id))
     } else {
-        // Create a new secret gist.
+        // Create a new gist. `gh gist create` makes a SECRET gist by default
+        // (there is no `--secret` flag — `--public` would opt into a public one),
+        // so we simply omit it to keep the backup private/unlisted.
         let stdout = gh(
             &[
                 "gist",
                 "create",
-                "--secret",
                 "--desc",
                 "Uncaged config + drive backup",
                 archive_str,

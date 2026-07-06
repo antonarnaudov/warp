@@ -104,7 +104,7 @@ use warpui::elements::{
 use warpui::fonts::{Properties, Weight};
 use warpui::geometry::vector::{vec2f, Vector2F};
 use warpui::keymap::Context;
-use warpui::modals::{AlertDialogWithCallbacks, AppModalCallback};
+use warpui::modals::{AlertDialogWithCallbacks, AppModalCallback, ModalButton};
 use warpui::notification::{NotificationSendError, RequestPermissionsOutcome, UserNotification};
 use warpui::platform::{
     Cursor, FilePickerConfiguration, FullscreenState, SystemTheme, TerminationMode,
@@ -10573,7 +10573,43 @@ impl Workspace {
     /// Captures the shell's interactive PATH so a GUI-launched app finds a
     /// Homebrew `gh`. Shows a toast with the gist URL on success, or an
     /// actionable error message on failure.
+    /// Entry point for "Sync to gist". Any outbound upload asks for confirmation
+    /// first — spelling out what's uploaded and where — unless the user has
+    /// turned on automated sync (via the modal's "Don't ask again" or the Config
+    /// panel toggle).
     fn push_config_to_gist(&mut self, ctx: &mut ViewContext<Self>) {
+        if crate::gist_sync::auto_sync_enabled() {
+            self.do_push_config_to_gist(ctx);
+            return;
+        }
+        if cfg!(all(not(target_family = "wasm"), target_os = "macos")) {
+            let dialog = AlertDialogWithCallbacks::for_view(
+                "Sync your config to a private gist?",
+                "This uploads your config and Drive — settings, keybindings, themes, \
+                 workflows, notebooks — to a private (secret) GitHub gist under your own \
+                 account. No API keys or secrets are ever included, and only you can see \
+                 it. \u{201c}Don\u{2019}t ask again\u{201d} turns on automatic sync; you \
+                 can turn it back off from the Config panel.",
+                vec![
+                    ModalButton::for_view("Sync", |view: &mut Self, ctx| {
+                        view.do_push_config_to_gist(ctx);
+                    }),
+                    ModalButton::for_view("Cancel", |_view: &mut Self, _ctx| {}),
+                ],
+                |_view: &mut Self, _ctx| {
+                    // "Don't ask again" → opt into automatic (no-confirm) sync.
+                    crate::gist_sync::set_auto_sync(true);
+                },
+            );
+            ctx.show_native_platform_modal(dialog);
+        } else {
+            // No native modal on this platform; push directly.
+            self.do_push_config_to_gist(ctx);
+        }
+    }
+
+    /// Actually uploads the config + Drive bundle to the user's private gist.
+    fn do_push_config_to_gist(&mut self, ctx: &mut ViewContext<Self>) {
         #[cfg(feature = "local_tty")]
         let path_future = crate::terminal::local_shell::LocalShellState::handle(ctx)
             .update(ctx, |shell_state, ctx| {
@@ -10605,6 +10641,20 @@ impl Workspace {
                 });
             },
         );
+    }
+
+    /// Flips automated gist sync on/off (Config panel toggle) and confirms via toast.
+    fn toggle_gist_auto_sync(&mut self, ctx: &mut ViewContext<Self>) {
+        let enabled = !crate::gist_sync::auto_sync_enabled();
+        crate::gist_sync::set_auto_sync(enabled);
+        let msg = if enabled {
+            "Automatic gist sync is ON — \u{201c}Sync to gist\u{201d} will upload without asking."
+        } else {
+            "Automatic gist sync is OFF — you'll be asked before each upload."
+        };
+        self.toast_stack.update(ctx, |toast_stack, ctx| {
+            toast_stack.add_persistent_toast(DismissibleToast::success(msg.to_string()), ctx);
+        });
     }
 
     /// Pull the portable config + Drive bundle from the stored private gist and
@@ -23931,6 +23981,9 @@ impl TypedActionView for Workspace {
             }
             PullConfigFromGist => {
                 self.pull_config_from_gist(ctx);
+            }
+            ToggleGistAutoSync => {
+                self.toggle_gist_auto_sync(ctx);
             }
             ConnectSsh { host } => {
                 // Open a fresh terminal tab and run `ssh <host>`. The new tab's
