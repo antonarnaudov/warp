@@ -1,0 +1,35 @@
+app/src/workspace/view/config_panel.rs
+  s_3e4cc0ba3e0ede::t_f6d9e7991ba53c 98
+  s_3e4cc0ba3e0ede::t_fa3f6619786a61 146-158
+app/src/workspace/view.rs
+  s_3e4cc0ba3e0ede::t_52675f27058435 107
+  s_3e4cc0ba3e0ede::t_ad74ed57c4db08 23985-23987
+  s_3e4cc0ba3e0ede::t_8bd4632d1dde8c 10576-10579,10581-10612,10646-10658
+  s_3e4cc0ba3e0ede::t_864f53d195e8b0 10659
+app/src/workspace/view/left_panel.rs
+  s_3e4cc0ba3e0ede::t_e11710302420fc 195
+app/src/gist_sync.rs
+  s_3e4cc0ba3e0ede::t_67a84520a148a6 74,78
+  s_3e4cc0ba3e0ede::t_66e4b58894b8ab 188
+  s_3e4cc0ba3e0ede::t_368d37408c670c 33-54
+  s_3e4cc0ba3e0ede::t_5b18e8e82c7c9b 195-197
+app/src/workspace/action.rs
+  s_3e4cc0ba3e0ede::t_a59d15ebf2a0b7 863-864
+  s_3e4cc0ba3e0ede::t_d7aa96a3189adc 1203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "146843d517e304014b4734ecd77d04858e8773da",
+  "prompts": {},
+  "sessions": {
+    "s_3e4cc0ba3e0ede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e772dcd-0cc7-45ef-b232-59d0e8d0d1c9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
