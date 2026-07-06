@@ -1,0 +1,25 @@
+script/sync-upstream.sh
+  s_3e4cc0ba3e0ede::t_0fe3afe88b0ded 1-69
+app/src/settings_view/about_page.rs
+  s_3e4cc0ba3e0ede::t_b6c19e3dc21ba0 131-137
+app/src/brand.rs
+  s_3e4cc0ba3e0ede::t_cfe15611850e8d 79-84
+docs/syncing-with-warp.md
+  s_3e4cc0ba3e0ede::t_32cfeefe060956 1-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "045b1c64732e664a65c0173ea4c88bcd72bf3c96",
+  "prompts": {},
+  "sessions": {
+    "s_3e4cc0ba3e0ede": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e772dcd-0cc7-45ef-b232-59d0e8d0d1c9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
