@@ -484,7 +484,7 @@ impl LeftPanelView {
                 ];
 
                 ToolbeltButtonConfig {
-                    icon: Icon::Inbox,
+                    icon: crate::brand::design::DRIVE,
                     active_icon: None,
                     tooltip_text: "Drive".to_string(),
                     action: LeftPanelAction::WarpDrive,
@@ -512,7 +512,7 @@ impl LeftPanelView {
             ToolPanelView::Ssh => {
                 let tooltip_keybinding_names = vec![];
                 ToolbeltButtonConfig {
-                    icon: Icon::Link,
+                    icon: crate::brand::design::SSH,
                     active_icon: None,
                     tooltip_text: "SSH hosts".to_string(),
                     action: LeftPanelAction::Ssh,
@@ -524,7 +524,7 @@ impl LeftPanelView {
             ToolPanelView::Skills => {
                 let tooltip_keybinding_names = vec![];
                 ToolbeltButtonConfig {
-                    icon: Icon::BookOpen,
+                    icon: crate::brand::design::SKILLS,
                     active_icon: None,
                     tooltip_text: "Skills".to_string(),
                     action: LeftPanelAction::Skills,
@@ -536,7 +536,7 @@ impl LeftPanelView {
             ToolPanelView::Config => {
                 let tooltip_keybinding_names = vec![];
                 ToolbeltButtonConfig {
-                    icon: Icon::Gear,
+                    icon: crate::brand::design::CONFIG,
                     active_icon: None,
                     tooltip_text: "Config".to_string(),
                     action: LeftPanelAction::Config,

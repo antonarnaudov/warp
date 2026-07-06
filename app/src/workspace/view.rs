@@ -9553,7 +9553,7 @@ impl Workspace {
         // Uncaged has no accounts, billing, referrals, or login — the user menu
         // is just app utilities.
         items.push(
-            MenuItemFields::new("Slack")
+            MenuItemFields::new(crate::brand::COMMUNITY_LABEL)
                 .with_on_select_action(WorkspaceAction::JoinSlack)
                 .into_item(),
         );
